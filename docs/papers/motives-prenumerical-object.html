@@ -1,0 +1,541 @@
+<h1 data-number="1" id="sec:intro"><span class="header-section-number">1</span> Introduction</h1>
+<h2 data-number="1.1" id="the-recurrence-puzzle"><span class="header-section-number">1.1</span> The recurrence puzzle</h2>
+<p>Perturbative quantum field theory produces numbers. A Feynman integral, once regularized and renormalized, evaluates to a definite real (or complex) constant; a scattering amplitude at a fixed kinematic point is likewise a number. What is striking — and what motivates this paper — is that the numbers are not arbitrary. Across computations with no obvious common structure, the same constants recur: powers of <span class="math inline">\(\pi\)</span>, the Riemann zeta values <span class="math inline">\(\zeta(3)\)</span>, <span class="math inline">\(\zeta(5)\)</span>, <span class="math inline">\(\ldots\)</span>, ordinary logarithms of kinematic ratios, and the values of classical and multiple polylogarithms. The constants form a small, structured, arithmetically special set. Why should this be so?</p>
+<p>The thesis of this paper is that the recurrence is not a coincidence of computation but a shadow of geometry. The transcendental constants of perturbative physics are <em>periods</em>: numbers obtained by integrating an algebraic differential form over a cycle in an algebraic variety. And periods, in turn, are the numerical realizations of a single pre-numerical object attached to that variety — its <em>motive</em>. Two computations produce the same constant because they are pairing (possibly different) forms and cycles that descend from the same underlying motivic structure. The number is a projection; the motive is what is projected.</p>
+<h2 data-number="1.2" id="the-governing-perspective"><span class="header-section-number">1.2</span> The governing perspective</h2>
+<p>This paper is the third rung of a modular research library whose organizing sentence is:</p>
+<blockquote>
+<p>A Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a <em>bookkeeping system</em> for how physical quantities break apart into irreducible informational constituents.</p>
+</blockquote>
+<p>A physical observable is treated as the numerical realization of a deeper, structured, pre-numerical object, and the question “what is this observable made of?” is to be answered not by further computation but by a coalgebraic decomposition law. The full library builds this apparatus rung by rung. Rung I supplies the disciplined <em>domain</em> of observable values — fields, multiplicative groups, cross-ratios, moduli of marked points. Rung II supplies the <em>functions</em> on that domain: classical and multiple polylogarithms, Chen’s iterated integrals, and the weight/depth grading that tracks loop order. The present Rung III supplies the <em>object</em> whose numerical shadows those functions’ special values are. Rung IV (the core) supplies the <em>decomposition law</em> — the Hopf-algebraic coproduct and the Goncharov Lie coalgebra’s cobracket. Rung V supplies the <em>evaluation</em> — the regulator and period pairing that turn the object back into a measurable number. A synthesis rung recomposes the ladder and identifies measurement as its closure.</p>
+<p>This is a <em>modular</em> framework, not a unified one. Each rung is a standalone, defensible development; each composes with its neighbour to add one emergent structural property the level below cannot express. The emergent property of the present rung is stated plainly in its title: the motive is the pre-numerical object behind measurement.</p>
+<h2 data-number="1.3" id="what-this-paper-contributes"><span class="header-section-number">1.3</span> What this paper contributes</h2>
+<p>We do not claim new theorems of pure motive theory. Our contribution is threefold and expository-structural in character.</p>
+<ol>
+<li><p>We assemble, in a single self-contained treatment aimed at a mathematically literate physics readership, the realization picture of motives: the four classical realization functors, the comparison isomorphism, and the period interpretation, anchored to two genuine existence theorems (<a href="#thm:huber,thm:mtm" data-reference-type="ref+Label" data-reference="thm:huber,thm:mtm">[thm:huber,thm:mtm]</a>).</p></li>
+<li><p>We work the two load-bearing examples of the whole library from the motivic side: the Kummer motive, whose period is <span class="math inline">\(\log x\)</span> and which is classified by <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\cong F^{\times}\otimes\mathbb{Q}\)</span> (<a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a>), and the motivic fundamental group of the thrice-punctured line, whose periods are the multiple polylogarithms (<a href="#ex:pi1mot" data-reference-type="ref+Label" data-reference="ex:pi1mot">17</a>).</p></li>
+<li><p>We articulate — with explicit epistemic status labels throughout — the proposed physical semantics of these objects, being scrupulous never to conflate the “functional-essence” reading of a motive (our heuristic) with Grothendieck’s actual definition (standard mathematics). This discipline is the subject of <a href="#sec:dictionary,sec:status" data-reference-type="ref+Label" data-reference="sec:dictionary,sec:status">[sec:dictionary,sec:status]</a>.</p></li>
+</ol>
+<h2 data-number="1.4" id="outline"><span class="header-section-number">1.4</span> Outline</h2>
+<p><a href="#sec:dictionary" data-reference-type="ref+Label" data-reference="sec:dictionary">2</a> reproduces the verbatim mathematics-to-physics dictionary. <a href="#sec:status" data-reference-type="ref+Label" data-reference="sec:status">3</a> sets out the Standard/Heuristic/Philosophical status system and its composition rule. <a href="#sec:master" data-reference-type="ref+Label" data-reference="sec:master">4</a> fixes the master formulas and notation shared across the library. <a href="#sec:framework" data-reference-type="ref+Label" data-reference="sec:framework">5</a> develops motives, Tannakian categories, and the realization functors, and states the boxed caution on the functional-essence reading. <a href="#sec:realization" data-reference-type="ref+Label" data-reference="sec:realization">6</a> defines the realization chain and the period interpretation of the comparison isomorphism. <a href="#sec:results" data-reference-type="ref+Label" data-reference="sec:results">7</a> states and proves (or cites with proof sketch) the core results, including the two worked examples. <a href="#sec:prenumerical" data-reference-type="ref+Label" data-reference="sec:prenumerical">8</a> draws out the emergent property — the pre-numerical object behind measurement — and its physical reading. <a href="#sec:nontate" data-reference-type="ref+Label" data-reference="sec:nontate">9</a> records the Non-Tate boundary of the tame story. <a href="#sec:ladder" data-reference-type="ref+Label" data-reference="sec:ladder">10</a> places the rung in the ladder. <a href="#sec:discussion" data-reference-type="ref+Label" data-reference="sec:discussion">11</a> discusses limitations and tabulates the status statistics of the paper. <a href="#sec:conclusion" data-reference-type="ref+Label" data-reference="sec:conclusion">12</a> concludes.</p>
+<h1 data-number="2" id="sec:dictionary"><span class="header-section-number">2</span> The Mathematics <span class="math inline">\(\to\)</span> Physics Dictionary</h1>
+<p>Every paper of this library opens with the same translation table, reproduced verbatim. It is the seed dictionary from which the topic-specific refinements (<a href="#sec:framework,sec:results" data-reference-type="ref+Label" data-reference="sec:framework,sec:results">[sec:framework,sec:results]</a>) descend; the refinements extend it, they do not replace it.</p>
+<div class="center">
+<table style="width:92%;">
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">Kinematic/coordinate domain of possible values</td>
+</tr>
+<tr>
+<td style="text-align: left;">Element of <span class="math inline">\(F^{\times}\)</span></td>
+<td style="text-align: left;">Ratio, cross-ratio, scale, observable parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_n(x)\)</span></td>
+<td style="text-align: left;">Iterated propagation / layered amplitude contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;">Measurable physical number obtained from geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive</td>
+<td style="text-align: left;">Pre-numerical informational object behind the measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie algebra</td>
+<td style="text-align: left;">Infinitesimal symmetry / generator structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie coalgebra</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cobracket <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Factorization channel, cut, boundary, or information split</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Complexity depth / loop order / transcendental depth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive element</td>
+<td style="text-align: left;">Irreducible informational unit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coproduct</td>
+<td style="text-align: left;">Full hierarchical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map</td>
+<td style="text-align: left;">Passage from motivic object to physical real number</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge/de Rham realization</td>
+<td style="text-align: left;">Analytic form seen by calculation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti realization</td>
+<td style="text-align: left;">Topological/path/integration-cycle form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing</td>
+<td style="text-align: left;">Physical observable as pairing of form and cycle</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Central slogans that recur across all papers of the library:</p>
+<blockquote>
+<table style="width:92%;">
+<colgroup>
+<col style="width: 92%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{observable} = \mathrm{realization}(\mathrm{motivic\ information})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{coalgebra} = \mathrm{grammar\ of\ physical\ decomposition}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Physics observes numerical shadows of deeper motivic structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Physical reality is the realization layer of structured mathematical information.</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h1 data-number="3" id="sec:status"><span class="header-section-number">3</span> The Epistemic Status System (S / H / P)</h1>
+<p>Because this library proposes a semantic bridge between rigorous mathematics and physical interpretation, it is essential to mark, at every step, how load-bearing each claim is. We tag every dictionary entry and every mathematical statement with one of three status labels. The labels are part of the formalism, not decoration.</p>
+<div class="center">
+<table style="width:84%;">
+<colgroup>
+<col />
+<col style="width: 44%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Label</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Canonical example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+<td style="text-align: left;">Standard use in mathematics or mathematical physics</td>
+<td style="text-align: left;">The comparison isomorphism between de Rham and Betti cohomology</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><span class="upright">H</span></strong></td>
+<td style="text-align: left;">Strong heuristic representation-dictionary entry</td>
+<td style="text-align: left;">Motive as “functional essence”; period as “measured number”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><span class="upright">P</span></strong></td>
+<td style="text-align: left;">Speculative philosophical ontology</td>
+<td style="text-align: left;">Physical reality as motivic-categorical realization</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Composite labels <strong><span class="upright">S/H</span></strong> and <strong><span class="upright">H/P</span></strong> occur where an entry is standard as pure mathematics but heuristic or speculative in its <em>physical</em> reading. We preserve composite labels wherever they occur.</p>
+<div id="rem:monotone" class="remark">
+<p><em>Remark 1</em> (Status monotonicity).  If two representation entries or theorems compose, the status of the composite is the minimum under the order <span class="math inline">\(\textbf{\textup{S}}&lt; \textbf{\textup{H}}&lt; \textbf{\textup{P}}\)</span>: a chain of translations is only as reliable as its weakest link. A <strong><span class="upright">P</span></strong>-labeled step cannot be upgraded to <strong><span class="upright">S</span></strong> merely by composing it with otherwise-rigorous results. This rule is applied when we tabulate the paper’s status statistics in <a href="#sec:discussion" data-reference-type="ref+Label" data-reference="sec:discussion">11</a>.</p>
+</div>
+<h1 data-number="4" id="sec:master"><span class="header-section-number">4</span> Master Formulas and Notation</h1>
+<p>The following notation is fixed across the entire library and used without further comment.</p>
+<p><span class="math display">\[\begin{align}
+\mathrm{observable} &amp;= \mathop{\mathrm{Real}}(\text{abstract structure})
+   &amp;&amp; \text{compressed master slogan}\label{eq:master1}\\
+\mathcal{A}&amp;= \mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})
+   &amp;&amp; \text{amplitude} = \text{period of motivic amplitude object}\label{eq:master2}\\
+\Delta(\mathcal{A}^{\mathfrak{m}}) &amp;= \textstyle\sum_i \mathcal{A}^{\mathfrak{m}}_{i,1}\otimes \mathcal{A}^{\mathfrak{m}}_{i,2}
+   &amp;&amp; \text{coproduct / full hierarchical decomposition}\label{eq:master3}\\
+\delta &amp;: \mathcal{L}\to \bigwedge\nolimits^2\mathcal{L}
+   &amp;&amp; \text{cobracket / primitive antisymmetric split}\label{eq:master4}\\
+\mathop{\mathrm{per}}(\Pi) &amp;= \textstyle\int_\Gamma \omega,\quad \Pi=(X,D,\omega,\Gamma)
+   &amp;&amp; \text{period pairing: form paired with cycle}\label{eq:master5}
+\end{align}\]</span></p>
+<p>Reading guide, fixed for the whole project:</p>
+<ul>
+<li><p><span class="math inline">\(F\)</span> is a field — typically a number field, or a field of kinematic invariants and rational functions of momenta; <span class="math inline">\(F^{\times}\)</span> its multiplicative group.</p></li>
+<li><p><span class="math inline">\(X\)</span> is a variety, <span class="math inline">\(D\subset X\)</span> a boundary divisor, <span class="math inline">\(\omega\)</span> an algebraic differential form on <span class="math inline">\(X\setminus D\)</span>, and <span class="math inline">\(\Gamma\)</span> a relative homology cycle of complementary dimension.</p></li>
+<li><p><span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is a <em>motivic amplitude object</em>: a pre-numerical element of a Hopf algebra <span class="math inline">\(\mathcal{H}\)</span> of motivic periods; <span class="math inline">\(\mathop{\mathrm{per}}\)</span> is the period map sending it to the physical number <span class="math inline">\(\mathcal{A}\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathcal{L}=\bigoplus_{n\ge1}\mathcal{L}_n\)</span> is the (Goncharov) Lie coalgebra of primitives, graded by weight <span class="math inline">\(n\)</span>; its construction and cobracket <span class="math inline">\(\delta\)</span> belong to Rung IV and are used here only as forward pointers.</p></li>
+<li><p><span class="math inline">\(\mathbb{Q}(n)\)</span> denotes the <span class="math inline">\(n\)</span>-th Tate twist, the pure motive with de Rham realization <span class="math inline">\(\mathbb{C}\)</span>, Betti realization <span class="math inline">\((2\pi i)^n\mathbb{Q}\)</span>, and period <span class="math inline">\((2\pi i)^n\)</span>.</p></li>
+</ul>
+<p>The present rung is responsible for the object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> appearing in <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a>: for explaining what kind of thing a “motivic amplitude object” is, why the specific numbers of Rung II are its periods, and in what precise sense it is prior to the number <span class="math inline">\(\mathcal{A}\)</span>.</p>
+<h1 data-number="5" id="sec:framework"><span class="header-section-number">5</span> Mathematical Framework: Motives and Their Realizations</h1>
+<h2 data-number="5.1" id="grothendiecks-motives-informally"><span class="header-section-number">5.1</span> Grothendieck’s motives, informally</h2>
+<p>Grothendieck introduced motives to explain a structural regularity of algebraic geometry: the various cohomology theories of a smooth projective variety <span class="math inline">\(X\)</span> — singular (Betti) cohomology of <span class="math inline">\(X(\mathbb{C})\)</span>, algebraic de Rham cohomology, <span class="math inline">\(\ell\)</span>-adic étale cohomology for each prime <span class="math inline">\(\ell\)</span>, crystalline cohomology in positive characteristic — are not independent. They share Betti numbers, they carry compatible cup products, they satisfy the same formal properties (a <em>Weil cohomology theory</em>). Grothendieck’s proposal was that each is a different <em>realization</em> of one universal object, the motive <span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span>, which sits above them all and through which every reasonable cohomology theory factors.</p>
+<div id="def:motive" class="definition">
+<p><strong>Definition 2</strong> (Motive, informal; status <strong><span class="upright">S</span></strong>).  Grothendieck introduced <em>pure</em> (Chow) motives for smooth projective varieties as the universal cohomological invariant through which every Weil cohomology theory factors. The abelian category <span class="math inline">\(\mathrm{MM}(k)\)</span> of <em>mixed</em> motives over a base field <span class="math inline">\(k\subset\mathbb{C}\)</span> of characteristic zero — accommodating arbitrary varieties and carrying a functorial weight filtration — was conjectured and developed later by Beilinson, Deligne, and others. We write <span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span> for the motive of <span class="math inline">\(X\)</span> in this extended sense; it is designed so that every reasonable cohomology theory factors through a realization functor out of <span class="math inline">\(\mathrm{MM}(k)\)</span>.</p>
+</div>
+<p>We emphasize at the outset the exact mathematical content of the word “motive,” because the physical reading we will attach to it (<a href="#def:fe" data-reference-type="ref+Label" data-reference="def:fe">9</a>) is easy to misconstrue.</p>
+<div class="center">
+
+</div>
+<h2 data-number="5.2" id="tannakian-categories-and-tate-twists"><span class="header-section-number">5.2</span> Tannakian categories and Tate twists</h2>
+<p>The realization picture is cleanest in the Tannakian framework.</p>
+<div id="def:tannakian" class="definition">
+<p><strong>Definition 3</strong> (Tannakian category; status <strong><span class="upright">S</span></strong>).  A neutral Tannakian category over <span class="math inline">\(\mathbb{Q}\)</span> is a <span class="math inline">\(\mathbb{Q}\)</span>-linear abelian rigid tensor category <span class="math inline">\(\mathcal{T}\)</span> with a fibre functor <span class="math inline">\(\omega:\mathcal{T}\to\mathrm{Vec}_\mathbb{Q}\)</span> (an exact, faithful tensor functor to finite-dimensional <span class="math inline">\(\mathbb{Q}\)</span>-vector spaces). Tannakian duality then gives a pro-algebraic group <span class="math inline">\(G=\mathop{\mathrm{Aut}}^\otimes(\omega)\)</span>, the <em>Tannaka group</em>, such that <span class="math inline">\(\mathcal{T}\)</span> is equivalent to the category of finite-dimensional <span class="math inline">\(\mathbb{Q}\)</span>-representations of <span class="math inline">\(G\)</span>.</p>
+</div>
+<p>For motives, the relevant categories are <span class="math inline">\(\mathrm{MM}(k)\)</span> (mixed motives over <span class="math inline">\(k\)</span>) and its subcategory <span class="math inline">\(\mathrm{MTM}(k)\)</span> of <em>mixed Tate</em> motives, built from the Tate twists <span class="math inline">\(\mathbb{Q}(n)\)</span> by iterated extension.</p>
+<div id="def:tate" class="definition">
+<p><strong>Definition 4</strong> (Tate twist; status <strong><span class="upright">S</span></strong>).  The Tate motive <span class="math inline">\(\mathbb{Q}(1)\)</span> is the dual of <span class="math inline">\(H^2(\mathbb{P}^1)\)</span> (equivalently <span class="math inline">\(H_2(\mathbb{P}^1)\)</span>); it is pure of <em>motivic weight</em> <span class="math inline">\(-2\)</span> and Hodge type <span class="math inline">\((-1,-1)\)</span>, with one-dimensional de Rham and Betti realizations. Its <span class="math inline">\(n\)</span>-th tensor power is <span class="math inline">\(\mathbb{Q}(n)\)</span>, of motivic weight <span class="math inline">\(-2n\)</span> and with period <span class="math inline">\((2\pi i)^n\)</span>. A mixed Tate motive is an object of <span class="math inline">\(\mathrm{MM}(k)\)</span> all of whose subquotients are isomorphic to Tate twists; <span class="math inline">\(\mathrm{MTM}(k)\)</span> is the full subcategory they generate. The simple objects of <span class="math inline">\(\mathrm{MTM}(k)\)</span> are exactly the <span class="math inline">\(\mathbb{Q}(n)\)</span>, <span class="math inline">\(n\in\mathbb{Z}\)</span>.</p>
+</div>
+<div id="rem:twoweights" class="remark">
+<p><em>Remark 5</em> (Two gradings, do not conflate; status <strong><span class="upright">S</span></strong>).  Two distinct gradings appear in this library and must be kept apart. The <em>motivic (Hodge) weight</em> of <span class="math inline">\(\mathbb{Q}(n)\)</span> is <span class="math inline">\(-2n\)</span>, as just defined. The <em>transcendental weight</em> used pervasively in Rungs II and IV is the positive grading with <span class="math inline">\(\log\)</span> in weight <span class="math inline">\(1\)</span>, <span class="math inline">\(\mathop{\mathrm{Li}}_2\)</span> in weight <span class="math inline">\(2\)</span>, and in general <span class="math inline">\(\mathop{\mathrm{Li}}_n\)</span> in weight <span class="math inline">\(n\)</span>; it tracks loop order and functional complexity. When we speak of “weight-one primitives <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>” we mean the transcendental grading; when we assign a motive a negative weight we mean the motivic grading.</p>
+</div>
+<h2 data-number="5.3" id="the-four-realization-functors"><span class="header-section-number">5.3</span> The four realization functors</h2>
+<div id="def:real" class="definition">
+<p><strong>Definition 6</strong> (Realization functor; status <strong><span class="upright">S</span></strong>).  A realization is an exact <span class="math inline">\(\otimes\)</span>-functor <span class="math inline">\(\mathop{\mathrm{Real}}_\alpha:\mathrm{MM}(k)\to\mathcal{T}_\alpha\)</span> to a Tannakian target category <span class="math inline">\(\mathcal{T}_\alpha\)</span>. The four classical realizations are:</p>
+<ul>
+<li><p><em>Betti</em>, <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathop{\mathrm{B}}}\)</span>: singular cohomology <span class="math inline">\(H^\bullet(X(\mathbb{C}),\mathbb{Q})\)</span> of the complex points, valued in <span class="math inline">\(\mathbb{Q}\)</span>-vector spaces equipped with a weight and (via comparison) a Hodge filtration — the <em>topological/path/cycle</em> side.</p></li>
+<li><p><em>de Rham</em>, <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathop{\mathrm{dR}}}\)</span>: algebraic de Rham cohomology <span class="math inline">\(H^\bullet_{\mathop{\mathrm{dR}}}(X/k)\)</span>, valued in filtered <span class="math inline">\(k\)</span>-vector spaces — the <em>analytic/form/integrand</em> side.</p></li>
+<li><p><em>Hodge</em>, <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathrm{Hdg}}\)</span>: the mixed Hodge structure on <span class="math inline">\(H^\bullet(X(\mathbb{C}))\)</span>, valued in the Tannakian category of mixed Hodge structures.</p></li>
+<li><p><em>Étale</em>, <span class="math inline">\(\mathop{\mathrm{Real}}_{\text{\&#39;et},\ell}\)</span>: <span class="math inline">\(\ell\)</span>-adic cohomology <span class="math inline">\(H^\bullet_{\text{\&#39;et}}(X_{\bar k},\mathbb{Q}_\ell)\)</span> with its <span class="math inline">\(\mathop{\mathrm{Gal}}(\bar
+k/k)\)</span>-action, valued in <span class="math inline">\(\ell\)</span>-adic Galois representations — the <em>arithmetic/discrete</em> side.</p></li>
+</ul>
+</div>
+<div id="def:comp" class="definition">
+<p><strong>Definition 7</strong> (Comparison isomorphism; status <strong><span class="upright">S</span></strong>).  For a smooth variety <span class="math inline">\(X\)</span> over <span class="math inline">\(k\subset\mathbb{C}\)</span>, the Betti and de Rham realizations of <span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span> become isomorphic after extension of scalars to <span class="math inline">\(\mathbb{C}\)</span>: <span class="math display">\[\begin{equation}
+\mathop{\mathrm{comp}}:\ \mathop{\mathrm{Real}}_{\mathop{\mathrm{dR}}}(M)\otimes_k\mathbb{C}\ \xrightarrow{\ \sim\ }\
+\mathop{\mathrm{Real}}_{\mathop{\mathrm{B}}}(M)\otimes_\mathbb{Q}\mathbb{C},
+\label{eq:comp}
+\end{equation}\]</span> natural in the motive <span class="math inline">\(M\)</span> and compatible with tensor products and the weight and Hodge filtrations. Concretely, <span class="math inline">\(\mathop{\mathrm{comp}}\)</span> is the integration pairing: a de Rham class (an algebraic form) is paired against a Betti class (a topological cycle) by integration.</p>
+</div>
+<div id="def:period" class="definition">
+<p><strong>Definition 8</strong> (Period; status <strong><span class="upright">S</span></strong>).  Fix a <span class="math inline">\(k\)</span>-rational basis of <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathop{\mathrm{dR}}}(M)\)</span> and a <span class="math inline">\(\mathbb{Q}\)</span>-rational basis of <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathop{\mathrm{B}}}(M)\)</span>. The matrix of the comparison isomorphism <a href="#eq:comp" data-reference-type="eqref" data-reference="eq:comp">[eq:comp]</a> in these bases is the <em>period matrix</em> of <span class="math inline">\(M\)</span>; its entries are the <em>periods</em> of <span class="math inline">\(M\)</span>. Each entry is a number of the form <span class="math inline">\(\int_\Gamma\omega\)</span> for <span class="math inline">\(\omega\)</span> a de Rham basis form and <span class="math inline">\(\Gamma\)</span> a Betti basis cycle.</p>
+</div>
+<p>Periods are, by <a href="#def:period" data-reference-type="ref+Label" data-reference="def:period">8</a>, exactly the numerical content of the comparison isomorphism. The Kontsevich–Zagier period ring <span class="math inline">\(\mathcal{P}\)</span> <span class="citation" data-cites="KontsevichZagier2001"></span> is the <span class="math inline">\(\mathbb{Q}\)</span>-algebra generated by all such numbers as <span class="math inline">\(M\)</span> ranges over motives of varieties over <span class="math inline">\(\overline{\mathbb{Q}}\)</span>; it contains <span class="math inline">\(\overline{\mathbb{Q}}\)</span>, <span class="math inline">\(\log 2\)</span>, <span class="math inline">\(\pi\)</span>, <span class="math inline">\(\zeta(3)\)</span>, and the amplitude constants of perturbative QFT.</p>
+<h1 data-number="6" id="sec:realization"><span class="header-section-number">6</span> The Realization Chain and the Period Interpretation</h1>
+<h2 data-number="6.1" id="the-functional-essence-reading"><span class="header-section-number">6.1</span> The functional-essence reading</h2>
+<p>We now attach the physical semantics. It is a proposed reading, status <strong><span class="upright">H</span></strong>, and <a href="#def:motive" data-reference-type="ref+Label" data-reference="def:motive">2</a>’s caution box governs it.</p>
+<div id="def:fe" class="definition">
+<p><strong>Definition 9</strong> (Functional-essence interpretation; status <strong><span class="upright">H</span></strong>).  Write <span class="math inline">\(\mathop{\mathrm{FE}}(X):=\mathop{\mathrm{Mot}}(X)\)</span>, read as “the invariant, pre-numerical structure from which the various functional readings, cohomological realizations, periods, and numerical shadows of <span class="math inline">\(X\)</span> are realized.” Under this reading the motive is the <em>object</em> of physical information, and each realization functor is a particular <em>channel</em> through which that information is presented for calculation or measurement.</p>
+</div>
+<div id="def:chain" class="definition">
+<p><strong>Definition 10</strong> (Realization chain; status <strong><span class="upright">S</span></strong> as mathematics, <strong><span class="upright">H</span></strong> in its physical reading).  The realization chain is the composite <span class="math display">\[\begin{equation}
+X \ \xmapsto{\ \mathop{\mathrm{Mot}}\ }\ \mathop{\mathrm{Mot}}(X) \ \xmapsto{\ \mathop{\mathrm{Real}}_\alpha\ }\
+\mathop{\mathrm{Real}}_\alpha(\mathop{\mathrm{Mot}}(X)) \ \xmapsto{\ \mathop{\mathrm{per}}\ }\ \text{physical observable}.
+\label{eq:chain}
+\end{equation}\]</span> Mathematically each arrow is a functor or a pairing; physically (status <strong><span class="upright">H</span></strong>), the chain reads as “geometry <span class="math inline">\(\to\)</span> pre-numerical object <span class="math inline">\(\to\)</span> channel-specific presentation <span class="math inline">\(\to\)</span> measured number.”</p>
+</div>
+<p>The commuting square that makes “two calculations, one number” precise is: <span class="math display">\[\begin{tikzcd}[column sep=large, row sep=large]
+\mathop{\mathrm{Real}}_{\mathop{\mathrm{dR}}}(M)\otimes_k\mathbb{C}\arrow[r, &quot;\mathop{\mathrm{comp}}&quot;, &quot;\sim&quot;&#39;] \arrow[d, &quot;\text{choose } \omega&quot;&#39;]
+  &amp; \mathop{\mathrm{Real}}_{\mathop{\mathrm{B}}}(M)\otimes_\mathbb{Q}\mathbb{C}\arrow[d, &quot;\text{choose } \Gamma&quot;] \\
+\text{form side} \arrow[r, &quot;\int_\Gamma\,\cdot\,&quot;&#39;] &amp; \text{number } \mathop{\mathrm{per}}(\Pi)\in\mathbb{C}
+\end{tikzcd}\]</span> Reading the square: whether one starts from the analytic (de Rham) side by choosing a form <span class="math inline">\(\omega\)</span>, or from the topological (Betti) side by choosing a cycle <span class="math inline">\(\Gamma\)</span>, the pairing <span class="math inline">\(\int_\Gamma\omega\)</span> produces the <em>same</em> complex number. This is the motivic content of the physical statement that two different computational routes to an amplitude must agree.</p>
+<h2 data-number="6.2" id="the-sculpture-and-its-shadows"><span class="header-section-number">6.2</span> The sculpture and its shadows</h2>
+<p>A useful and honest picture: the motive is a sculpture, and the realizations are its shadows cast on different walls. The Betti shadow records how cycles wind; the de Rham shadow records how forms integrate; the étale shadow records how Galois acts. The shadows look different, but they are functorial images of one object, not merely analogous descriptions — this is exactly what <a href="#thm:huber" data-reference-type="ref+Label" data-reference="thm:huber">11</a> below makes rigorous. The period is the measurement that reconciles two of the shadows: it is the entry of the dictionary <span class="math inline">\(\mathop{\mathrm{comp}}\)</span> translating de Rham coordinates into Betti coordinates.</p>
+<div class="center">
+
+</div>
+<h1 data-number="7" id="sec:results"><span class="header-section-number">7</span> Core Results</h1>
+<p>We now state the two structural existence theorems that license the whole picture, and then work the two examples that anchor the library.</p>
+<h2 data-number="7.1" id="existence-of-comparison-realizations"><span class="header-section-number">7.1</span> Existence of comparison realizations</h2>
+<div id="thm:huber" class="theorem">
+<p><strong>Theorem 11</strong> (Existence of mixed realizations; status <strong><span class="upright">S</span></strong>, after Huber).  <em>There is a Tannakian category <span class="math inline">\(\mathrm{MR}(k)\)</span> of mixed realizations and a functor <span class="math display">\[\mathop{\mathrm{Real}}:\ \mathrm{DM}_{\mathrm{gm}}(k)\ \longrightarrow\ D^b(\mathrm{MR}(k))\]</span> from Voevodsky’s triangulated category of geometric motives, inducing on cohomology the classical Betti, de Rham, and <span class="math inline">\(\ell\)</span>-adic étale realizations together with their comparison isomorphisms.</em></p>
+</div>
+<div class="proof">
+<p><em>Discussion and reference.</em> This is the content of Huber’s construction of the realization functor for Voevodsky’s motives <span class="citation" data-cites="Huber2000"></span>, with its published corrigendum; see also André’s monograph <span class="citation" data-cites="Andre2004"></span> for the surrounding theory of motives and periods. The theorem is what upgrades the informal “sculpture and shadows” picture of <a href="#sec:realization" data-reference-type="ref+Label" data-reference="sec:realization">6</a> to a mathematical fact: the shadows (Betti/de Rham/étale) are honestly <em>functorial</em> images of one object in a triangulated category of motives, and the comparison isomorphisms between them are morphisms in <span class="math inline">\(\mathrm{MR}(k)\)</span>, not merely numerical coincidences. We do not reproduce the construction; the point for this paper is that the object at the top of <a href="#eq:chain" data-reference-type="eqref" data-reference="eq:chain">[eq:chain]</a> exists and its realizations are functorial. ◻</p>
+</div>
+<h2 data-number="7.2" id="unconditional-mixed-tate-motives"><span class="header-section-number">7.2</span> Unconditional mixed Tate motives</h2>
+<div id="thm:mtm" class="theorem">
+<p><strong>Theorem 12</strong> (Unconditional <span class="math inline">\(\mathrm{MTM}\)</span> over number fields; status <strong><span class="upright">S</span></strong>, after Levine, Deligne–Goncharov, Bloch–Kriz).  <em>Let <span class="math inline">\(k\)</span> be a number field, or the ring <span class="math inline">\(\mathcal{O}_{k,S}\)</span> of <span class="math inline">\(S\)</span>-integers for a finite set of places <span class="math inline">\(S\)</span>. Then the category <span class="math inline">\(\mathrm{MTM}(k)\)</span> of mixed Tate motives unramified outside <span class="math inline">\(S\)</span> is a neutral Tannakian category, unconditionally constructed — independent of the standard (still open) conjectures on general motives — via an explicit differential graded algebra model built from Bloch’s higher Chow groups (the Bloch–Kriz construction). For <span class="math inline">\(k=\mathbb{Q}\)</span> (unramified over <span class="math inline">\(\mathbb{Z}\)</span>) this category is generated by the motivic fundamental group of <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>, whose periods are the multiple zeta values (Brown); a general number field <span class="math inline">\(k\)</span> requires the cyclotomic variants of that fundamental group (punctures at roots of unity) or, equivalently, the full higher-Chow DGA. Its Tannaka group is an extension <span class="math display">\[1\ \to\ U\ \to\ G_{\mathrm{MTM}(k)}\ \to\ \mathbb{G}_m\ \to\ 1,\]</span> where <span class="math inline">\(\mathbb{G}_m\)</span> acts by the weight grading and <span class="math inline">\(U\)</span> is pro-unipotent with graded Lie algebra free on generators dual to <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(k)}(\mathbb{Q}(0),\mathbb{Q}(n))\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Discussion and reference.</em> The construction is due to Bloch–Kriz <span class="citation" data-cites="BlochKriz1994"></span>, with the Tannakian and fundamental-group formulation developed by Deligne–Goncharov <span class="citation" data-cites="DeligneGoncharov2005"></span> and Levine; Brown’s work over <span class="math inline">\(\mathbb{Z}\)</span> <span class="citation" data-cites="Brown2012ann"></span> is the arithmetic capstone. The extension structure of <span class="math inline">\(G_{\mathrm{MTM}(k)}\)</span> is what makes Rung IV’s Goncharov Lie coalgebra — built as the graded dual of the Lie algebra of the pro-unipotent radical <span class="math inline">\(U\)</span> — an actually-constructed object rather than a conjectural one. The freeness of the graded Lie algebra of <span class="math inline">\(U\)</span>, which underlies Rung IV’s structural theorem, is a consequence of Borel’s computation of the ranks of <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(k)}(\mathbb{Q}(0),\mathbb{Q}(n))\cong K_{2n-1}(k)\otimes\mathbb{Q}\)</span> (dimensions governed by Borel’s regulator, the subject of Rung V). We take the theorem as a citable input. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 13</em> (Why unconditionality matters here; status <strong><span class="upright">H</span></strong>).  For a physics-facing reader the significance of <a href="#thm:mtm" data-reference-type="ref+Label" data-reference="thm:mtm">12</a> is that the pre-numerical object we are invoking is not vaporware. One does not need to assume the standard conjectures to have a well-defined Tannakian category housing the motivic lifts of multiple polylogarithms and multiple zeta values. The “object behind the number” is, in the mixed Tate world relevant to most known amplitude computations, an object one can actually construct and compute with.</p>
+</div>
+<h2 data-number="7.3" id="the-kummer-motive-log-x-as-a-period"><span class="header-section-number">7.3</span> The Kummer motive: <span class="math inline">\(\log x\)</span> as a period</h2>
+<p>We now work in full the smallest nontrivial example, which is also one of the three load-bearing worked examples threaded through the whole library.</p>
+<div id="ex:kummer" class="example">
+<p><strong>Example 14</strong> (Kummer motive; status <strong><span class="upright">S</span></strong>).  Let <span class="math inline">\(X=\mathbb{G}_m=\mathbb{P}^1\setminus\{0,\infty\}\)</span> over a field <span class="math inline">\(k\subset\mathbb{C}\)</span> and fix <span class="math inline">\(x\in k^{\times}\)</span>. Consider the relative <em>homology</em> motive <span class="math display">\[M \ :=\ H_1\big(\mathbb{G}_m,\ \{1,x\}\big),\]</span> the motive of <span class="math inline">\(\mathbb{G}_m\)</span> relative to the two points <span class="math inline">\(1\)</span> and <span class="math inline">\(x\)</span>. (We take homology rather than cohomology precisely so that the period pairing below evaluates a de Rham <em>cohomology</em> class on a Betti <em>homology</em> cycle, and so that the weight filtration comes out as <span class="math inline">\(-2,0\)</span> in the normalization of <a href="#def:tate" data-reference-type="ref+Label" data-reference="def:tate">4</a>.) We compute its period.</p>
+<p><em>De Rham side.</em> The period pairing evaluates algebraic de Rham cohomology classes on the Betti homology of the pair. <span class="math inline">\(H^1_{\mathop{\mathrm{dR}}}(\mathbb{G}_m)\)</span> is one-dimensional, spanned by the logarithmic form <span class="math inline">\(\tfrac{dt}{t}\)</span>; the relative pair adds the weight-<span class="math inline">\(0\)</span> unit class <span class="math inline">\(e_0\)</span> dual to the <span class="math inline">\(0\)</span>-cycle <span class="math inline">\(\{1,x\}\)</span>. A convenient dual pairing basis is thus indexed by <span class="math inline">\(\{\,[\tfrac{dt}{t}],\ e_0\,\}\)</span>.</p>
+<p><em>Betti side.</em> <span class="math inline">\(H_1\)</span> of the pair is spanned by the class of a path <span class="math inline">\(\gamma\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(x\)</span> in <span class="math inline">\(\mathbb{C}^\times\)</span>, together with the class of the small loop around <span class="math inline">\(0\)</span>. A basis of <span class="math inline">\(\mathop{\mathrm{Real}}_{\mathop{\mathrm{B}}}(M)\)</span> is <span class="math inline">\(\{\,[\gamma],\ [\text{loop}]\,\}\)</span>.</p>
+<p><em>The period.</em> Pairing the form <span class="math inline">\(\tfrac{dt}{t}\)</span> with the path <span class="math inline">\(\gamma\)</span> gives <span class="math display">\[\begin{equation}
+\mathop{\mathrm{per}}(M)\ =\ \int_{\gamma}\frac{dt}{t}\ =\ \log x .
+\label{eq:logperiod}
+\end{equation}\]</span> The loop around <span class="math inline">\(0\)</span> pairs with <span class="math inline">\(\tfrac{dt}{t}\)</span> to give <span class="math inline">\(2\pi i\)</span>, the period of the Tate twist <span class="math inline">\(\mathbb{Q}(1)\)</span> sitting inside <span class="math inline">\(M\)</span>. Thus the period matrix of <span class="math inline">\(M\)</span> is, in the chosen bases, <span class="math display">\[\begin{pmatrix} 1 &amp; 0 \\ \log x &amp; 2\pi i \end{pmatrix},\]</span> whose upper-left <span class="math inline">\(1\)</span> records the motivic-weight-<span class="math inline">\(0\)</span> part <span class="math inline">\(\mathbb{Q}(0)\)</span>, whose lower-right <span class="math inline">\(2\pi i\)</span> records the motivic-weight-<span class="math inline">\((-2)\)</span> part <span class="math inline">\(\mathbb{Q}(1)\)</span>, and whose off-diagonal entry <span class="math inline">\(\log x\)</span> records the nontrivial <em>extension</em> gluing them.</p>
+</div>
+<div id="prop:ext" class="proposition">
+<p><strong>Proposition 15</strong> (The Kummer motive is a classified extension; status <strong><span class="upright">S</span></strong>).  <em>Throughout this subsection the base field is <span class="math inline">\(k=F\)</span>, i.e. Rung I’s kinematic domain regarded as a number field. The motive <span class="math inline">\(M=H_1(\mathbb{G}_m,\{1,x\})\)</span> of <a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a> is a nonsplit extension <span class="math display">\[0\ \to\ \mathbb{Q}(1)\ \to\ M\ \to\ \mathbb{Q}(0)\ \to\ 0,\]</span> and the assignment <span class="math inline">\(x\mapsto[M]\)</span> induces a canonical isomorphism of abelian groups <span class="math display">\[\begin{equation}
+\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}\!\big(\mathbb{Q}(0),\mathbb{Q}(1)\big)\ \cong\ F^{\times}\otimes\mathbb{Q},
+\label{eq:extF}
+\end{equation}\]</span> under which the class attached to <span class="math inline">\(x\in F^{\times}\)</span> has period <span class="math inline">\(\log x\)</span>. The extension is split if and only if <span class="math inline">\(x\)</span> is a root of unity (so <span class="math inline">\(\log x\in 2\pi i\,\mathbb{Q}\)</span>, i.e. zero in <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Weight considerations force any extension of <span class="math inline">\(\mathbb{Q}(0)\)</span> by <span class="math inline">\(\mathbb{Q}(1)\)</span> in <span class="math inline">\(\mathrm{MTM}(F)\)</span> to be a Kummer motive of the above shape; the weight filtration has <span class="math inline">\(\mathop{\mathrm{gr}}^W_0 M=\mathbb{Q}(0)\)</span> and <span class="math inline">\(\mathop{\mathrm{gr}}^W_{-2}M=\mathbb{Q}(1)\)</span> (with the normalization of <a href="#def:tate" data-reference-type="ref+Label" data-reference="def:tate">4</a>). The extension class is precisely the obstruction to a motivic splitting, and Yoneda’s description of <span class="math inline">\(\mathop{\mathrm{Ext}}^1\)</span> as isomorphism classes of such extensions gives a homomorphism <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\to\)</span> (Kummer motives). That this is an isomorphism onto <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span> is the motivic incarnation of Kummer theory: <span class="math inline">\(H^1\)</span> of <span class="math inline">\(\mathbb{G}_m\)</span> with its Galois/Hodge structure computes <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>, and multiplicativity <span class="math inline">\(\log(xy)=\log x+\log y\)</span> matches the group law on extensions (Baer sum). Splitting exactly when <span class="math inline">\(\log x\in
+2\pi i\,\mathbb{Q}\)</span> is the statement that <span class="math inline">\(x\)</span> is a root of unity. See <span class="citation" data-cites="DeligneGoncharov2005 Andre2004"></span>. ◻</p>
+</div>
+<div id="rem:groundfloor" class="remark">
+<p><em>Remark 16</em> (The ground floor of the hierarchy; status <strong><span class="upright">H</span></strong>).  Equation <a href="#eq:extF" data-reference-type="eqref" data-reference="eq:extF">[eq:extF]</a> is the precise sense in which Rung I’s raw ratios <span class="math inline">\(F^{\times}\)</span> are not merely “inputs” to the later machinery but are <em>literally</em> the irreducible weight-one building blocks — the primitives — of the entire coalgebraic edifice that Rung IV erects. As pure mathematics <a href="#eq:extF" data-reference-type="eqref" data-reference="eq:extF">[eq:extF]</a> is status <strong><span class="upright">S</span></strong>; the physical reading “the domain of observable ratios is the ground floor of the whole informational hierarchy” is status <strong><span class="upright">H</span></strong>. In the functional-essence language (<a href="#def:fe" data-reference-type="ref+Label" data-reference="def:fe">9</a>), <span class="math inline">\(\log x\)</span> is a numerical shadow of the Kummer motive, and the Kummer motive is the pre-numerical source common to every way of presenting <span class="math inline">\(\log x\)</span>.</p>
+</div>
+<h2 data-number="7.4" id="the-motivic-fundamental-group-multiple-polylogarithms-as-periods"><span class="header-section-number">7.4</span> The motivic fundamental group: multiple polylogarithms as periods</h2>
+<div id="ex:pi1mot" class="example">
+<p><strong>Example 17</strong> (Periods of <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span>; status <strong><span class="upright">S</span></strong>).  The single-variable multiple polylogarithms <span class="math display">\[\mathop{\mathrm{Li}}_{n_1,\dots,n_d}(x)
+ \ =\ \sum_{0&lt;k_1&lt;\cdots&lt;k_d} \frac{x^{k_d}}
+      {k_1^{n_1}\cdots k_d^{n_d}}\]</span> of Rung II are periods of the motivic fundamental group <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span> <span class="citation" data-cites="Goncharov2001"></span>. (More precisely, since the iterated integration runs from <span class="math inline">\(0\)</span> to a variable endpoint <span class="math inline">\(x\)</span>, these are periods of the motivic fundamental <em>groupoid</em> with a tangential basepoint at <span class="math inline">\(0\)</span>; the fundamental group is recovered as the automorphisms of a single fibre, and the mixed Hodge structure on this object is due to Hain <span class="citation" data-cites="Hain1987"></span>.) Concretely, the pro-unipotent de Rham fundamental group of the thrice-punctured line has coordinate ring the shuffle algebra on two generators <span class="math inline">\(\{\omega_0,\omega_1\}\)</span> with <span class="math inline">\(\omega_0=\tfrac{dt}{t}\)</span>, <span class="math inline">\(\omega_1=\tfrac{dt}{1-t}\)</span>; iterated integration of words in <span class="math inline">\(\omega_0,\omega_1\)</span> along the straight path from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span> produces exactly these single-variable multiple polylogarithms (hyperlogarithms), and the comparison with the Betti fundamental group realizes them as periods. The multiple zeta values arise as their regularized values at <span class="math inline">\(x=1\)</span>. The fully multivariable multiple polylogarithms <span class="math inline">\(\mathop{\mathrm{Li}}_{n_1,\dots,n_d}(x_1,\dots,x_d)\)</span> are not periods of the thrice-punctured line alone: they require the motivic fundamental groups of configuration spaces <span class="math inline">\(\mathcal{M}_{0,n}\)</span> (equivalently, of <span class="math inline">\(\mathbb{P}^1\)</span> with additional punctures), a larger but structurally parallel object. In all cases the motivic lifts <span class="math inline">\(\mathop{\mathrm{Li}}^{\mathfrak m}_{n_1,\dots,n_d}\)</span> generate the mixed Tate part of the Hopf algebra <span class="math inline">\(\mathcal{H}\)</span> on which Rung IV’s coproduct acts.</p>
+</div>
+<div id="prop:weightone" class="proposition">
+<p><strong>Proposition 18</strong> (Weight-one periods are logarithms; status <strong><span class="upright">S</span></strong>).  <em>The weight-one part of the mixed Tate story reduces to <a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a>: the only weight-one framed mixed Tate motives over <span class="math inline">\(F\)</span> are the Kummer motives, their periods are the logarithms <span class="math inline">\(\log x\)</span> for <span class="math inline">\(x\in F^{\times}\)</span>, and <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\cong F^{\times}\otimes\mathbb{Q}\)</span> by <a href="#prop:ext" data-reference-type="ref+Label" data-reference="prop:ext">15</a>. Consequently the weight-one primitives of the library’s coalgebra are canonically <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>, a fact that Rung IV promotes to the base case of its structural induction.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Weight one cannot split as a sum of two positive weights, so a weight-one framed mixed Tate motive is an extension of <span class="math inline">\(\mathbb{Q}(0)\)</span> by <span class="math inline">\(\mathbb{Q}(1)\)</span> up to twist; these are exactly the Kummer motives of <a href="#prop:ext" data-reference-type="ref+Label" data-reference="prop:ext">15</a>, with periods <span class="math inline">\(\log x\)</span>. The identification of primitives with <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span> is then <a href="#eq:extF" data-reference-type="eqref" data-reference="eq:extF">[eq:extF]</a>. ◻</p>
+</div>
+<div id="ex:dilog" class="example">
+<p><strong>Example 19</strong> (The dilogarithm motive; status <strong><span class="upright">S</span></strong>).  The classical dilogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_2(x)=\sum_{k\ge1}x^k/k^2\)</span> <span class="citation" data-cites="Zagier2007"></span> is the weight-two period attached to a framed mixed Tate motive <span class="math inline">\(\mathop{\mathrm{Li}}_2^{\mathfrak m}(x)\)</span> whose period matrix, in a suitable basis, takes the block form <span class="math display">\[\begin{pmatrix}
+1 &amp; 0 &amp; 0 \\
+-\log(1-x) &amp; 2\pi i &amp; 0 \\
+\mathop{\mathrm{Li}}_2(x) &amp; 2\pi i\log x &amp; (2\pi i)^2
+\end{pmatrix},\]</span> a unipotent lower-triangular matrix with <span class="math inline">\(1,2\pi i,(2\pi i)^2\)</span> on the diagonal recording the Tate twists <span class="math inline">\(\mathbb{Q}(0),\mathbb{Q}(1),\mathbb{Q}(2)\)</span> (of motivic weights <span class="math inline">\(0,-2,-4\)</span>) and the entries <span class="math inline">\(\log(1-x)\)</span>, <span class="math inline">\(\log x\)</span>, <span class="math inline">\(\mathop{\mathrm{Li}}_2(x)\)</span> recording the successive extensions. The presence of <span class="math inline">\(\log(1-x)\)</span> and <span class="math inline">\(\log x\)</span> in the first column is the motivic origin of the branch loci <span class="math inline">\(x=1\)</span> and <span class="math inline">\(x=0\)</span> of the dilogarithm; that these two weight-one logarithms are the “constituents” of <span class="math inline">\(\mathop{\mathrm{Li}}_2\)</span> is exactly what Rung IV’s cobracket <span class="math inline">\(\delta\,\mathop{\mathrm{Li}}_2^{\mathfrak
+m}(x)=\log(1-x)\wedge\log(x)\)</span> records. Here we only note that the entries are all periods of one motive: the dilogarithm’s transcendental value and the two logarithms are shadows of a single pre-numerical object.</p>
+</div>
+<p><a href="#ex:dilog" data-reference-type="ref+Label" data-reference="ex:dilog">19</a> previews the payoff of the whole ladder. In Rung II the five-term relation constrains <span class="math inline">\(\mathop{\mathrm{Li}}_2\)</span> evaluated at cross-ratios; in Rung IV the same data becomes the cobracket into <span class="math inline">\(\bigwedge^2\)</span> of weight-one primitives; in Rung V the Bloch–Wigner single-valued version becomes a regulator producing a real number. The present rung’s job is only to certify that all of these live over one motive.</p>
+<h1 data-number="8" id="sec:prenumerical"><span class="header-section-number">8</span> The Emergent Property: The Pre-Numerical Object Behind Measurement</h1>
+<h2 data-number="8.1" id="statement-of-the-emergent-property"><span class="header-section-number">8.1</span> Statement of the emergent property</h2>
+<p>Each rung of the library names one emergent structural property that the level below cannot express. Rung I disciplines a <em>domain</em> of values; it cannot say which <em>functions</em> live on that domain. Rung II supplies the functions — polylogarithms and iterated integrals — and their weight grading; but it treats the special constants those functions produce (the values <span class="math inline">\(\zeta(3)\)</span>, <span class="math inline">\(\log 2\)</span>, <span class="math inline">\(\mathop{\mathrm{Li}}_2(1/2)\)</span>, and so on) as brute transcendental facts, with no explanation of why the <em>same</em> constants recur across unrelated computations. The emergent property of the present rung is exactly that explanation.</p>
+<blockquote>
+<p><strong>Emergent property (Rung III).</strong> The specific transcendental numbers of Rung II are <em>periods</em>: numerical shadows of one underlying geometric-arithmetic object, the motive. Physics observes the shadow; the motive is the pre-numerical object behind the measurement.</p>
+</blockquote>
+<p>Formally, this is the passage from the number <span class="math inline">\(\mathcal{A}\)</span> to the object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> in the master formula <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a>, <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span>. Rung II wrote down <span class="math inline">\(\mathcal{A}\)</span> as a value of a special function. Rung III asserts, and <a href="#thm:huber,thm:mtm" data-reference-type="ref+Label" data-reference="thm:huber,thm:mtm">[thm:huber,thm:mtm]</a> and <a href="#ex:kummer,ex:pi1mot" data-reference-type="ref+Label" data-reference="ex:kummer,ex:pi1mot">[ex:kummer,ex:pi1mot]</a> substantiate, that <span class="math inline">\(\mathcal{A}\)</span> is the period of a genuine object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> in a Tannakian category, and that the object — not the number — is the primary carrier of the physical information.</p>
+<h2 data-number="8.2" id="why-the-same-numbers-recur"><span class="header-section-number">8.2</span> Why the same numbers recur</h2>
+<p>The recurrence puzzle of <a href="#sec:intro" data-reference-type="ref+Label" data-reference="sec:intro">1</a> now has a structural answer, status <strong><span class="upright">S</span></strong> as mathematics and <strong><span class="upright">H</span></strong> in its physical reading.</p>
+<div id="prop:recur" class="proposition">
+<p><strong>Proposition 20</strong> (Recurrence via shared motives; status <strong><span class="upright">S</span></strong>/<strong><span class="upright">H</span></strong>).  <em>Suppose two period data <span class="math inline">\(\Pi_1=(X_1,D_1,\omega_1,\Gamma_1)\)</span> and <span class="math inline">\(\Pi_2=(X_2,D_2,\omega_2,\Gamma_2)\)</span> have motives <span class="math inline">\(M_1=\mathop{\mathrm{Mot}}(X_1,D_1)\)</span>, <span class="math inline">\(M_2=\mathop{\mathrm{Mot}}(X_2,D_2)\)</span> that share a common subquotient motive <span class="math inline">\(N\)</span> in <span class="math inline">\(\mathrm{MTM}(F)\)</span>. Then the periods of <span class="math inline">\(N\)</span> appear as <span class="math inline">\(\mathbb{Q}\)</span>-linear combinations among both <span class="math inline">\(\mathop{\mathrm{per}}(\Pi_1)\)</span> and <span class="math inline">\(\mathop{\mathrm{per}}(\Pi_2)\)</span>. In particular, two physically unrelated Feynman integrals whose motivic lifts both contain the Tate motive <span class="math inline">\(\mathbb{Q}(n)\)</span> (or a common polylogarithm motive) will exhibit the same constants (<span class="math inline">\(\pi^{2n}\)</span>, the same <span class="math inline">\(\zeta\)</span>-values, and so on) in their evaluations.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Periods are functorial: a morphism of motives <span class="math inline">\(N\hookrightarrow M_i\)</span> induces, via the comparison isomorphism <a href="#eq:comp" data-reference-type="eqref" data-reference="eq:comp">[eq:comp]</a> and <a href="#thm:huber" data-reference-type="ref+Label" data-reference="thm:huber">11</a>, an inclusion of period matrices, so the period matrix of <span class="math inline">\(N\)</span> is a submatrix (up to <span class="math inline">\(\mathbb{Q}\)</span>-linear change of basis) of that of <span class="math inline">\(M_i\)</span>. Hence the numbers realizing <span class="math inline">\(N\)</span> occur in both <span class="math inline">\(\mathop{\mathrm{per}}(\Pi_1)\)</span> and <span class="math inline">\(\mathop{\mathrm{per}}(\Pi_2)\)</span>. The physical reading — that this is <em>why</em> amplitudes share constants — is status <strong><span class="upright">H</span></strong> because it presumes each amplitude admits a motivic lift, which is established for mixed Tate cases (e.g. <span class="math inline">\(\phi^4\)</span> periods) but open in general <span class="citation" data-cites="Brown2009feyn Brown2012ann"></span>. ◻</p>
+</div>
+<p>The mathematical content of <a href="#prop:recur" data-reference-type="ref+Label" data-reference="prop:recur">20</a> is modest — functoriality of periods — but the shift in viewpoint is the whole point of the rung. Before Rung III, “<span class="math inline">\(\zeta(3)\)</span> appears again” is a coincidence to be checked case by case. After Rung III, it is the visible trace of a shared pre-numerical object, and the right question becomes “<em>which</em> motive is common, and what is its structure?” — a question Rung IV answers with the coproduct.</p>
+<h2 data-number="8.3" id="measurement-as-realization"><span class="header-section-number">8.3</span> Measurement as realization</h2>
+<p>Under the functional-essence reading (<a href="#def:fe" data-reference-type="ref+Label" data-reference="def:fe">9</a>), a measurement is the evaluation of the realization chain <a href="#eq:chain" data-reference-type="eqref" data-reference="eq:chain">[eq:chain]</a>: an experiment fixes a kinematic configuration (Rung I), the theory attaches an amplitude object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> (Rung III), and the number the experiment reports is <span class="math inline">\(\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span> (Rung V). The motive is prior to the number in the strong sense that the same motive supports <em>all</em> of the number’s presentations: its de Rham integrand, its Betti integration cycle, its Galois symmetries. The number is the value of one pairing; the object is what makes all the pairings cohere.</p>
+<div class="center">
+
+</div>
+<h1 data-number="9" id="sec:nontate"><span class="header-section-number">9</span> The Non-Tate Boundary</h1>
+<p>The tame story of this paper — everything expressible through mixed Tate motives, hence through logarithms, polylogarithms, and multiple zeta values — has a precise boundary, and honesty requires marking it here even though its full statement and proof belong to Rung IV.</p>
+<div id="prop:nontate" class="proposition">
+<p><strong>Proposition 21</strong> (Non-Tate obstruction, forward statement; status <strong><span class="upright">S</span></strong>).  <em>There exist motivic amplitude objects whose motivic lift contains, as a subquotient, the motive <span class="math inline">\(H^1(E)\)</span> of an elliptic curve <span class="math inline">\(E/k\)</span> with <span class="math inline">\(\mathop{\mathrm{End}}(E)=\mathbb{Z}\)</span> (or, more generally, a non-Tate simple motive). For such an object:</em></p>
+<ol>
+<li><p><em>its motivic lift is <em>not</em> a comodule element over the mixed Tate Hopf algebra of iterated integrals of <span class="math inline">\(d\log\)</span>-forms;</em></p></li>
+<li><p><em>the weight-graded polylogarithmic anatomy of the tame theory is unavailable: the period matrix contains the elliptic periods <span class="math inline">\(\omega_1,\omega_2\)</span> and quasi-periods <span class="math inline">\(\eta_1,\eta_2\)</span> of <span class="math inline">\(E\)</span>, not <span class="math inline">\(\mathbb{Q}\)</span>-linear combinations of multiple zeta values;</em></p></li>
+<li><p><em>one must replace the mixed Tate Hopf algebra by an elliptic-polylogarithm coalgebra, over which the decomposition machinery is restored.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Sketch; full proof is Rung IV’s.</em> The simple objects of <span class="math inline">\(\mathrm{MTM}(k)\)</span> are only the Tate twists <span class="math inline">\(\mathbb{Q}(n)\)</span>, of Hodge type <span class="math inline">\((p,p)\)</span>; but <span class="math inline">\(H^1(E)\)</span> is simple of rank two with <span class="math inline">\(h^{1,0}=h^{0,1}=1\)</span>, hence not Tate. Its period matrix <span class="math inline">\(\left(\begin{smallmatrix}\omega_1&amp;\omega_2\\\eta_1&amp;\eta_2\end{smallmatrix}\right)\)</span> satisfies the Legendre relation <span class="math inline">\(\omega_1\eta_2-\omega_2\eta_1=2\pi i\)</span>, and for <span class="math inline">\(E\)</span> without complex multiplication <span class="math inline">\(\omega_1\)</span> is not a <span class="math inline">\(\mathbb{Q}\)</span>-linear combination of powers of <span class="math inline">\(\pi\)</span> and multiple zeta values — a structural consequence of the non-mixed-Tate Tannakian/Galois type of <span class="math inline">\(H^1(E)\)</span> (its Hodge and <span class="math inline">\(\ell\)</span>-adic realizations lie outside the Tate sub-Tannakian category), independently of classical transcendence bounds. Were the object a comodule element over the mixed Tate Hopf algebra, its coaction would express all its “anatomy” using only Tate generators, contradicting the presence of <span class="math inline">\(H^1(E)\)</span> with its genuinely modular (<span class="math inline">\(\mathrm{SL}_2(\mathbb{Z})\)</span>) monodromy. The correct home is the Hopf algebra of iterated integrals of modular forms on <span class="math inline">\(E\)</span> <span class="citation" data-cites="LevinRacinet2007 BroedelDuhrDulatTancredi2018"></span>. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 22</em> (Status of the boundary; status <strong><span class="upright">S</span></strong>).  <a href="#prop:nontate" data-reference-type="ref+Label" data-reference="prop:nontate">21</a> is the precise, citable form of the standard limitation “not every physical observable is known to be a period expressible in the tame (mixed Tate) coalgebra.” It is <em>not</em> a defect of the realization picture of this paper: elliptic and modular motives are perfectly good motives with perfectly good realizations and periods. What fails at the boundary is only the <em>tameness</em> that makes the weight-graded polylogarithmic bookkeeping finite-dimensional in each weight. The realization chain <a href="#eq:chain" data-reference-type="eqref" data-reference="eq:chain">[eq:chain]</a> survives the boundary; the mixed Tate simplification does not.</p>
+</div>
+<h1 data-number="10" id="sec:ladder"><span class="header-section-number">10</span> Placement in the Modular Ladder</h1>
+<p>We record how this rung receives from Rung II and hands off to Rungs IV and V. The library is modular: each of these hand-offs is a concrete mathematical fact, not a promissory note.</p>
+<h4 data-number="10.0.0.1" id="received-from-rung-ii."><span class="header-section-number">10.0.0.1</span> Received from Rung II.</h4>
+<p>Rung II produces the multiple polylogarithms and their special values as the transcendental functions and constants of perturbative computation, graded by weight. <a href="#ex:pi1mot" data-reference-type="ref+Label" data-reference="ex:pi1mot">17</a> is the hand-off: those functions’ values are periods of <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span>. Rung III explains <em>why</em> particular numbers recur across unrelated calculations (<a href="#prop:recur" data-reference-type="ref+Label" data-reference="prop:recur">20</a>): they are shadows of the same pre-numerical source.</p>
+<h4 data-number="10.0.0.2" id="handed-to-rung-iv."><span class="header-section-number">10.0.0.2</span> Handed to Rung IV.</h4>
+<p><a href="#thm:mtm" data-reference-type="ref+Label" data-reference="thm:mtm">12</a> supplies the actually-constructed Hopf algebra <span class="math inline">\(\mathcal{H}\)</span> of motivic periods on which Rung IV’s coproduct <span class="math inline">\(\Delta\)</span> and cobracket <span class="math inline">\(\delta\)</span> act. Without Rung III, the coproduct of Rung IV would be a purely formal operation on an unconstructed object; with it, <span class="math inline">\(\Delta\)</span> acts on a real Tannakian object whose primitives are <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span> (<a href="#prop:weightone" data-reference-type="ref+Label" data-reference="prop:weightone">18</a>).</p>
+<h4 data-number="10.0.0.3" id="handed-to-rung-v."><span class="header-section-number">10.0.0.3</span> Handed to Rung V.</h4>
+<p>The period map <span class="math inline">\(\mathop{\mathrm{per}}\)</span> of <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> and <a href="#eq:master5" data-reference-type="eqref" data-reference="eq:master5">[eq:master5]</a> is the specific realization <span class="math inline">\(\alpha=\mathop{\mathrm{per}}\)</span> that Rung V evaluates against a concrete integration cycle to produce a measurable real (or complex) number. <a href="#def:period" data-reference-type="ref+Label" data-reference="def:period">8</a>’s period matrix is exactly the datum Rung V’s regulator refines. The closure of the ladder — that the number Rung V produces is itself a new element of Rung I’s domain <span class="math inline">\(F^{\times}\)</span> — is the synthesis rung’s concern; here we only note that <a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a>’s <span class="math inline">\(\log x\)</span> is manifestly such a number.</p>
+<div class="center">
+
+</div>
+<h1 data-number="11" id="sec:discussion"><span class="header-section-number">11</span> Discussion and Limitations</h1>
+<h2 data-number="11.1" id="what-is-and-is-not-claimed"><span class="header-section-number">11.1</span> What is and is not claimed</h2>
+<p>The mathematics assembled here is standard: <a href="#thm:huber" data-reference-type="ref+Label" data-reference="thm:huber">11</a> (Huber), <a href="#thm:mtm" data-reference-type="ref+Label" data-reference="thm:mtm">12</a> (Bloch–Kriz, Deligne–Goncharov, Levine, Brown), <a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a>/<a href="#prop:ext" data-reference-type="ref+Label" data-reference="prop:ext">15</a> (Kummer theory, classical), and <a href="#ex:pi1mot" data-reference-type="ref+Label" data-reference="ex:pi1mot">17</a> (Goncharov’s multiple polylogarithms as periods) are all established results, cited to primary sources. Our contribution is their assembly around the perspective of the pre-numerical object, and the explicit status labelling of the physical reading.</p>
+<p>We reiterate the four standing limitations of the library, as they bear on this rung:</p>
+<ol>
+<li><p><em>Analogy is not theory.</em> The S/H/P labels are part of the formalism. The strongest claims here are status <strong><span class="upright">S</span></strong> as mathematics; their universal physical reading is labelled <strong><span class="upright">H</span></strong>.</p></li>
+<li><p><em>Motives are not “the functions of” an object.</em> The functional-essence reading (<a href="#def:fe" data-reference-type="ref+Label" data-reference="def:fe">9</a>) is status <strong><span class="upright">H</span></strong> throughout and must never be presented as Grothendieck’s definition (see the caution box after <a href="#def:motive" data-reference-type="ref+Label" data-reference="def:motive">2</a>).</p></li>
+<li><p><em>No single universal functor <span class="math inline">\(\mathrm{Math}\to\mathrm{Phys}\)</span>.</em> Each realization is a local, channel-specific construction, not a global claim.</p></li>
+<li><p><em>Not every observable is a tame period.</em> <a href="#prop:nontate" data-reference-type="ref+Label" data-reference="prop:nontate">21</a> (the Non-Tate obstruction) makes this a precise, citable limitation rather than a vague caveat.</p></li>
+</ol>
+<h2 data-number="11.2" id="status-statistics-of-this-paper"><span class="header-section-number">11.2</span> Status statistics of this paper</h2>
+<p>Following the discipline of <a href="#sec:status" data-reference-type="ref+Label" data-reference="sec:status">3</a>, we tabulate the status labels attached to the paper’s numbered mathematical statements and to the dictionary entries most specific to this rung.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Item</strong></th>
+<th style="text-align: center;"><strong>Kind</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#thm:huber" data-reference-type="ref+Label" data-reference="thm:huber">11</a> (mixed realizations)</td>
+<td style="text-align: center;">theorem</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:mtm" data-reference-type="ref+Label" data-reference="thm:mtm">12</a> (unconditional <span class="math inline">\(\mathrm{MTM}\)</span>)</td>
+<td style="text-align: center;">theorem</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:ext" data-reference-type="ref+Label" data-reference="prop:ext">15</a> (<span class="math inline">\(\mathop{\mathrm{Ext}}^1\cong F^{\times}\otimes\mathbb{Q}\)</span>)</td>
+<td style="text-align: center;">proposition</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:weightone" data-reference-type="ref+Label" data-reference="prop:weightone">18</a> (weight-one <span class="math inline">\(=\)</span> logs)</td>
+<td style="text-align: center;">proposition</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:recur" data-reference-type="ref+Label" data-reference="prop:recur">20</a> (recurrence via shared motives)</td>
+<td style="text-align: center;">proposition</td>
+<td style="text-align: center;"><strong><span class="upright">S/H</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:nontate" data-reference-type="ref+Label" data-reference="prop:nontate">21</a> (Non-Tate obstruction)</td>
+<td style="text-align: center;">proposition</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#def:fe" data-reference-type="ref+Label" data-reference="def:fe">9</a> (functional essence)</td>
+<td style="text-align: center;">definition</td>
+<td style="text-align: center;"><strong><span class="upright">H</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#def:chain" data-reference-type="ref+Label" data-reference="def:chain">10</a> (realization chain)</td>
+<td style="text-align: center;">definition</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong>/<strong><span class="upright">H</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive as pre-numerical essence</td>
+<td style="text-align: center;">dictionary</td>
+<td style="text-align: center;"><strong><span class="upright">S/H</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti / de Rham / Hodge realization</td>
+<td style="text-align: center;">dictionary</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Étale realization</td>
+<td style="text-align: center;">dictionary</td>
+<td style="text-align: center;"><strong><span class="upright">S/H</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Comparison isomorphism</td>
+<td style="text-align: center;">dictionary</td>
+<td style="text-align: center;"><strong><span class="upright">S</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Physical reality as realization layer</td>
+<td style="text-align: center;">ontology</td>
+<td style="text-align: center;"><strong><span class="upright">P</span></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The distribution is deliberately weighted toward <strong><span class="upright">S</span></strong>: the rung’s job is to supply a <em>well-founded object</em>, and well-foundedness is a mathematical matter. The single <strong><span class="upright">P</span></strong> entry is the library’s standing ontological proposal, retained here only in the caution box of <a href="#sec:prenumerical" data-reference-type="ref+Label" data-reference="sec:prenumerical">8</a> and never used as a premise in a proof.</p>
+<h2 data-number="11.3" id="open-questions-for-downstream-work"><span class="header-section-number">11.3</span> Open questions for downstream work</h2>
+<p>Two questions flagged in the library’s knowledge base bear directly on this rung. First, the precise conditions under which <span class="math inline">\(\mathrm{MTM}(k)\)</span> is well-behaved for a <em>general</em> field <span class="math inline">\(k\)</span> (not a number field) remain subtle; the unconditional construction of <a href="#thm:mtm" data-reference-type="ref+Label" data-reference="thm:mtm">12</a> is a number-field statement. Second, a fully worked, elementary (non-Tannakian) exposition of Huber’s comparison functor, built upward from <a href="#ex:kummer,ex:dilog" data-reference-type="ref+Label" data-reference="ex:kummer,ex:dilog">[ex:kummer,ex:dilog]</a>, would make the realization picture accessible to physicists without the machinery of triangulated categories; the present paper takes a step in that direction but does not complete it.</p>
+<h1 data-number="12" id="sec:conclusion"><span class="header-section-number">12</span> Conclusion</h1>
+<p>We have developed the third rung of a modular library: the recognition that the transcendental constants of perturbative physics are periods, the numerical shadows of motives, and that the motive — a pre-numerical object in a Tannakian category — is the primary carrier of physical information. The realization functors (Betti, de Rham, Hodge, étale) and the comparison isomorphism make “two calculations, one number” a functorial fact; the Kummer motive exhibits <span class="math inline">\(\log x\)</span> as a period of a classified extension, and the motivic fundamental group of the thrice-punctured line exhibits the multiple polylogarithms as periods. The emergent property named by the rung is the pre-numerical object behind measurement: the shift from asking “what number is this?” to asking “what object is this the shadow of?”</p>
+<p>The next rung supplies the decomposition law that acts on this object — the Hopf-algebraic coproduct and the Goncharov Lie coalgebra’s cobracket — turning “what is this amplitude made of?” into a provable statement about iterated cuts terminating at the weight-one primitives <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span> this paper has identified. The rung after that evaluates the object against a cycle, producing the number an experiment could compare to data, and closing the ladder into a loop.</p>
+<h1 data-number="13" id="app:notation"><span class="header-section-number">13</span> Notation Reference</h1>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Symbol</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F,\ F^{\times}\)</span></td>
+<td style="text-align: left;">field and its multiplicative group (kinematic domain)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">base field, <span class="math inline">\(k\subset\mathbb{C}\)</span>, characteristic zero</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span></td>
+<td style="text-align: left;">motive of a variety <span class="math inline">\(X\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{MM}(k),\ \mathrm{MTM}(k)\)</span></td>
+<td style="text-align: left;">mixed motives; mixed Tate motives over <span class="math inline">\(k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{Q}(n)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span>-th Tate twist, period <span class="math inline">\((2\pi i)^n\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Real}}_\alpha\)</span></td>
+<td style="text-align: left;">realization functor, <span class="math inline">\(\alpha\in\{\mathop{\mathrm{B}},\mathop{\mathrm{dR}},\mathrm{Hdg},\text{\&#39;et}\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{comp}}\)</span></td>
+<td style="text-align: left;">comparison isomorphism, <a href="#eq:comp" data-reference-type="eqref" data-reference="eq:comp">[eq:comp]</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{per}}(\Pi)=\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;">period of a period datum <span class="math inline">\(\Pi=(X,D,\omega,\Gamma)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span></td>
+<td style="text-align: left;">motivic amplitude object; <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{H}\)</span></td>
+<td style="text-align: left;">Hopf algebra of motivic periods (Rung IV)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{L}\)</span></td>
+<td style="text-align: left;">Goncharov Lie coalgebra (Rung IV)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span></td>
+<td style="text-align: left;">motivic fundamental group of the punctured line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cong F^{\times}\otimes\mathbb{Q}\)</span>, Kummer classes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="14" id="app:worked"><span class="header-section-number">14</span> The Comparison Isomorphism as “One Number, Two Routes”</h1>
+<p>We give the smallest fully explicit instance of <a href="#def:comp" data-reference-type="ref+Label" data-reference="def:comp">7</a>, complementary to <a href="#ex:kummer" data-reference-type="ref+Label" data-reference="ex:kummer">14</a>. Take <span class="math inline">\(M=\mathbb{Q}(1)=H_1(\mathbb{G}_m)\)</span>, the homology motive whose period is <span class="math inline">\(2\pi i\)</span>. Its de Rham realization pairs against the one-dimensional space <span class="math inline">\(H^1_{\mathop{\mathrm{dR}}}(\mathbb{G}_m)\)</span> spanned by the algebraic class <span class="math inline">\([\tfrac{dt}{t}]\)</span>; its Betti realization is the one-dimensional <span class="math inline">\(\mathbb{Q}\)</span>-vector space spanned by the class <span class="math inline">\([\sigma]\)</span> of the unit circle <span class="math inline">\(\sigma:\theta\mapsto e^{2\pi i\theta}\)</span>, <span class="math inline">\(\theta\in[0,1]\)</span>. The comparison isomorphism <a href="#eq:comp" data-reference-type="eqref" data-reference="eq:comp">[eq:comp]</a> is the pairing of <span class="math inline">\([\tfrac{dt}{t}]\)</span> against <span class="math inline">\([\sigma]\)</span>, and <span class="math display">\[\int_\sigma \frac{dt}{t}
+ \ =\ \int_0^1 \frac{2\pi i\, e^{2\pi i\theta}}{e^{2\pi i\theta}}\,d\theta
+ \ =\ 2\pi i .\]</span> Thus the single period of <span class="math inline">\(\mathbb{Q}(1)\)</span> is <span class="math inline">\(2\pi i\)</span>, exactly as asserted in <a href="#def:tate" data-reference-type="ref+Label" data-reference="def:tate">4</a>, and the “two routes” — the algebraic form <span class="math inline">\(\tfrac{dt}{t}\)</span> and the topological loop <span class="math inline">\(\sigma\)</span> — meet in the one number <span class="math inline">\(2\pi i\)</span>. Every higher Tate period <span class="math inline">\((2\pi i)^n\)</span> is the period of <span class="math inline">\(\mathbb{Q}(n)=\mathbb{Q}(1)^{\otimes n}\)</span> by multiplicativity of periods under tensor product, the multiplicativity that Rung V promotes to a theorem about the period pairing.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>M. Kontsevich and D. Zagier, “Periods,” in <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, 2001, pp. 771–808.</p>
+<p>Y. André, <em>Une introduction aux motifs (motifs purs, motifs mixtes, périodes)</em>, Panoramas et Synthèses <strong>17</strong>, Société Mathématique de France, 2004.</p>
+<p>A. Huber, “Realization of Voevodsky’s motives,” <em>J. Algebraic Geom.</em> <strong>9</strong> (2000), 755–799 (with corrigendum).</p>
+<p>S. Bloch and I. Kriz, “Mixed Tate Motives,” <em>Ann. of Math.</em> <strong>140</strong> (1994), 557–605.</p>
+<p>P. Deligne and A. B. Goncharov, “Groupes fondamentaux motiviques de Tate mixte,” <em>Ann. Sci. École Norm. Sup.</em> <strong>38</strong> (2005), 1–56; arXiv:math/0302267.</p>
+<p>F. Brown, “Mixed Tate motives over <span class="math inline">\(\mathbb{Z}\)</span>,” <em>Ann. of Math.</em> <strong>175</strong> (2012), 949–976; arXiv:1102.1312.</p>
+<p>F. Brown, “On the periods of some Feynman integrals,” arXiv:0910.0114 (2009).</p>
+<p>A. B. Goncharov, “Multiple polylogarithms and mixed Tate motives,” arXiv:math/0103059 (2001).</p>
+<p>R. Hain, “The geometry of the mixed Hodge structure on the fundamental group,” <em>Proc. Sympos. Pure Math.</em> <strong>46</strong> (1987), 247–282.</p>
+<p>A. Levin and G. Racinet, “Towards multiple elliptic polylogarithms,” arXiv:math/0703237 (2007).</p>
+<p>J. Broedel, C. Duhr, F. Dulat, and L. Tancredi, “Elliptic polylogarithms and iterated integrals on elliptic curves,” <em>JHEP</em> <strong>05</strong> (2018) 093; arXiv:1712.07089.</p>
+<p>D. Zagier, “The Dilogarithm Function,” in <em>Frontiers in Number Theory, Physics, and Geometry II</em>, Springer, 2007, pp. 3–65.</p>
+</div>

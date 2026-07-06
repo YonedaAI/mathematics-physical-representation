@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+
+%============================================================
+%  Polylogarithms and Iterated Propagation:
+%  Transcendental Weight as Loop Order
+%  Rung II of the modular ladder I -> II -> III -> IV -> V -> Synthesis
+%  Standalone modular research library (hep-th)
+%============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{stmaryrd}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{shuffle}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{cleveref}
+
+%---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+%---------- macros ----------
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\Sh}{\shuffle}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Lcoalg}{\mathcal{L}_G}
+\newcommand{\Symb}{\mathcal{S}}
+\newcommand{\Amp}{\mathcal{A}}
+\newcommand{\Ampm}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Bl}{B}
+\newcommand{\Dbw}{D}
+\newcommand{\Rog}{L}
+\newcommand{\pimot}{\pi_1^{\mathrm{mot}}}
+\newcommand{\MTM}{\mathrm{MTM}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\dlog}{\mathrm{d}\!\log}
+\newcommand{\reduced}{\Delta'}
+\DeclareMathOperator{\Kind}{K^{\mathrm{ind}}}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\stS}{\textsf{S}}
+\newcommand{\stH}{\textsf{H}}
+\newcommand{\stP}{\textsf{P}}
+
+\title{\textbf{Polylogarithms and Iterated Propagation:\\[2pt]
+Transcendental Weight as Loop Order}\\[6pt]
+{\normalsize\itshape Rung II of a Modular Ladder from Kinematic Domains to Measurement}}
+
+\author{Matthew Long \\ \textit{The YonedaAI Collaboration} \\ \textit{YonedaAI Research Collective} \\ Chicago, IL \\ \texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{5 July 2026}
+

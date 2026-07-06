@@ -1,0 +1,144 @@
+\documentclass[12pt]{article}
+
+% ==========================================================
+%  The Goncharov Lie Coalgebra of Observables
+%  Rung IV (CORE) of a standalone modular research library
+%  arXiv category: math.NT
+% ==========================================================
+
+% Core math
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% Diagrams
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% References
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+% Graphics
+\usepackage{graphicx}
+
+% Tables (ragged columns to avoid underfull boxes in narrow p{} cells)
+\usepackage{array}
+\usepackage{ragged2e}
+
+% Page layout
+\usepackage[margin=1in]{geometry}
+
+% Tolerate the mild interword-spacing of narrow table cells / bibliography
+% entries (underfull-hbox spacing is cosmetic and carries no content defect).
+\hbadness=10000
+\vbadness=10000
+\emergencystretch=2em
+
+% GrokRxiv sidebar
+\usepackage{xcolor}
+
+% Ragged-right fixed-width column type
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% ---------- Theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- Operators & macros ----------
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Real}{Real}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\MTM}{MTM}
+\DeclareMathOperator{\MM}{MM}
+\DeclareMathOperator{\DM}{DM}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\rank}{rank}
+
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Hbar}{\overline{\mathcal{H}}}
+\newcommand{\LG}{\mathcal{L}_{G}}
+\newcommand{\Lc}{\mathcal{L}}
+\newcommand{\Am}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Amp}{\mathcal{A}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\Fx}{F^{\times}}
+\newcommand{\cop}{\Delta}
+\newcommand{\rcoprod}{\Delta'}
+\newcommand{\cobr}{\delta}
+\newcommand{\mfr}{\mathfrak{m}}
+\newcommand{\logm}{\log^{\mathfrak{m}}}
+\newcommand{\Lim}{\Li^{\mathfrak{m}}}
+\newcommand{\tensor}{\otimes}
+\newcommand{\Gc}{G_{c}}
+\newcommand{\HCK}{H_{\mathrm{CK}}}
+\newcommand{\HMT}{H_{\mathrm{MT}}}
+
+% Status tags
+\newcommand{\statusS}{{\normalfont\sffamily\bfseries[S]}}
+\newcommand{\statusH}{{\normalfont\sffamily\bfseries[H]}}
+\newcommand{\statusP}{{\normalfont\sffamily\bfseries[P]}}
+\newcommand{\statusSH}{{\normalfont\sffamily\bfseries[S/H]}}
+\newcommand{\statusHP}{{\normalfont\sffamily\bfseries[H/P]}}
+
+% ---------- GrokRxiv DOI sidebar ----------
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1\relax
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.lie-coalgebra-of-observables\quad
+       [\,math.NT\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black
+}
+
+\title{\bfseries The Goncharov Lie Coalgebra of Observables:\\
+Coproduct, Cobracket, and the Decomposition Law}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{05 July 2026}
+

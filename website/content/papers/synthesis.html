@@ -1,0 +1,650 @@
+<h1 data-number="1" id="sec:intro"><span class="header-section-number">1</span> Introduction</h1>
+<h2 data-number="1.1" id="sec:perspective"><span class="header-section-number">1.1</span> The governing perspective</h2>
+<p>A physical observable — a scattering amplitude, a Feynman period, an entropy, a special value of an <span class="math inline">\(L\)</span>-function — is treated throughout this library as the <em>numerical realisation</em> of a deeper, pre-numerical, structured object. The question “what is this observable made of?” is answered not by further computation but by a <em>decomposition law</em>: a coproduct or cobracket that exposes the observable’s primitive, irreducible constituents (its cuts, discontinuities, and factorisation channels). The organising sentence of the whole library, reproduced verbatim in each of its parts, is:</p>
+<blockquote>
+<p>A Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a <em>bookkeeping system</em> for how physical quantities break apart into irreducible informational constituents.</p>
+</blockquote>
+<p>The compressed slogans that recur across every part are <span class="math display">\[\text{observable}=\mathop{\mathrm{Real}}(\text{motivic information}),\quad
+\text{coalgebra}=\text{grammar of decomposition},\]</span> “physics observes numerical shadows of deeper motivic structures,” and its strongest (and most speculative) form, “physical reality is the realisation layer of structured mathematical information.”</p>
+<h2 data-number="1.2" id="sec:modular"><span class="header-section-number">1.2</span> A modular, not unified, framework</h2>
+<p>The library is deliberately <strong>modular</strong>. It is not a single grand unified construction but a <em>ladder</em> of five standalone, individually defensible parts, each of which composes with its neighbour to add exactly one emergent structural property that the level below cannot express on its own. <a href="#tab:ladder" data-reference-type="ref+Label" data-reference="tab:ladder">1</a> records the ladder and the present synthesis that recomposes it.</p>
+<table id="tab:ladder" style="width:76%;">
+<caption>The modular ladder. Each part is standalone; composition creates the emergent property in the right-hand column. This paper is the synthesis rung.</caption>
+<colgroup>
+<col />
+<col style="width: 30%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Part</strong></th>
+<th style="text-align: left;"><strong>New structure</strong></th>
+<th style="text-align: left;"><strong>Emergent property</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;">Field <span class="math inline">\(F\)</span>, group <span class="math inline">\(F^{\times}\)</span>, cross-ratios, moduli <span class="math inline">\(\mathop{\mathrm{Conf}}_n(\mathbb{P}^1)=\mathcal{M}_{0,n}\)</span></td>
+<td style="text-align: left;">A disciplined domain of observable values</td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Li}}_n\)</span>, iterated integrals, weight/depth grading, the symbol</td>
+<td style="text-align: left;">Transcendental depth <span class="math inline">\(=\)</span> loop order</td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">Motives <span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span>, realisations, comparison isomorphism, mixed Tate motives</td>
+<td style="text-align: left;">The pre-numerical object behind measurement</td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Hopf algebra <span class="math inline">\(\mathcal{H}\)</span>, coproduct <span class="math inline">\(\Delta\)</span>, cobracket <span class="math inline">\(\delta\)</span>, <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>, primitives</td>
+<td style="text-align: left;">The decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Regulators, Deligne–Beilinson cohomology, period pairing <span class="math inline">\(\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;">Passage from motive to measurable number</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Synth.</strong></td>
+<td style="text-align: left;"><strong>Recomposition into <span class="math inline">\(\text{observable}=\mathop{\mathrm{per}}(\text{motive})\)</span></strong></td>
+<td style="text-align: left;"><strong>Measurement as the closure of the ladder</strong></td>
+</tr>
+</tbody>
+</table>
+<p>We stress the word <em>modular</em>. There is no single universal functor <span class="math inline">\(\mathsf{Math}\to\mathsf{Phys}\)</span>; each rung is a local, domain-indexed construction, and the value of the library lies precisely in keeping the rungs separable yet composable. The synthesis does not collapse the five parts into one; it exhibits the <em>composite</em> and the <em>emergent properties</em> that only the composite possesses.</p>
+<h2 data-number="1.3" id="sec:whatdo"><span class="header-section-number">1.3</span> What this paper does</h2>
+<p>This synthesis has five tasks, executed in <a href="#sec:recompose,sec:unified,sec:closure,sec:emergent,sec:audit" data-reference-type="ref+Label" data-reference="sec:recompose,sec:unified,sec:closure,sec:emergent,sec:audit">[sec:recompose,sec:unified,sec:closure,sec:emergent,sec:audit]</a>.</p>
+<ol>
+<li><p><strong>Recompose the ladder explicitly</strong> (<a href="#sec:recompose" data-reference-type="ref+Label" data-reference="sec:recompose">3</a>): rung by rung, we recall each part’s new structure, name the gap it closes in the level below, and prove or argue that the hand-off <span class="math inline">\(\mathrm{I}\!\to\!\mathrm{II}\!\to\!\mathrm{III}\!\to\!\mathrm{IV}\!\to\!\mathrm{V}\)</span> is a concrete mathematical fact, not a metaphor.</p></li>
+<li><p><strong>Give a unified mathematical framework</strong> (<a href="#sec:unified" data-reference-type="ref+Label" data-reference="sec:unified">4</a>): a single object — the connected graded Hopf algebra <span class="math inline">\(\mathcal{H}(F)\)</span> of motivic periods — of which all five rungs are faces. We prove a <em>Five Faces</em> theorem locating each part inside <span class="math inline">\(\mathcal{H}(F)\)</span>.</p></li>
+<li><p><strong>Prove the closure/capstone result</strong> (<a href="#sec:closure" data-reference-type="ref+Label" data-reference="sec:closure">5</a>): the <em>Closure Theorem</em> that the composite reproduces <span class="math inline">\(\text{observable}=\mathop{\mathrm{per}}(\text{motive})\)</span> and that the output re-enters Part I’s domain, so the ladder closes into a loop. Measurement is the arrow that closes it.</p></li>
+<li><p><strong>Demonstrate emergent properties from composition</strong> (<a href="#sec:emergent" data-reference-type="ref+Label" data-reference="sec:emergent">6</a>): properties no single rung exhibits — the five-term relation read five ways, a single integer (weight) read three ways, and the cut/regulator complementarity.</p></li>
+<li><p><strong>Audit the epistemic status</strong> (<a href="#sec:audit" data-reference-type="ref+Label" data-reference="sec:audit">7</a>): harmonise the <span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>/<span class="math inline">\(\mathsf{P}\)</span> discipline across the five parts and tabulate its statistics, then collect limitations (<a href="#sec:limitations" data-reference-type="ref+Label" data-reference="sec:limitations">8</a>) and open problems (<a href="#sec:open" data-reference-type="ref+Label" data-reference="sec:open">9</a>).</p></li>
+</ol>
+<h2 data-number="1.4" id="sec:standalone"><span class="header-section-number">1.4</span> Standalone-library discipline</h2>
+<p>This project is self-contained. All citations are to the external mathematical and physical literature listed in the references; no sibling project is cited, linked, or relied upon. The reader is assumed to have read, or to have to hand, Parts I–V of the library; we recall from each exactly what the synthesis needs and cite the part rather than reprove its internal results. References to the five parts are by roman numeral (<em>Part I</em>, …, <em>Part V</em>); references to the external literature are numeric.</p>
+<h1 data-number="2" id="sec:dict"><span class="header-section-number">2</span> The Dictionary, the Status System, and the Master Formulas</h1>
+<p>Every part of the library opens with the same translation table, the same three-valued status system, and the same master formulas. We reproduce them here because the synthesis’s job is to show that a <em>single</em> dictionary, applied consistently, threads all five rungs.</p>
+<h2 data-number="2.1" id="sec:dictionary"><span class="header-section-number">2.1</span> The mathematics <span class="math inline">\(\leftrightarrow\)</span> physics dictionary</h2>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mathematics</strong></td>
+<td style="text-align: left;"><strong>Physical representation</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">Kinematic/coordinate domain of possible values</td>
+</tr>
+<tr>
+<td style="text-align: left;">Element of <span class="math inline">\(F^{\times}\)</span></td>
+<td style="text-align: left;">Ratio, cross-ratio, scale, observable parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_n(x)\)</span></td>
+<td style="text-align: left;">Iterated propagation / layered amplitude contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;">Measurable physical number obtained from geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive</td>
+<td style="text-align: left;">Pre-numerical informational object behind the measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie algebra</td>
+<td style="text-align: left;">Infinitesimal symmetry / generator structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie coalgebra</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cobracket <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Factorisation channel, cut, boundary, or information split</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Complexity depth / loop order / transcendental depth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive element</td>
+<td style="text-align: left;">Irreducible informational unit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coproduct</td>
+<td style="text-align: left;">Full hierarchical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map</td>
+<td style="text-align: left;">Passage from motivic object to physical real number</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge/de Rham realisation</td>
+<td style="text-align: left;">Analytic form seen by calculation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti realisation</td>
+<td style="text-align: left;">Topological/path/integration-cycle form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing</td>
+<td style="text-align: left;">Physical observable as pairing of form and cycle</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="2.2" id="sec:shp"><span class="header-section-number">2.2</span> The epistemic status system, harmonised</h2>
+<p>The dictionary mixes rigorous mathematics with interpretive proposals of varying boldness. Every entry and every claim is tagged with one of three labels, following <a href="#tab:shp" data-reference-type="ref+Label" data-reference="tab:shp">2</a>.</p>
+<table id="tab:shp" style="width:76%;">
+<caption>The three-valued epistemic status system. Composite labels <span class="math inline">\(\mathsf{S/H}\)</span> and <span class="math inline">\(\mathsf{H/P}\)</span> occur where an entry is standard as pure mathematics but heuristic or speculative in its physical reading.</caption>
+<colgroup>
+<col />
+<col style="width: 34%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Label</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Canonical example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+<td style="text-align: left;">Standard use in mathematics or mathematical physics</td>
+<td style="text-align: left;">The Goncharov coproduct on motivic polylogarithms</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span></td>
+<td style="text-align: left;">Strong heuristic representation-dictionary entry</td>
+<td style="text-align: left;">Cobracket as “factorisation channel”; motive as “functional essence”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{P}\)</span></td>
+<td style="text-align: left;">Speculative philosophical ontology</td>
+<td style="text-align: left;">A universal cosmic Galois group acting on all QFT amplitudes; physical reality as motivic realisation</td>
+</tr>
+</tbody>
+</table>
+<p>The five parts state the <em>composition rule</em> for these labels in two superficially different ways: Parts I, III, V phrase it as “the minimum under <span class="math inline">\(\ensuremath{\mathsf{S}}&lt;\ensuremath{\mathsf{H}}&lt;\ensuremath{\mathsf{P}}\)</span>,” while Parts II, IV phrase it as “the maximum.” Both are glosses on the same intended content — <em>a chain of translations is only as reliable as its weakest link</em> — and it is a small but genuine task of the synthesis to state the rule unambiguously.</p>
+<div id="prin:monotone" class="principle">
+<p><em>Principle 1</em> (Status monotonicity, harmonised; status <span class="math inline">\(\mathsf{S}\)</span>).  Order the three labels by <em>increasing speculativeness / decreasing reliability</em>, <span class="math inline">\(\ensuremath{\mathsf{S}}&lt;\ensuremath{\mathsf{H}}&lt;\ensuremath{\mathsf{P}}\)</span>. If two dictionary entries or two claims compose, the status of the composite is the <em>least reliable</em> of the two — equivalently, the <em>maximum</em> under the order <span class="math inline">\(\ensuremath{\mathsf{S}}&lt;\ensuremath{\mathsf{H}}&lt;\ensuremath{\mathsf{P}}\)</span>. In particular a <span class="math inline">\(\mathsf{P}\)</span>-labelled step cannot be upgraded to <span class="math inline">\(\mathsf{S}\)</span> merely by composing it with otherwise-rigorous results, and no chain of compositions can raise the status of its weakest link. (The “minimum” phrasing of Parts I, III, V refers to the minimum <em>reliability</em>; the “maximum” phrasing of Parts II, IV to the maximum <em>speculativeness</em>. The two agree, and we adopt the reliability reading throughout.)</p>
+</div>
+<p><a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a> is used silently below and explicitly in the epistemic audit of <a href="#sec:audit" data-reference-type="ref+Label" data-reference="sec:audit">7</a>. Its force in the synthesis is sharp: the whole library’s strongest structural results are <span class="math inline">\(\mathsf{S}\)</span> as mathematics, but the moment they are composed with the <span class="math inline">\(\mathsf{H}\)</span> physical reading “this motive is a physical observable,” the composite inherits status <span class="math inline">\(\mathsf{H}\)</span>. The synthesis never presents a composite as more reliable than its weakest link.</p>
+<h2 data-number="2.3" id="sec:master"><span class="header-section-number">2.3</span> Master formulas</h2>
+<p>The following notation is fixed for the whole library. Each line is the responsibility of one rung, and the synthesis is the assertion that they compose. <span class="math display">\[\begin{align}
+\text{observable} &amp;= \mathop{\mathrm{Real}}(\text{abstract structure}) &amp;&amp;\text{(master slogan)}\label{eq:master1}\\
+\mathcal{A}&amp;= \mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}) &amp;&amp;\text{(amplitude $=$ period of motive)}\label{eq:master2}\\
+\Delta(\mathcal{A}^{\mathfrak{m}}) &amp;= \sum\nolimits_i \mathcal{A}^{\mathfrak{m}}_{i,1}\otimes\mathcal{A}^{\mathfrak{m}}_{i,2} &amp;&amp;\text{(coproduct / decomposition)}\label{eq:master3}\\
+\delta&amp;: \mathcal{L}_{G}(F) \to {\textstyle\bigwedge^2}\mathcal{L}_{G}(F) &amp;&amp;\text{(cobracket / primitive split)}\label{eq:master4}\\
+\mathop{\mathrm{wt}}(x) &amp;= n\ \ (x\in\mathcal{L}_{G}(F)_n),\ \ \mathop{\mathrm{dep}}(x)=\text{depth} &amp;&amp;\text{(weight / depth gradings)}\label{eq:master5}\\
+\mathop{\mathrm{per}}(\Pi) &amp;= \int_\Gamma\omega,\ \ \Pi=(X,D,\omega,\Gamma) &amp;&amp;\text{(period pairing)}\label{eq:master6}
+\end{align}\]</span> Here <span class="math inline">\(F\)</span> is a field (a number field, or a field of kinematic invariants); <span class="math inline">\(F^{\times}\)</span> its multiplicative group; <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is a <em>motivic amplitude object</em>, a pre-numerical element of a connected graded Hopf algebra <span class="math inline">\(\mathcal{H}=\bigoplus_{n\ge0}\mathcal{H}_n\)</span> of motivic periods, with <span class="math inline">\(\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})=\mathcal{A}\)</span> its numerical realisation; and <span class="math inline">\(\mathcal{L}_{G}(F)=\bigoplus_{n\ge1}\mathcal{L}_{G}(F)_n=\overline{\mathcal{H}}/\overline{\mathcal{H}}^2\)</span> is the Goncharov Lie coalgebra of primitives, graded by weight <span class="math inline">\(n\)</span>, with <span class="math inline">\(\delta\)</span> the antisymmetrisation of the reduced coproduct <span class="math inline">\(\Delta&#39;(x):=\Delta(x)-x\otimes1-1\otimes x\)</span>. Part I owns <span class="math inline">\(F,F^{\times}\)</span> in <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> and the weight-one piece of <a href="#eq:master4" data-reference-type="eqref" data-reference="eq:master4">[eq:master4]</a>; Part II owns the grading <a href="#eq:master5" data-reference-type="eqref" data-reference="eq:master5">[eq:master5]</a> and the functions realised by <span class="math inline">\(\mathop{\mathrm{per}}\)</span>; Part III owns the object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span>; Part IV owns <a href="#eq:master3" data-reference-type="eqref" data-reference="eq:master3">[eq:master3]</a>–<a href="#eq:master4" data-reference-type="eqref" data-reference="eq:master4">[eq:master4]</a>; Part V owns <a href="#eq:master6" data-reference-type="eqref" data-reference="eq:master6">[eq:master6]</a>. The synthesis owns the assertion that <a href="#eq:master1" data-reference-type="eqref" data-reference="eq:master1">[eq:master1]</a> is their composite.</p>
+<h1 data-number="3" id="sec:recompose"><span class="header-section-number">3</span> The Five Rungs Recomposed</h1>
+<p>We recall each rung’s contribution and, crucially, the concrete hand-off to the next. The reader should keep <a href="#fig:ladder" data-reference-type="ref+Label" data-reference="fig:ladder">1</a> in view: it is the backbone of the whole synthesis.</p>
+<figure id="fig:ladder" data-latex-placement="t">
+
+<figcaption>The ladder as a composite that closes into a loop. Part I supplies the domain <span class="math inline">\(F^{\times}\)</span>; Part II the functions <span class="math inline">\(\mathop{\mathrm{Li}}_n\)</span>; Part III the motivic object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span>; Part IV its decomposition <span class="math inline">\(\Delta&#39;,\delta\)</span> into the Lie coalgebra <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>; Part V the period map <span class="math inline">\(\mathop{\mathrm{per}}\)</span> producing a real number <span class="math inline">\(\mathcal{A}\)</span>; and the curved arrow is the closure of <a href="#sec:closure" data-reference-type="ref+Label" data-reference="sec:closure">5</a>: that number is itself an element of a new Part I domain <span class="math inline">\(F&#39;^\times\)</span>.</figcaption>
+</figure>
+<h2 data-number="3.1" id="sec:partI"><span class="header-section-number">3.1</span> Part I: the disciplined domain of observable values</h2>
+<p>Part I builds the ground floor. A physical process with <span class="math inline">\(n\)</span> particles has a <em>kinematic domain</em>: the field <span class="math inline">\(F\)</span> generated by its Lorentz invariants, whose multiplicative group <span class="math inline">\(F^{\times}\)</span> is the group of nonzero scales and dimensionless ratios (status <span class="math inline">\(\mathsf{S/H}\)</span>). The <em>cross-ratio</em> <span class="math display">\[\begin{equation}
+r(x_1,x_2,x_3,x_4)=\frac{(x_1-x_3)(x_2-x_4)}{(x_1-x_4)(x_2-x_3)}\in F^{\times}
+\label{eq:crossratio}
+\end{equation}\]</span> is the universal <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant of four marked points on <span class="math inline">\(\mathbb{P}^1(F)\)</span> (status <span class="math inline">\(\mathsf{S}\)</span>), and Part I’s central theorem is that the cross-ratio identifies the four-point moduli space with the thrice-punctured line, <span class="math display">\[\begin{equation}
+\mathcal{M}_{0,4}=\mathop{\mathrm{Conf}}_4(\mathbb{P}^1)\ \xrightarrow{\ \sim\ }\ \mathbb{P}^1\setminus\{0,1,\infty\}.
+\label{eq:m04}
+\end{equation}\]</span> The gap in “the level below” that Part I closes is the <em>absence of a disciplined arena</em>: an amplitude is a function of <em>something</em>, and Part I says precisely of what — gauge-reduced, cross-ratio-coordinatised, boundary-compactified configurations. Its emergent property is <em>a disciplined domain of observable values</em>.</p>
+<div id="rem:handoff12" class="remark">
+<p><em>Remark 2</em> (The first hand-off, <span class="math inline">\(\mathrm{I}\to\mathrm{II}\)</span>; status <span class="math inline">\(\mathsf{S/H}\)</span>).  The right-hand side of <a href="#eq:m04" data-reference-type="eqref" data-reference="eq:m04">[eq:m04]</a> is <em>exactly</em> the domain on which the classical polylogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_n(z)\)</span> of Part II is single-valued and holomorphic away from its branch points at <span class="math inline">\(0,1,\infty\)</span>. Part I therefore does not merely supply “some field”; it supplies the specific punctured domain that Part II’s functions live on. The three punctures are the three ways two of the four points collide — geometrically the three boundary components of <span class="math inline">\(\overline{\mathcal{M}_{0,4}}\)</span>, physically the three degeneration channels. This is the map <span class="math inline">\(\lambda\)</span> of <a href="#fig:ladder" data-reference-type="ref+Label" data-reference="fig:ladder">1</a>.</p>
+</div>
+<h2 data-number="3.2" id="sec:partII"><span class="header-section-number">3.2</span> Part II: transcendental weight as loop order</h2>
+<p>Part II populates the domain <a href="#eq:m04" data-reference-type="eqref" data-reference="eq:m04">[eq:m04]</a> with a weight-graded family of transcendental functions: the classical polylogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_n(x)=\sum_{k\ge1}x^k/k^n\)</span>, the multiple polylogarithms <span class="math inline">\(\mathop{\mathrm{Li}}_{n_1,\dots,n_d}\)</span>, the multiple zeta values, and their common analytic incarnation as Chen iterated path integrals <span class="math display">\[\begin{equation}
+\mathop{\mathrm{Li}}_n(x)=-\,I(0;1,\underbrace{0,\dots,0}_{n-1};x),\qquad
+I(a_0;a_1,\dots,a_N;a_{N+1})=\int_{0&lt;t_1&lt;\cdots&lt;t_N&lt;1}\prod_{i=1}^N\frac{\mathrm dt_i}{t_i-a_i}.
+\label{eq:chen}
+\end{equation}\]</span> Two gradings appear: the <em>weight</em> <span class="math inline">\(n=n_1+\cdots+n_d\)</span> (transcendental complexity) and the <em>depth</em> <span class="math inline">\(d\)</span> (nesting). The emergent property is the slogan <span class="math display">\[\begin{equation}
+\boxed{\ \text{transcendental weight}=\text{loop order}\ }\qquad(\text{status }\ensuremath{\mathsf{S/H}}).
+\label{eq:weightloop}
+\end{equation}\]</span> The gap Part II closes is the <em>absence of functions</em>: Part I gives a domain but says nothing about which functions live on it or how their complexity is measured. Part II’s mathematical core — which makes <a href="#eq:weightloop" data-reference-type="eqref" data-reference="eq:weightloop">[eq:weightloop]</a> bounded and precise — is the termination of the reduced coproduct: for a weight-<span class="math inline">\(n\)</span> polylogarithm the iterated <span class="math inline">\(\Delta&#39;\)</span> strictly lowers weight in each factor and terminates after at most <span class="math inline">\(n-1\)</span> steps at weight-one logarithmic leaves. Chen’s theorem (iterated integrals of closed logarithmic forms are homotopy-functionals of the path) makes <span class="math inline">\(\mathop{\mathrm{Li}}_n\)</span> a well-defined multivalued function on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>, whose monodromy is exactly the analytic-continuation data the later cobracket organises.</p>
+<div id="rem:handoff23" class="remark">
+<p><em>Remark 3</em> (The hand-off <span class="math inline">\(\mathrm{II}\to\mathrm{III}\)</span>; status <span class="math inline">\(\mathsf{S}\)</span>).  The specific transcendental numbers Part II produces are not independent facts: the multiple polylogarithms are periods of the motivic fundamental group <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span>, and the multiple zeta values are their regularised values at <span class="math inline">\(x=1\)</span>. This is the map <span class="math inline">\(\mathop{\mathrm{Mot}}\)</span> of <a href="#fig:ladder" data-reference-type="ref+Label" data-reference="fig:ladder">1</a>: “functions on a domain” become “periods of an object.”</p>
+</div>
+<h2 data-number="3.3" id="sec:partIII"><span class="header-section-number">3.3</span> Part III: the pre-numerical object behind measurement</h2>
+<p>Part III answers the recurrence puzzle — why the <em>same</em> constants (<span class="math inline">\(\pi\)</span>, <span class="math inline">\(\zeta(3)\)</span>, <span class="math inline">\(\log\)</span>’s, polylogarithm values) recur across physically unrelated computations — with the theory of <em>motives</em>. The motive <span class="math inline">\(\mathop{\mathrm{Mot}}(X)\)</span> is the universal object through which every Weil cohomology theory of a variety <span class="math inline">\(X\)</span> factors; its <em>realisations</em> (Betti, de Rham, Hodge, étale) are the shadows it casts, and a <em>period</em> is a matrix entry of the comparison isomorphism <span class="math display">\[\begin{equation}
+\mathop{\mathrm{comp}}:\ H^k_{\mathrm{dR}}(X\setminus D/F)\otimes_F\mathbb{C}\ \xrightarrow{\ \sim\ }\
+H^k_{\mathrm B}(X\setminus D,\mathbb{C}),\qquad
+\mathop{\mathrm{per}}(\Pi)=\langle\mathop{\mathrm{comp}}(\omega),\Gamma\rangle=\int_\Gamma\omega.
+\label{eq:comparison}
+\end{equation}\]</span> The gap Part III closes is the <em>brute-fact status</em> of Part II’s constants: after Part III, “<span class="math inline">\(\zeta(3)\)</span> appears again” is the visible trace of a shared pre-numerical object, and the right question becomes “<em>which</em> motive is common?” Two anchors make the object real rather than conjectural: the Tannakian category of mixed realisations (after Huber), and the <em>unconditional</em> construction of the category <span class="math inline">\(\mathrm{MTM}(F)\)</span> of mixed Tate motives over a number field (Bloch–Kriz, Deligne–Goncharov, Levine; Brown over <span class="math inline">\(\mathbb{Z}\)</span>). Its emergent property is exactly its title: the motive is the pre-numerical object behind measurement, and <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span> of <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> first acquires content — the amplitude <em>is</em> the period of a genuine object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span>.</p>
+<div id="rem:handoff34" class="remark">
+<p><em>Remark 4</em> (The hand-off <span class="math inline">\(\mathrm{III}\to\mathrm{IV}\)</span>; status <span class="math inline">\(\mathsf{S}\)</span>).  The unconditional <span class="math inline">\(\mathrm{MTM}(F)\)</span> supplies the actually-constructed connected graded Hopf algebra <span class="math inline">\(\mathcal{H}(F)\)</span> of motivic periods on which Part IV’s coproduct and cobracket act. Without Part III, Part IV’s <span class="math inline">\(\Delta\)</span> would be a formal operation on an unconstructed object; with it, <span class="math inline">\(\Delta\)</span> acts on a theorem. The weight-one classifying datum <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\cong F^{\times}\otimes\mathbb{Q}\)</span> (period <span class="math inline">\(\log x\)</span>) is the bridge that identifies Part I’s ratios with the weight-one primitives of Part IV.</p>
+</div>
+<h2 data-number="3.4" id="sec:partIV"><span class="header-section-number">3.4</span> Part IV: the decomposition law of observables (the core)</h2>
+<p>Part IV is the core. On the connected graded commutative Hopf algebra <span class="math inline">\(\mathcal{H}=\mathcal{H}(F)\)</span> it constructs the space of indecomposables <span class="math inline">\(\mathcal{L}_{G}(F)=\overline{\mathcal{H}}/\overline{\mathcal{H}}^2\)</span> (with <span class="math inline">\(\overline{\mathcal{H}}=\ker\varepsilon\)</span> the augmentation ideal) and equips it with the <em>cobracket</em> <span class="math display">\[\begin{equation}
+\delta:\ \mathcal{L}_{G}(F)\xleftarrow{\ q\ }\overline{\mathcal{H}}\xrightarrow{\ \Delta&#39;\ }\overline{\mathcal{H}}\otimes\overline{\mathcal{H}}
+\xrightarrow{\ q\otimes q\ }\mathcal{L}_{G}(F)\otimes\mathcal{L}_{G}(F)\xrightarrow{\ \pi\ }\textstyle\bigwedge^2\mathcal{L}_{G}(F),
+\label{eq:cobracket}
+\end{equation}\]</span> the antisymmetrisation of the reduced coproduct. Part IV’s technical heart is the <em>well-definedness theorem</em>: <span class="math inline">\(\delta\)</span> descends to indecomposables (the symmetric residue of <span class="math inline">\(\Delta&#39;(xy)\)</span> is killed by the antisymmetriser <span class="math inline">\(\pi\)</span>), lands in <span class="math inline">\(\bigwedge^2\)</span>, and satisfies the co-Jacobi identity, so <span class="math inline">\((\mathcal{L}_{G}(F),\delta)\)</span> is a graded Lie coalgebra (status <span class="math inline">\(\mathsf{S}\)</span>). Its structural anchor is the <em>cogeneration theorem</em>: the primitives <span class="math inline">\(P=\bigoplus_n P_n\)</span> (with <span class="math inline">\(P_n=\ker\delta|_{\mathcal{L}_{G}(F)_n}\)</span>) cogenerate <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>, with a canonical weight-one isomorphism <span class="math display">\[\begin{equation}
+P_1=\mathcal{L}_{G}(F)_1\ \cong\ F^{\times}\otimes\mathbb{Q},\qquad x\longmapsto\{\text{Kummer class, period }\log x\},
+\label{eq:P1}
+\end{equation}\]</span> and higher-weight primitives (the odd zeta values <span class="math inline">\(\zeta^{\mathfrak m}(2k+1)\)</span>, etc.) that no iterated cobracket of logarithms can reach. The gap Part IV closes is the <em>absence of an operation</em>: Parts I–III supply a domain, functions, and an object, but not the arrow that <em>breaks the object apart</em>. Part IV’s emergent property is that arrow — the <em>decomposition law of observables</em>: an observable is not an atom but a word in a graded Lie coalgebra, spelled from irreducible primitives, and the cobracket is the grammar of its cuts. Two worked examples anchor it — the dilogarithm (<a href="#sec:thread" data-reference-type="ref+Label" data-reference="sec:thread">6.1</a>) and the one-loop cut computed as the first coaction slot.</p>
+<div id="rem:handoff45" class="remark">
+<p><em>Remark 5</em> (The hand-off <span class="math inline">\(\mathrm{IV}\to\mathrm{V}\)</span>; status <span class="math inline">\(\mathsf{S}\)</span>).  Part IV’s Conditional Amplitude Decomposition transports the coaction through <em>any</em> Tannakian realisation homomorphism <span class="math inline">\(r_\alpha\)</span>. Part V selects the single realisation <span class="math inline">\(\alpha=\mathop{\mathrm{per}}\)</span> that produces honest numbers: every other <span class="math inline">\(r_\alpha\)</span> (Betti, de Rham, étale) rearranges structure; only the period/regulator realisation measures. The numerical period map is not a Hopf homomorphism (it lands in <span class="math inline">\(\mathbb{C}\)</span>, which carries no weight grading) but a <em>comodule coaction</em> <span class="math inline">\(\rho:\mathcal{P}\to\mathcal{H}\otimes\mathcal{P}\)</span> whose first slot computes the discontinuity.</p>
+</div>
+<h2 data-number="3.5" id="sec:partV"><span class="header-section-number">3.5</span> Part V: passage from motive to measurable number</h2>
+<p>Part V supplies the arrow the ladder was missing: the <em>period pairing</em> <span class="math inline">\(\mathop{\mathrm{per}}(\Pi)=\int_\Gamma\omega\)</span> for a period datum <span class="math inline">\(\Pi=(X,D,\omega,\Gamma)\)</span>, and the <em>regulator</em> <span class="math inline">\(r_\alpha:K_\bullet(X)\otimes\mathbb{Q}\to H^\bullet_{\mathcal D}(X,\mathbb{Q}(n))\)</span> from algebraic <span class="math inline">\(K\)</span>-theory (motivic cohomology) to Deligne–Beilinson cohomology. Its rigorous backbone is the multiplicativity/additivity of <span class="math inline">\(\mathop{\mathrm{per}}\)</span> (making <span class="math inline">\(\mathop{\mathrm{per}}\)</span> a ring homomorphism compatible with amplitude factorisation, so <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> interacts correctly with cuts), and its arithmetic depth is Borel’s rank-and-covolume theorem tying the regulator lattice to Dedekind zeta values, generalised by Beilinson’s conjecture. Its showcase is the <em>Bloch–Wigner regulator</em> <span class="math display">\[\begin{equation}
+r:\ K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\ \xrightarrow{\ \sim\ }\ B(F)\otimes\mathbb{Q}\ \xrightarrow{\ D\ }\ \mathbb{R},
+\label{eq:bwreg}
+\end{equation}\]</span> where <span class="math inline">\(B(F)=\ker\bigl(\delta_2:B_{2}(F)\to\bigwedge^2F^{\times}\bigr)\)</span> is the <em>Bloch group</em>, the kernel of the cobracket on the <em>pre-Bloch group</em> <span class="math inline">\(B_{2}(F)=\mathbb{Z}[F\setminus\{0,1\}]/(\text{five-term})\)</span>; by Suslin’s theorem <span class="math inline">\(K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\cong B(F)\otimes\mathbb{Q}\)</span>. The regulator’s very well-definedness is that <span class="math inline">\(D\)</span> satisfies the five-term relation: <span class="math inline">\(D_*\)</span> then descends from the free group to the pre-Bloch group <span class="math inline">\(B_{2}(F)\)</span>, and its restriction to <span class="math inline">\(B(F)\subseteq B_{2}(F)\)</span> is the regulator. (The parallel algebraic fact — the vanishing, in <span class="math inline">\(\bigwedge^2F^{\times}\)</span>, of the cobracket of the five-term combination <span class="math inline">\(\sum(-1)^i\{\,[\widehat{z_i}]\,\}\)</span> — is what lets <span class="math inline">\(\delta\)</span> itself descend to <span class="math inline">\(B_{2}(F)\)</span>.) The gap Part V closes is the <em>absence of a number</em>: Part IV anatomises an observable but produces no measurement; Part V evaluates. Its emergent property is the passage from motive to measurable real number — and, crucially, that real number re-enters Part I’s domain, which is the subject of <a href="#sec:closure" data-reference-type="ref+Label" data-reference="sec:closure">5</a>.</p>
+<h1 data-number="4" id="sec:unified"><span class="header-section-number">4</span> A Unified Mathematical Framework: The Five Faces of One Object</h1>
+<p>The recomposition of <a href="#sec:recompose" data-reference-type="ref+Label" data-reference="sec:recompose">3</a> is a <em>chain</em> of hand-offs. We now give the <em>static</em> unification: a single object of which the five rungs are five faces. This is the synthesis’s mathematical core.</p>
+<h2 data-number="4.1" id="sec:central"><span class="header-section-number">4.1</span> The central object</h2>
+<div id="def:object" class="definition">
+<p><strong>Definition 6</strong> (The library object; status <span class="math inline">\(\mathsf{S}\)</span>).  Let <span class="math inline">\(F\)</span> be a number field (or a field of kinematic invariants of characteristic <span class="math inline">\(0\)</span>). The <em>library object</em> is the triple <span class="math display">\[\begin{equation}
+\Bigl(\mathcal{H}(F),\ \mathcal{L}_{G}(F)=\overline{\mathcal{H}}/\overline{\mathcal{H}}^2,\ \mathop{\mathrm{per}}:\mathcal{H}(F)\to\mathbb{C}\Bigr),
+\label{eq:library-object}
+\end{equation}\]</span> where <span class="math inline">\(\mathcal{H}(F)=\bigoplus_{n\ge0}\mathcal{H}_n(F)\)</span> is the connected graded commutative Hopf algebra of framed mixed Tate motives over <span class="math inline">\(F\)</span> (equivalently, of motivic iterated integrals on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> and its cyclotomic variants), <span class="math inline">\(\mathcal{L}_{G}(F)\)</span> its Lie coalgebra of indecomposables with cobracket <span class="math inline">\(\delta\)</span> of <a href="#eq:cobracket" data-reference-type="eqref" data-reference="eq:cobracket">[eq:cobracket]</a>, and <span class="math inline">\(\mathop{\mathrm{per}}\)</span> the period realisation of <a href="#eq:comparison" data-reference-type="eqref" data-reference="eq:comparison">[eq:comparison]</a>. The object is graded by weight and connected (<span class="math inline">\(\mathcal{H}_0=\mathbb{Q}\cdot1\)</span>).</p>
+</div>
+<p>The library object exists unconditionally over a number field (Part III; Bloch–Kriz, Deligne–Goncharov, Levine, Brown), so nothing below is vacuous. We now read each rung off it.</p>
+<div id="thm:fivefaces" class="theorem">
+<p><strong>Theorem 7</strong> (Five Faces of one object; status <span class="math inline">\(\mathsf{S}\)</span> as mathematics, <span class="math inline">\(\mathsf{H}\)</span> in physical reading).  <em>Let <span class="math inline">\(\bigl(\mathcal{H}(F),\mathcal{L}_{G}(F),\mathop{\mathrm{per}}\bigr)\)</span> be the library object of <a href="#def:object" data-reference-type="ref+Label" data-reference="def:object">6</a>. Then the five rungs of the ladder are five faces of this single object:</em></p>
+<ol>
+<li><p><em><em>Domain.</em> The weight-one part is Part I’s domain: <span class="math inline">\(\mathcal{H}_1(F)=\mathcal{L}_{G}(F)_1=P_1\cong F^{\times}\otimes\mathbb{Q}\)</span>, the ratios of Part I, with period <span class="math inline">\(\log x\)</span>.</em></p></li>
+<li><p><em><em>Functions.</em> The distinguished elements <span class="math inline">\(\mathop{\mathrm{Li}}^{\mathfrak m}_{n_1,\dots,n_d}(x_1,\dots,x_d)\in\mathcal{H}_n(F)\)</span>, <span class="math inline">\(n=\sum n_i\)</span>, are the motivic lifts of Part II’s polylogarithms; the weight grading of <a href="#eq:master5" data-reference-type="eqref" data-reference="eq:master5">[eq:master5]</a> is the internal grading of <span class="math inline">\(\mathcal{H}(F)\)</span>, and the symbol is the maximal iteration of <span class="math inline">\(\Delta&#39;\)</span> into <span class="math inline">\(\mathcal{H}_1^{\otimes n}\)</span>.</em></p></li>
+<li><p><em><em>Object.</em> <span class="math inline">\(\mathcal{H}(F)\)</span> <em>is</em> the coordinate ring of the pro-unipotent radical of the Tannakian fundamental group of <span class="math inline">\(\mathrm{MTM}(F)\)</span>; a motivic amplitude object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is an element of <span class="math inline">\(\mathcal{H}(F)\)</span>, and its four realisations are the four fibre functors — Part III’s motive made into an algebra of functions on its own motivic Galois group.</em></p></li>
+<li><p><em><em>Decomposition.</em> <span class="math inline">\(\mathcal{L}_{G}(F)=\overline{\mathcal{H}}/\overline{\mathcal{H}}^2\)</span> with the cobracket <span class="math inline">\(\delta\)</span> of <a href="#eq:cobracket" data-reference-type="eqref" data-reference="eq:cobracket">[eq:cobracket]</a> is Part IV’s Goncharov Lie coalgebra; the graded dual <span class="math inline">\(\mathcal{L}_{G}(F)^\vee\)</span> is the free graded Lie algebra of the motivic Galois group, cogenerated by the primitives <span class="math inline">\(P\)</span>.</em></p></li>
+<li><p><em><em>Measurement.</em> <span class="math inline">\(\mathop{\mathrm{per}}:\mathcal{H}(F)\to\mathbb{C}\)</span> is Part V’s period pairing; its induced comodule coaction <span class="math inline">\(\rho:\mathcal{P}\to\mathcal{H}(F)\otimes\mathcal{P}\)</span> is Brown’s coaction, whose first slot is the discontinuity. The period map <span class="math inline">\(\mathop{\mathrm{per}}\)</span> itself, restricted to the weight-two primitives <span class="math inline">\(P_2=\ker\delta\cong K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\)</span>, is the Bloch–Wigner regulator <a href="#eq:bwreg" data-reference-type="eqref" data-reference="eq:bwreg">[eq:bwreg]</a>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each clause is a citation to the corresponding rung, assembled here. (I) is the weight-one Kummer computation of Parts I and III, <span class="math inline">\(\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\cong F^{\times}\otimes\mathbb{Q}\)</span>, together with Part IV’s identity <span class="math inline">\(P_1=\mathcal{L}_{G}(F)_1\)</span> (weight one cannot split as <span class="math inline">\(p+q\)</span> with <span class="math inline">\(p,q\ge1\)</span>, so <span class="math inline">\(\delta|_{\mathcal{L}_{G}(F)_1}=0\)</span>). (II) is Part III’s identification of multiple polylogarithms as periods of <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span> and Part IV’s symbol as maximal iteration of <span class="math inline">\(\Delta&#39;\)</span> (<a href="#sec:partII,sec:partIV" data-reference-type="ref+Label" data-reference="sec:partII,sec:partIV">[sec:partII,sec:partIV]</a>). (III) is the Tannakian formalism of Part III: <span class="math inline">\(\mathrm{MTM}(F)\)</span> is neutral Tannakian, its fundamental group <span class="math inline">\(G_{\mathrm{MTM}(F)}\)</span> is an extension <span class="math inline">\(1\to U\to G\to\mathbb G_m\to1\)</span> with <span class="math inline">\(U\)</span> pro-unipotent, and <span class="math inline">\(\mathcal{H}(F)\)</span> is the graded coordinate ring of <span class="math inline">\(U\)</span>. (IV) is Part IV’s well-definedness and cogeneration theorems, with freeness of <span class="math inline">\(\mathcal{L}_{G}(F)^\vee\)</span> following from Borel’s computation of <span class="math inline">\(\dim_\mathbb{Q}\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(n))\)</span>. (V) is Part V’s period map together with Part IV’s comodule remark identifying <span class="math inline">\(\rho\)</span> with Brown’s coaction. The physical reading of each clause (“domain of observables,” “loop order,” “pre-numerical object,” “decomposition law,” “measurement”) is the <span class="math inline">\(\mathsf{H}\)</span> overlay of the respective rung; by <a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a> the conjunction is <span class="math inline">\(\mathsf{H}\)</span> as physics and <span class="math inline">\(\mathsf{S}\)</span> as mathematics. ◻</p>
+</div>
+<p><a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a> is the precise sense in which the library is not five separate theories but five readings of one object. The modular presentation is pedagogical and epistemic — it lets each rung be judged on its own — but the underlying mathematics is unified: <em><span class="math inline">\(\mathcal{H}(F)\)</span> carries the domain in weight one, the functions as elements, the object as its own coordinate ring, the decomposition as its indecomposables, and the measurement as its period map.</em></p>
+<h2 data-number="4.2" id="sec:anatomy"><span class="header-section-number">4.2</span> The graded anatomy in one display</h2>
+<p><a href="#tab:faces" data-reference-type="ref+Label" data-reference="tab:faces">3</a> tabulates the five faces against the weight grading, making visible that the grading is the common spine.</p>
+<table id="tab:faces" style="width:78%;">
+<caption>The weight grading is the common spine of all five rungs. Reading a column downward is a single rung; reading a row across is the synthesis: at each weight the same integer is a transcendentality (II), a coalgebra grading (IV), and the argument of a regulator (V).</caption>
+<colgroup>
+<col />
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Weight</strong></th>
+<th style="text-align: left;"><strong><span class="math inline">\(\mathcal{H}(F)\)</span> / <span class="math inline">\(\mathcal{L}_{G}(F)\)</span></strong></th>
+<th style="text-align: left;"><strong>Part II function</strong></th>
+<th style="text-align: left;"><strong>Part V measurement</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{H}_0=\mathbb{Q}\cdot1\)</span></td>
+<td style="text-align: left;">constants</td>
+<td style="text-align: left;">rational numbers</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{L}_{G}(F)_1\cong F^{\times}\otimes\mathbb{Q}\)</span> (all primitive)</td>
+<td style="text-align: left;"><span class="math inline">\(\log x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{per}}=\log x\)</span> (Kummer; <span class="math inline">\(\log|x|\in\mathbb{R}\)</span> up to branch)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{L}_{G}(F)_2\cong B_{2}(F)\otimes\mathbb{Q}\)</span> (pre-Bloch); <span class="math inline">\(P_2=\ker\delta\cong B(F)\otimes\mathbb{Q}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Li}}_2(x)\)</span></td>
+<td style="text-align: left;">Bloch–Wigner <span class="math inline">\(D\)</span> on <span class="math inline">\(K^{\mathrm{ind}}_3(F)\cong B(F)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{L}_{G}(F)_3\)</span>; <span class="math inline">\(P_3\ni\zeta^{\mathfrak m}(3)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathop{\mathrm{Li}}_3,\mathop{\mathrm{Li}}_{2,1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K^{\mathrm{ind}}_5(F)\)</span> regulator (higher)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{L}_{G}(F)_n\)</span>; <span class="math inline">\(\delta:\mathcal{L}_{G}(F)_n\to\bigoplus_{p+q=n}\mathcal{L}_{G}(F)_p\wedge\mathcal{L}_{G}(F)_q\)</span></td>
+<td style="text-align: left;">weight-<span class="math inline">\(n\)</span> MPLs</td>
+<td style="text-align: left;">Beilinson regulator on <span class="math inline">\(K_{2n-1}(F)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="5" id="sec:closure"><span class="header-section-number">5</span> The Closure Theorem: Measurement as the Closure of the Ladder</h1>
+<p>We now prove the capstone. The five rungs compose to the master formula <span class="math inline">\(\text{observable}=\mathop{\mathrm{per}}(\text{motive})\)</span>, and the output re-enters Part I’s domain, so the ladder closes into a loop. Measurement is the arrow that closes it.</p>
+<h2 data-number="5.1" id="sec:pipeline"><span class="header-section-number">5.1</span> The composite pipeline</h2>
+<div id="def:pipeline" class="definition">
+<p><strong>Definition 8</strong> (The realisation pipeline; status <span class="math inline">\(\mathsf{S}\)</span> as mathematics, <span class="math inline">\(\mathsf{H}\)</span> as physics).  For a tame (mixed Tate) <span class="math inline">\(n\)</span>-point kinematic configuration, the <em>realisation pipeline</em> is the composite of the five hand-offs of <a href="#sec:recompose" data-reference-type="ref+Label" data-reference="sec:recompose">3</a>: <span class="math display">\[\begin{equation}
+\underbrace{F^{\times}}_{\mathrm I}\ \xrightarrow{\ \lambda\ }\
+\underbrace{\mathop{\mathrm{Li}}_n(x)}_{\mathrm{II}}\ \xrightarrow{\ \mathop{\mathrm{Mot}}\ }\
+\underbrace{\mathcal{A}^{\mathfrak{m}}\in\mathcal{H}(F)}_{\mathrm{III}}\ \xrightarrow{\ \Delta&#39;,\delta\ }\
+\underbrace{\mathcal{L}_{G}(F)}_{\mathrm{IV}}\ \xrightarrow{\ \mathop{\mathrm{per}}\ }\
+\underbrace{\mathcal{A}\in\mathcal{P}}_{\mathrm V},
+\label{eq:pipeline}
+\end{equation}\]</span> where <span class="math inline">\(\lambda\)</span> assigns to a cross-ratio the polylogarithm evaluated there, <span class="math inline">\(\mathop{\mathrm{Mot}}\)</span> realises the polylogarithm’s value as a period of a motivic object, <span class="math inline">\(\Delta&#39;,\delta\)</span> are the decomposition operations, and <span class="math inline">\(\mathop{\mathrm{per}}\)</span> evaluates. The composite <span class="math inline">\(\mathop{\mathrm{Real}}:=\mathop{\mathrm{per}}\circ(\text{lift})\)</span> realises the master slogan <a href="#eq:master1" data-reference-type="eqref" data-reference="eq:master1">[eq:master1]</a>.</p>
+</div>
+<p>The pipeline is not a single functor <span class="math inline">\(\mathsf{Math}\to\mathsf{Phys}\)</span>; it is a composite of domain-specific arrows, each defensible on its own rung. This is the modular discipline made mathematical.</p>
+<h2 data-number="5.2" id="sec:closurestatement"><span class="header-section-number">5.2</span> The closure statement</h2>
+<div id="thm:closure" class="theorem">
+<p><strong>Theorem 9</strong> (Closure Theorem; status <span class="math inline">\(\mathsf{S}\)</span> as mathematics, <span class="math inline">\(\mathsf{H}\)</span> as physical reading).  <em>Let <span class="math inline">\(F\)</span> be a number field and let <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\in\mathcal{H}(F)_n\)</span> be a tame (mixed Tate) motivic amplitude object of weight <span class="math inline">\(n\)</span>, with numerical realisation <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span>. Then:</em></p>
+<ol>
+<li><p><em><em>(Decomposition, Part IV.)</em> The coalgebraic anatomy of <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> under iterated <span class="math inline">\(\Delta&#39;\)</span> is a finite rooted tree of depth <span class="math inline">\(\le n\)</span>, whose leaves are irreducible primitives: the weight-one logarithms <span class="math inline">\(\log x\)</span>, <span class="math inline">\(x\in F^{\times}\)</span> (that is, <span class="math inline">\(P_1\cong F^{\times}\otimes\mathbb{Q}\)</span>, Part I’s ratios), together with the irreducible higher-weight constants of <span class="math inline">\(\bigoplus_{k\ge2}P_k\)</span> (such as the odd zeta values), each with vanishing cobracket.</em></p></li>
+<li><p><em><em>(Realisation, Parts III, V.)</em> <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})=\int_\Gamma\omega\)</span> is the period pairing of a period datum <span class="math inline">\(\Pi=(X,D,\omega,\Gamma)\)</span> representing <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span>; and <span class="math inline">\(\mathop{\mathrm{per}}\)</span> is a ring homomorphism (multiplicative and additive), so the realisation is compatible with the factorisation predicted by the cobracket of <span class="upright">(1)</span>.</em></p></li>
+<li><p><em><em>(Compatibility, Part IV/V.)</em> The numerical realisation intertwines decomposition and measurement: the comodule coaction <span class="math inline">\(\rho(\mathcal{A})=\sum_i\mathcal{A}^{\mathfrak{m}}_{i,1}\otimes\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}_{i,2})\)</span> holds, and its first slot computes the physical discontinuity, <span class="math inline">\(\mathop{\mathrm{Disc}}_s\mathcal{A}=2\pi i\sum_{i:\mathcal{A}^{\mathfrak{m}}_{i,2}=\log^{\mathfrak m}s}\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}_{i,1})\)</span>.</em></p></li>
+<li><p><em><em>(Closure, Part V <span class="math inline">\(\to\)</span> Part I.)</em> The real (or complex) number <span class="math inline">\(\mathcal{A}\in\mathcal{P}\)</span> is itself an element of a Part I domain: it generates a field <span class="math inline">\(F&#39;:=F(\mathcal{A})\)</span> whose multiplicative group <span class="math inline">\(F&#39;^\times\)</span> is a new disciplined domain of observable ratios, into which <span class="math inline">\(\mathcal{A}\)</span> may be fed as a measured scale of a fresh kinematic configuration.</em></p></li>
+</ol>
+<p><em>Consequently the composite <a href="#eq:pipeline" data-reference-type="eqref" data-reference="eq:pipeline">[eq:pipeline]</a> reproduces <span class="math inline">\(\text{observable}=\mathop{\mathrm{per}}(\text{motive})\)</span> <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a>, and the extended pipeline <span class="math inline">\(\mathrm{I}\to\mathrm{II}\to\mathrm{III}\to\mathrm{IV}\to\mathrm{V}\to\mathrm{I}\)</span> closes into a loop. The arrow <span class="math inline">\(\mathrm{V}\to\mathrm{I}\)</span> that closes it is precisely <em>measurement</em>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each clause is a component theorem of the ladder, assembled under <a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a>.</p>
+<p><em>(1)</em> is Part IV’s termination and cogeneration theorems. By <a href="#sec:partIV" data-reference-type="ref+Label" data-reference="sec:partIV">3.4</a>, the reduced coproduct on a connected graded Hopf algebra strictly lowers weight in each tensor factor (both factors of <span class="math inline">\(\Delta&#39;(x)\)</span> have weight <span class="math inline">\(\ge1\)</span> summing to <span class="math inline">\(n\)</span>, hence each <span class="math inline">\(\le n-1\)</span>); so iterating <span class="math inline">\(\Delta&#39;\)</span> on a weight-<span class="math inline">\(n\)</span> element terminates after at most <span class="math inline">\(n\)</span> steps, and each branch stops at a <em>primitive</em> (an element with <span class="math inline">\(\delta=0\)</span>). The weight-one primitives are <span class="math inline">\(P_1\cong F^{\times}\otimes\mathbb{Q}\)</span> by <a href="#eq:P1" data-reference-type="eqref" data-reference="eq:P1">[eq:P1]</a>; higher-weight primitives exist (e.g. <span class="math inline">\(\zeta^{\mathfrak m}(3)\in P_3\)</span>) and are irreducible informational units no iterated cobracket of logarithms reaches. Finiteness follows from finite-dimensionality of each weight-graded piece and depth bound <span class="math inline">\(n\)</span>.</p>
+<p><em>(2)</em> is Part III’s period interpretation <a href="#eq:comparison" data-reference-type="eqref" data-reference="eq:comparison">[eq:comparison]</a> together with Part V’s multiplicativity theorem: <span class="math inline">\(\mathop{\mathrm{per}}\)</span> is <span class="math inline">\(\mathbb{Q}\)</span>-bilinear in <span class="math inline">\((\omega,\Gamma)\)</span> and multiplicative on the product period datum <span class="math inline">\(\Pi_1\otimes\Pi_2\)</span> (Fubini for products of chains, i.e. the Künneth decomposition at the level of the comparison isomorphism), so the period ring <span class="math inline">\(\mathcal{P}\)</span> is closed under <span class="math inline">\(+\)</span> and <span class="math inline">\(\times\)</span> and <span class="math inline">\(\mathop{\mathrm{per}}\)</span> is a ring homomorphism. Hence a factorised amplitude <span class="math inline">\(\mathcal{A}=\mathcal{A}_1\mathcal{A}_2\)</span> with <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}=\mathcal{A}^{\mathfrak{m}}_1\otimes\mathcal{A}^{\mathfrak{m}}_2\)</span> realises as <span class="math inline">\(\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}_1\otimes\mathcal{A}^{\mathfrak{m}}_2)=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}_1)\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}}_2)=\mathcal{A}_1\mathcal{A}_2\)</span>.</p>
+<p><em>(3)</em> is Part IV’s comodule identity: the period map is not a Hopf homomorphism but the <span class="math inline">\(\mathcal{H}\)</span>-comodule coaction <span class="math inline">\(\rho:\mathcal{P}\to\mathcal{H}\otimes\mathcal{P}\)</span> (Brown’s coaction), which intertwines analytic continuation with the coproduct. The monodromy around <span class="math inline">\(s=0\)</span> acts on the Betti realisation by Picard–Lefschetz, whose logarithm is the weight-one nilpotent attached to <span class="math inline">\(\log^{\mathfrak m}s\)</span>; dually this picks out exactly the coaction terms whose second slot is <span class="math inline">\(\log^{\mathfrak m}s\)</span>, with coefficient <span class="math inline">\(2\pi i=\mathop{\mathrm{per}}(\mathbb{Q}(1))\)</span>, giving the discontinuity formula.</p>
+<p><em>(4)</em> is elementary and is the closure. <span class="math inline">\(\mathcal{A}\in\mathbb{C}\)</span> is a period; if <span class="math inline">\(\mathcal{A}\)</span> is real (as for the Bloch–Wigner regulator, a Borel covolume, or a <span class="math inline">\(\log\)</span> of a positive ratio) it lies in <span class="math inline">\(\mathbb{R}\)</span>, and in all cases <span class="math inline">\(F&#39;:=F(\mathcal{A})\)</span> is a field extension of <span class="math inline">\(F\)</span> inside <span class="math inline">\(\mathbb{C}\)</span>. By Part I’s Definition of a kinematic domain, any such field is a legitimate domain of observable values, and its multiplicative group <span class="math inline">\(F&#39;^\times\)</span> houses <span class="math inline">\(\mathcal{A}\)</span> as a nonzero scale/ratio (assuming <span class="math inline">\(\mathcal{A}\neq0\)</span>; the degenerate case <span class="math inline">\(\mathcal{A}=0\)</span> is the vanishing of an observable, itself a datum). Thus the output of Part V is an input to a fresh instance of Part I.</p>
+<p>Assembling (1)–(4): the composite <a href="#eq:pipeline" data-reference-type="eqref" data-reference="eq:pipeline">[eq:pipeline]</a> sends a Part I ratio through functions (II), object (III), decomposition (IV), and evaluation (V) to a number <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span>, which is <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a>; and by (4) that number re-enters Part I. The mathematics of each step is <span class="math inline">\(\mathsf{S}\)</span>; the reading of the composite as “physical measurement of an observable” is <span class="math inline">\(\mathsf{H}\)</span>, and by <a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a> the composite is <span class="math inline">\(\mathsf{H}\)</span> as physics and <span class="math inline">\(\mathsf{S}\)</span> as mathematics. The tame hypothesis (that <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> lies in the mixed Tate <span class="math inline">\(\mathcal{H}(F)\)</span>) is essential; <a href="#sec:limitations" data-reference-type="ref+Label" data-reference="sec:limitations">8</a> records where it fails. ◻</p>
+</div>
+<div id="rem:closure-meaning" class="remark">
+<p><em>Remark 10</em> (What “closure” does and does not claim; status <span class="math inline">\(\mathsf{H}\)</span>).  The closure is not the trivial observation that “a measured number is a number.” It is the structural statement that the <em>same</em> algebraic object — <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span> in weight one — sits at both ends of the pipeline: it is Part I’s domain (<a href="#sec:partI" data-reference-type="ref+Label" data-reference="sec:partI">3.1</a>) <em>and</em> Part IV’s weight-one primitives (<a href="#eq:P1" data-reference-type="eqref" data-reference="eq:P1">[eq:P1]</a>) <em>and</em> the image of the weight-one period map <span class="math inline">\(\log:F^{\times}\to\mathbb{R}\)</span> (<a href="#tab:faces" data-reference-type="ref+Label" data-reference="tab:faces">3</a>). Measurement does not leave the category of the library; it returns to the category’s ground floor. The loop is a loop <em>in the same object</em>, not a vague analogy between input and output. This is why <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>(4) is a genuine synthesis statement rather than a tautology: it is the composition of <a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>(I) with <a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>(V) closing on the identical group <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>.</p>
+</div>
+<h2 data-number="5.3" id="sec:surviving"><span class="header-section-number">5.3</span> Measurement as the evaluation of surviving primitives</h2>
+<p>The closure has a sharp reading through the cobracket–regulator square of Part V. Display, for weight two, <span class="math display">\[\begin{equation}
+\begin{tikzcd}[column sep=huge, row sep=large]
+K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\ \cong\ P_2=\ker\delta\arrow[r, hook] \arrow[d, &quot;r\,=\,D_*&quot;, swap] &amp;
+\mathcal{L}_{G}(F)_2 \arrow[d, &quot;\delta&quot;] \\
+\mathbb{R}&amp; \Lambda^2(F^{\times}\otimes\mathbb{Q}) \arrow[l, dashed, &quot;\text{(no map)}&quot;, swap]
+\end{tikzcd}
+\label{eq:square}
+\end{equation}\]</span> The right arrow is Part IV’s weight-two cobracket <span class="math inline">\(\delta\{x\}=(1-x)\wedge x\)</span> on the whole of <span class="math inline">\(\mathcal{L}_{G}(F)_2\cong B_{2}(F)\otimes\mathbb{Q}\)</span>; the top arrow is the inclusion of the primitives <span class="math inline">\(P_2=\ker\delta\cong B(F)\otimes\mathbb{Q}\cong K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\)</span>; the left arrow is Part V’s regulator <span class="math inline">\(r=D_*\)</span>. The bottom is dashed because <em>no</em> map completes the square: the regulator is defined precisely on the <em>kernel</em> of the cobracket (the Bloch group <span class="math inline">\(B(F)=\ker\delta\)</span>), the classes whose cobracket vanishes, whereas <span class="math inline">\(\delta\)</span> itself is nontrivial on the complementary part of <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>. This is the exact content of “measurement is the evaluation of the primitives that survive the decomposition law”: the cobracket detects the information split of an observable, and the regulator measures precisely the part that does not split further.</p>
+<div id="cor:measure-primitives" class="corollary">
+<p><strong>Corollary 11</strong> (Measurement measures primitives; status <span class="math inline">\(\mathsf{S}\)</span>, physical reading <span class="math inline">\(\mathsf{H}\)</span>).  <em>In weight two, the Bloch–Wigner regulator <a href="#eq:bwreg" data-reference-type="eqref" data-reference="eq:bwreg">[eq:bwreg]</a> is well-defined on the Bloch group <span class="math inline">\(B(F)=P_2=\ker\bigl(\delta:\mathcal{L}_{G}(F)_2\to\bigwedge^2F^{\times}\bigr)\)</span> if and only if <span class="math inline">\(D\)</span> respects the five-term relation. This condition is the analytic twin of the vanishing, in <span class="math inline">\(\bigwedge^2F^{\times}\)</span>, of the cobracket of the five-term combination <span class="math inline">\(\sum(-1)^i\{[\widehat{z_i}]\}\)</span>: the same relation makes <span class="math inline">\(\delta\)</span> descend to <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span> and makes <span class="math inline">\(D_*\)</span> descend to it. Measurement is then the evaluation of <span class="math inline">\(D_*\)</span> on the primitives <span class="math inline">\(P_2=\ker\delta\)</span> — the weight-two classes that are cut-free.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By Part II’s five-term relation <a href="#eq:fiveterm" data-reference-type="eqref" data-reference="eq:fiveterm">[eq:fiveterm]</a>, the extended-linearly function <span class="math inline">\(D_*:\mathbb{Z}[F\setminus\{0,1\}]\to\mathbb{R}\)</span>, <span class="math inline">\(\sum n_j[x_j]\mapsto\sum n_jD(x_j)\)</span>, annihilates the five-term relations, so it descends to the pre-Bloch group <span class="math inline">\(B_{2}(F)=\mathcal{L}_{G}(F)_2\)</span> (this descent <em>is</em> the well-definedness). Restricting the descended <span class="math inline">\(D_*\)</span> to the Bloch group <span class="math inline">\(B(F)=\ker(\delta:\mathcal{L}_{G}(F)_2\to\bigwedge^2F^{\times})=P_2\)</span> and composing with Suslin’s isomorphism <span class="math inline">\(K^{\mathrm{ind}}_3(F)\otimes\mathbb{Q}\cong B(F)\otimes\mathbb{Q}\)</span> gives the regulator on <span class="math inline">\(K\)</span>-theory. The five-term combination’s cobracket vanishes in <span class="math inline">\(\bigwedge^2F^{\times}\)</span> — which is what allows <span class="math inline">\(\delta\)</span> to descend to <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span> in the first place — so the whole square <a href="#eq:square" data-reference-type="eqref" data-reference="eq:square">[eq:square]</a> is consistent. ◻</p>
+</div>
+<h1 data-number="6" id="sec:emergent"><span class="header-section-number">6</span> Emergent Properties from Composition</h1>
+<p>The synthesis’s payoff is that composition creates properties no single rung possesses. We give three, in increasing order of scope, then the capstone.</p>
+<h2 data-number="6.1" id="sec:thread"><span class="header-section-number">6.1</span> The golden thread: the five-term relation read five ways</h2>
+<p>The single richest worked example in the library is the five-term relation for the dilogarithm. Fix the Rogers dilogarithm <span class="math inline">\(L(x)=\mathop{\mathrm{Li}}_2(x)+\tfrac12\log(x)\log(1-x)\)</span> and the single-valued Bloch–Wigner function <span class="math inline">\(D(z)=\mathop{\mathrm{Im}}\mathop{\mathrm{Li}}_2(z)+\arg(1-z)\log|z|\)</span>. The relation <span class="math display">\[\begin{equation}
+D(u)+D(v)+D\!\Big(\tfrac{1-u}{1-uv}\Big)+D(1-uv)+D\!\Big(\tfrac{1-v}{1-uv}\Big)=0
+\label{eq:fiveterm}
+\end{equation}\]</span> is one identity that is read differently on every rung.</p>
+<div id="prin:thread" class="principle">
+<p><em>Principle 12</em> (The five-term relation is a single object read five ways; status as marked).  The relation <a href="#eq:fiveterm" data-reference-type="eqref" data-reference="eq:fiveterm">[eq:fiveterm]</a> is simultaneously:</p>
+<ol>
+<li><p><em>Kinematic (<span class="math inline">\(\mathsf{S}\)</span>).</em> Its arguments are the five cross-ratios of five points <span class="math inline">\(z_0,\dots,z_4\in\mathbb{P}^1\)</span>; in cross-ratio form <span class="math inline">\(\sum_{i=0}^4(-1)^iD([\widehat{z_i}])=0\)</span> it lives on <span class="math inline">\(\mathop{\mathrm{Conf}}_5(\mathbb{P}^1)\)</span> and is invariant under the anharmonic group. It is a statement about Part I’s domain.</p></li>
+<li><p><em>Functional (<span class="math inline">\(\mathsf{S}\)</span>).</em> It is the fundamental functional equation of the weight-two polylogarithm — the relation that all one-variable dilogarithm identities reduce to (Wojtkowiak). It is a statement about Part II’s functions.</p></li>
+<li><p><em>Motivic (<span class="math inline">\(\mathsf{S}\)</span>).</em> It is a relation among the periods of the weight-two framed mixed Tate motives <span class="math inline">\(\mathop{\mathrm{Li}}_2^{\mathfrak m}(x)\)</span>; the five terms are five realisations of subquotients of one motivic configuration. It is a statement about Part III’s object.</p></li>
+<li><p><em>Coalgebraic (<span class="math inline">\(\mathsf{S}\)</span>, physical reading <span class="math inline">\(\mathsf{H}\)</span>).</em> It is the defining relation of the <em>pre-Bloch group</em> <span class="math inline">\(B_{2}(F)=\mathbb{Z}[F\setminus\{0,1\}]/(\text{five-term})\)</span>, which satisfies <span class="math inline">\(B_{2}(F)\otimes\mathbb{Q}\cong\mathcal{L}_{G}(F)_2\)</span>: the five-term combination in the free group <span class="math inline">\(\mathbb{Z}[F\setminus\{0,1\}]\)</span> has <em>vanishing cobracket</em> in <span class="math inline">\(\bigwedge^2F^{\times}\)</span> (<span class="math inline">\(\delta\{x\}=(1-x)\wedge x\)</span> and the signed sum cancels), which is exactly what lets <span class="math inline">\(\delta\)</span> descend to the quotient <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>. It is a statement about Part IV’s decomposition law.</p></li>
+<li><p><em>Regulator-theoretic (<span class="math inline">\(\mathsf{S}\)</span>).</em> It is exactly the well-definedness condition of the Bloch–Wigner regulator <a href="#eq:bwreg" data-reference-type="eqref" data-reference="eq:bwreg">[eq:bwreg]</a> on <span class="math inline">\(K^{\mathrm{ind}}_3(F)\cong B(F)\)</span>: because <span class="math inline">\(D\)</span> vanishes on the five-term combination, the map <span class="math inline">\(D_*\)</span> descends to <span class="math inline">\(B_{2}(F)=\mathcal{L}_{G}(F)_2\)</span>, and its restriction to the Bloch group <span class="math inline">\(B(F)=\ker\delta=P_2\)</span> is the regulator. (Distinctly, the cobracket <span class="math inline">\(\delta\)</span> descends to <span class="math inline">\(B_{2}(F)\)</span> because the same combination’s <em>cobracket</em> vanishes in <span class="math inline">\(\bigwedge^2F^{\times}\)</span>.) It is a statement about Part V’s measurement.</p></li>
+</ol>
+<p>No single rung sees more than its own reading; the emergent fact — that these are one identity — is visible only in the synthesis.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (I) is the <span class="math inline">\(\mathrm{PGL}_2\)</span>-normalisation of five points and the anharmonic invariance of <span class="math inline">\(D\circ r\)</span> (Part I, Part II). (II) is the equivalence of the Rogers, Bloch–Wigner, and cross-ratio forms by substitution of five-point cross-ratios (Part II). (III) is the motivic lift <span class="math inline">\(\mathop{\mathrm{Li}}_2^{\mathfrak m}\)</span> of Part III. (IV) is Part IV’s computation <span class="math inline">\(\delta\mathop{\mathrm{Li}}_2^{\mathfrak m}(x)=\log^{\mathfrak m}(1-x)\wedge\log^{\mathfrak m}(x)=(1-x)\wedge x\)</span> and the verification, by bilinearity and antisymmetry of <span class="math inline">\(\wedge\)</span>, that the signed five-term sum has vanishing cobracket in <span class="math inline">\(\bigwedge^2F^{\times}\)</span>; Zagier–Bloch–Suslin show this is exactly the relation defining <span class="math inline">\(B_{2}(F)\otimes\mathbb{Q}\cong\mathcal{L}_{G}(F)_2\)</span> and that <span class="math inline">\(\ker\delta\cong B(F)\otimes\mathbb{Q}\)</span>. (V) is Part V’s regulator theorem (<a href="#cor:measure-primitives" data-reference-type="ref+Label" data-reference="cor:measure-primitives">11</a>). The statuses are those the individual parts assign. ◻</p>
+</div>
+<p>This is the tightest illustration of the library’s thesis: <em>the rungs are not analogies stacked side by side; they are readings of one object.</em> The five-term relation is the coalgebra’s grammar (IV) made visible simultaneously as geometry (I), analysis (II), arithmetic (III), and measurement (V).</p>
+<h2 data-number="6.2" id="sec:weightemergent"><span class="header-section-number">6.2</span> One integer read three ways: the weight grading</h2>
+<p>A second emergent property concerns the weight grading. On Part II it is transcendental complexity (and, heuristically, loop order); on Part III it is (up to sign and doubling) the motivic/Hodge weight of the framed mixed Tate motive; on Part IV it is the internal grading of <span class="math inline">\(\mathcal{L}_{G}(F)\)</span> that the cobracket strictly lowers. These are <em>a priori</em> three different integers attached to a weight-<span class="math inline">\(n\)</span> object; the emergent fact is that they coincide.</p>
+<div id="prop:weightcohere" class="proposition">
+<p><strong>Proposition 13</strong> (Weight coherence; status <span class="math inline">\(\mathsf{S}\)</span>, physical reading <span class="math inline">\(\mathsf{S/H}\)</span>).  <em>For a framed mixed Tate motive underlying a weight-<span class="math inline">\(n\)</span> multiple polylogarithm, the following three gradings agree (after the standard normalisation identifying the motivic weight of <span class="math inline">\(\mathbb{Q}(k)\)</span>, namely <span class="math inline">\(-2k\)</span>, with the transcendental weight <span class="math inline">\(k\)</span>): the transcendental weight of Part II, the (normalised) motivic weight of Part III, and the Lie-coalgebra grading of Part IV. Consequently the single slogan “weight <span class="math inline">\(=\)</span> loop order” (<span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>) and the single fact “<span class="math inline">\(\delta\)</span> lowers weight” (<span class="math inline">\(\mathsf{S}\)</span>) refer to one integer.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The motivic dilogarithm <span class="math inline">\(\mathop{\mathrm{Li}}_2^{\mathfrak m}(x)\)</span> has period matrix a unipotent lower-triangular <span class="math inline">\(3\times3\)</span> matrix with diagonal <span class="math inline">\(1,2\pi i,(2\pi i)^2\)</span> recording the Tate twists <span class="math inline">\(\mathbb{Q}(0),\mathbb{Q}(1),\mathbb{Q}(2)\)</span> of motivic weights <span class="math inline">\(0,-2,-4\)</span>; the transcendental weights <span class="math inline">\(0,1,2\)</span> are the negatives-halved. In general <span class="math inline">\(\mathop{\mathrm{Li}}^{\mathfrak m}_{n_1,\dots,n_d}\)</span> is an iterated extension involving <span class="math inline">\(\mathbb{Q}(0),\dots,\mathbb{Q}(n)\)</span>, so its transcendental weight <span class="math inline">\(n=\sum n_i\)</span> equals the top Tate twist index, which is the (normalised) motivic weight. The Lie-coalgebra grading is by definition the weight grading of <span class="math inline">\(\mathcal{H}(F)\)</span> restricted to indecomposables, and <span class="math inline">\(\Delta&#39;\)</span> (hence <span class="math inline">\(\delta\)</span>) is graded of degree <span class="math inline">\(0\)</span> while strictly lowering the weight of each tensor factor. All three gradings are therefore the same <span class="math inline">\(\mathbb{Z}_{\ge0}\)</span>-grading of <span class="math inline">\(\mathcal{H}(F)\)</span>. The physical reading (that this integer is loop order) is the <span class="math inline">\(\mathsf{H}\)</span> overlay of Part II, established case-by-case, not by a universal theorem. ◻</p>
+</div>
+<h2 data-number="6.3" id="sec:cutreg"><span class="header-section-number">6.3</span> Cut and regulator: complementary operations on one coaction</h2>
+<p>A third emergent property, flagged in Parts IV and V as a novel and open direction, is the relationship between the <em>cut</em> (an operation that lowers weight by extracting a coaction slot) and the <em>regulator</em> (an operation that evaluates a class to a number). Part IV’s discontinuity formula and Part V’s regulator are two operations on the <em>same</em> comodule coaction <span class="math inline">\(\rho\)</span>: the cut reads the first tensor slot (<a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>(3)), while the regulator evaluates the primitive that survives all cuts (<a href="#cor:measure-primitives" data-reference-type="ref+Label" data-reference="cor:measure-primitives">11</a>). The synthesis observes that they are defined on complementary parts of one group — the cobracket on all of <span class="math inline">\(\mathbb{Z}[F\setminus\{0,1\}]\)</span>, the regulator on its kernel — and conjectures their precise relationship.</p>
+<div id="rem:cutreg" class="remark">
+<p><em>Remark 14</em> (Cut/regulator complementarity; status <span class="math inline">\(\mathsf{H}\)</span>).  On the weight-two nose, <a href="#eq:square" data-reference-type="eqref" data-reference="eq:square">[eq:square]</a> shows the cobracket <span class="math inline">\(\delta\)</span> and the regulator <span class="math inline">\(r\)</span> act on complementary parts of one group: <span class="math inline">\(\delta\)</span> is nonzero on classes that split, <span class="math inline">\(r\)</span> is defined on classes that do not. Heuristically, “taking a discontinuity” lowers weight one step (peels a coaction slot) while “measuring” evaluates the cut-free residue; a precise general statement — that discontinuity and regulator are adjoint operations on the motivic coaction — is, to this library’s knowledge, open (<a href="#sec:open" data-reference-type="ref+Label" data-reference="sec:open">9</a>). We flag it as a genuinely emergent, physically motivated problem that only the composed ladder makes visible.</p>
+</div>
+<h2 data-number="6.4" id="sec:capstone"><span class="header-section-number">6.4</span> The capstone: measurement as an emergent property</h2>
+<p>The three properties above culminate in the capstone. Each individual rung lacks the concept of <em>measurement</em>: Part I has a domain but no functions to measure; Part II has functions but no notion that their values are periods; Part III has periods but no decomposition; Part IV has a decomposition but produces no number; Part V produces numbers but, in isolation, is a chapter of arithmetic geometry with no observable to measure. Measurement — the assertion that a physical observable <em>is</em> the period pairing of the motivic decomposition of a kinematic configuration — exists only in the composite.</p>
+<div id="prin:capstone" class="principle">
+<p><em>Principle 15</em> (Measurement is the emergent capstone; status <span class="math inline">\(\mathsf{S}\)</span> (spine), <span class="math inline">\(\mathsf{H}\)</span> (reading)).  Let the library object be as in <a href="#def:object" data-reference-type="ref+Label" data-reference="def:object">6</a>. Then <em>measurement</em>, understood as the map sending a kinematic configuration to the real number an experiment reports, is not a property of any single rung but the emergent property of the closed composite <span class="math inline">\(\mathrm{I}\to\mathrm{II}\to\mathrm{III}\to\mathrm{IV}\to\mathrm{V}\to\mathrm{I}\)</span> of <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>. It is the closure of the loop: the regulator/period pairing of Part V (<a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>(V)) closes the loop opened by the domain of observables of Part I (<a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>(I)) on the identical object <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>. Symbolically, <span class="math display">\[\begin{equation}
+\text{measurement}\ =\ \bigl[\,\mathrm{V}\to\mathrm{I}\,\bigr]\ =\
+\bigl(\mathop{\mathrm{per}}:\mathcal{H}(F)\to\mathbb{C}\bigr)\big|_{\text{amplitude }\mathcal{A}^{\mathfrak{m}}}\ \longrightarrow\ \mathbb{R}\hookrightarrow F&#39;^\times .
+\label{eq:capstone}
+\end{equation}\]</span> Here <span class="math inline">\(\mathop{\mathrm{per}}\)</span> evaluates the <em>whole</em> motivic amplitude object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\in\mathcal{H}(F)\)</span> (decomposable products included); the regulator of <a href="#cor:measure-primitives" data-reference-type="ref+Label" data-reference="cor:measure-primitives">11</a> is the restriction of this evaluation that isolates the <em>surviving primitives</em> <span class="math inline">\(P=\ker\delta\)</span>, the cut-free constituents whose measurement carries the irreducible arithmetic content.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a> the composite reproduces <span class="math inline">\(\mathcal{A}=\mathop{\mathrm{per}}(\mathcal{A}^{\mathfrak{m}})\)</span> and re-enters <span class="math inline">\(F^{\times}\)</span>; by <a href="#cor:measure-primitives" data-reference-type="ref+Label" data-reference="cor:measure-primitives">11</a> the evaluation is defined on the primitives surviving the decomposition; and by <a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a> the two ends of the loop are the same weight-one object <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>. No sub-composite omitting a rung yields a map from a kinematic configuration to a measured number: dropping I removes the domain and the closure target; dropping II removes the functions realised by <span class="math inline">\(\mathop{\mathrm{per}}\)</span>; dropping III removes the object <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> that <span class="math inline">\(\mathop{\mathrm{per}}\)</span> acts on; dropping IV removes the decomposition whose surviving primitives are measured; dropping V removes <span class="math inline">\(\mathop{\mathrm{per}}\)</span> itself. Hence measurement is emergent in the composite and in no proper sub-composite. The spine is <span class="math inline">\(\mathsf{S}\)</span>; the identification of the composite with <em>physical</em> measurement is <span class="math inline">\(\mathsf{H}\)</span>. ◻</p>
+</div>
+<figure id="fig:closuretriangle" data-latex-placement="t">
+
+<figcaption>The closure triangle. The Part III object decomposes (IV) into primitives whose weight-one part is Part I’s domain <span class="math inline">\(F^{\times}\otimes\mathbb{Q}=P_1\)</span>, and realises (V) to a number that re-enters a Part I domain <span class="math inline">\(F&#39;^\times\)</span>. Measurement is the descent of both legs onto the ground floor <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>.</figcaption>
+</figure>
+<h1 data-number="7" id="sec:audit"><span class="header-section-number">7</span> The Epistemic Audit</h1>
+<p>Following <a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a>, we tabulate the status labels of the library’s principal claims. The audit is a quantitative honesty device: it shows at a glance that the structural spine is <span class="math inline">\(\mathsf{S}\)</span>, the physical readings are quarantined as <span class="math inline">\(\mathsf{H}\)</span>, and only the cosmic Galois group and the general Beilinson conjecture reach <span class="math inline">\(\mathsf{H/P}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>.</p>
+<table id="tab:audit" style="width:50%;">
+<caption>Epistemic audit of the library’s principal claims. The mathematical spine is uniformly <span class="math inline">\(\mathsf{S}\)</span>; the physical readings are <span class="math inline">\(\mathsf{H}\)</span>; the two most speculative components (cosmic Galois group, general Beilinson conjecture) are <span class="math inline">\(\mathsf{H/P}\)</span> and <span class="math inline">\(\mathsf{H}\)</span>. No composite is advertised above the reliability of its weakest link (<a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a>).</caption>
+<colgroup>
+<col />
+<col style="width: 50%" />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Part</strong></th>
+<th style="text-align: left;"><strong>Principal claim</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;">Möbius invariance of the cross-ratio</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal{M}_{0,4}\cong\mathbb{P}^1\setminus\{0,1,\infty\}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><span class="math inline">\(F^{\times}\otimes\mathbb{Q}\cong\mathop{\mathrm{Ext}}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;">Domain reading of <span class="math inline">\(F\)</span>, <span class="math inline">\(F^{\times}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S/H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;">Chen path-independence</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;">Termination of the reduced coproduct</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;">Five-term relation (three forms)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;">Weight <span class="math inline">\(=\)</span> loop order</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S/H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">Existence of mixed realisations (Huber)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">Unconditional <span class="math inline">\(\mathrm{MTM}(F)\)</span> over number fields</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">Recurrence via shared motives</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S/H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">Motive as “functional essence”</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Cobracket well-definedness &amp; co-Jacobi</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Cogeneration; <span class="math inline">\(P_1\cong F^{\times}\otimes\mathbb{Q}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Conditional Amplitude Decomposition</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S/H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Cobracket <span class="math inline">\(=\)</span> physical cut</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;">Cosmic Galois compatibility</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H/P}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Multiplicativity of the period pairing</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Borel rank &amp; covolume theorem</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Bloch–Wigner regulator on <span class="math inline">\(K^{\mathrm{ind}}_3(F)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Beilinson conjecture (general)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Regulator <span class="math inline">\(=\)</span> measurement (universal)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S/H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">Synth.</td>
+<td style="text-align: left;">Five Faces (<a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/ <span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">Synth.</td>
+<td style="text-align: left;">Closure Theorem (<a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/ <span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">Synth.</td>
+<td style="text-align: left;">Measurement as capstone (<a href="#prin:capstone" data-reference-type="ref+Label" data-reference="prin:capstone">15</a>)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/ <span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div id="rem:audit" class="remark">
+<p><em>Remark 16</em> (Reading the audit; status <span class="math inline">\(\mathsf{S}\)</span>).  Of the roughly two dozen principal claims (<a href="#tab:audit" data-reference-type="ref+Label" data-reference="tab:audit">4</a>), the large majority are <span class="math inline">\(\mathsf{S}\)</span> as mathematics. Every physical reading that names a rung’s emergent property (“domain of observables,” “weight <span class="math inline">\(=\)</span> loop order,” “decomposition law,” “measurement”) is <span class="math inline">\(\mathsf{S/H}\)</span> or <span class="math inline">\(\mathsf{H}\)</span>, never silently upgraded. Exactly one claim is <span class="math inline">\(\mathsf{H/P}\)</span> — the cosmic Galois group of Part IV — and it is never composed into a load-bearing position. This distribution is the quantitative form of the library’s central discipline: <em>the mathematics is standard; the physics is an honestly flagged interpretive overlay.</em></p>
+</div>
+<h1 data-number="8" id="sec:limitations"><span class="header-section-number">8</span> Limitations</h1>
+<p>We reproduce and address the library’s limitations under the same discipline as each part.</p>
+<ol>
+<li><p><strong>Not every analogy is a theory.</strong> The strongest results of every rung — <a href="#thm:fivefaces,thm:closure" data-reference-type="ref+Label" data-reference="thm:fivefaces,thm:closure">[thm:fivefaces,thm:closure]</a> included — are <span class="math inline">\(\mathsf{S}\)</span> as mathematics; their universal <em>physical</em> reading (that any observable is the period of a motive, that measurement is the composite) is <span class="math inline">\(\mathsf{H}\)</span>. By <a href="#prin:monotone" data-reference-type="ref+Label" data-reference="prin:monotone">1</a> the physical composite inherits <span class="math inline">\(\mathsf{H}\)</span>. The S/H/P labels are part of the formalism.</p></li>
+<li><p><strong>Motives are not “the functions of” an object.</strong> The functional-essence reading of Part III (motive as “functional essence”) is a proposed semantic layer, status <span class="math inline">\(\mathsf{H}\)</span>, and is never presented as Grothendieck’s definition. A motive is the universal cohomological invariant, not the ring of functions <span class="math inline">\(\mathcal O(X)\)</span>.</p></li>
+<li><p><strong>No universal <span class="math inline">\(\mathsf{Math}\to\mathsf{Phys}\)</span> functor.</strong> The pipeline <a href="#eq:pipeline" data-reference-type="eqref" data-reference="eq:pipeline">[eq:pipeline]</a> is a composite of local, domain-indexed arrows, not a single global functor. The modularity is not a stylistic choice but a mathematical necessity: each realisation channel is local.</p></li>
+<li><p><strong>The Non-Tate boundary.</strong> The tame, weight-graded polylogarithmic anatomy of <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a> is not universal. When a motivic amplitude object’s lift has, as a subquotient, the motive <span class="math inline">\(H^1(E)\)</span> of an elliptic curve <span class="math inline">\(E/F\)</span> with <span class="math inline">\(\mathrm{End}(E)=\mathbb{Z}\)</span> (or another non-Tate simple motive), the comodule structure over the mixed Tate Hopf algebra fails: the period matrix contains the elliptic periods <span class="math inline">\(\omega_1,\omega_2\)</span> and quasi-periods <span class="math inline">\(\eta_1,\eta_2\)</span> (Legendre relation <span class="math inline">\(\omega_1\eta_2-\omega_2\eta_1=2\pi i\)</span>), not <span class="math inline">\(\mathbb{Q}\)</span>-combinations of multiple zeta values. The Closure Theorem then holds only relative to the enlarged elliptic-polylogarithm coalgebra (Levin–Racinet, Broedel–Duhr–Dulat–Tancredi). This is a precise, citable limitation, not a vague caveat: the named obstruction is <span class="math inline">\(H^1(E)\)</span> as subquotient, the named remedy is the elliptic coalgebra, and it is where the plain weight count of <a href="#prop:weightcohere" data-reference-type="ref+Label" data-reference="prop:weightcohere">13</a> must be refined.</p></li>
+<li><p><strong>Open conjectures at the top.</strong> The cosmic Galois group (Part IV, <span class="math inline">\(\mathsf{H/P}\)</span>) and the general Beilinson conjecture (Part V, <span class="math inline">\(\mathsf{H}\)</span>) are the two most speculative/open components. They retain their labels in the synthesis and are not upgraded. In particular the closure does not depend on either: <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a> uses only the unconditional <span class="math inline">\(\mathrm{MTM}(F)\)</span>, the multiplicativity of <span class="math inline">\(\mathop{\mathrm{per}}\)</span>, and Borel’s theorem (via its weight-two Bloch–Wigner case), all <span class="math inline">\(\mathsf{S}\)</span>.</p></li>
+<li><p><strong>The residue-tree/coaction-tree identification is conjectural.</strong> The most attractive structural bridge the library surfaces — that the positive-geometry boundary/residue tree of Part I equals the motivic coaction tree of Part IV — is open (<a href="#sec:open" data-reference-type="ref+Label" data-reference="sec:open">9</a>). The synthesis neither assumes nor proves it.</p></li>
+</ol>
+<h1 data-number="9" id="sec:open"><span class="header-section-number">9</span> Open Problems</h1>
+<p>The composed ladder makes several problems visible that no single rung poses. We collect them as the library’s forward-looking research program.</p>
+<ol>
+<li><p><strong>Residue tree <span class="math inline">\(=\)</span> coaction tree.</strong> Prove or disprove that the boundary/residue tree of a positive geometry (Part I: the Deligne–Mumford boundary of <span class="math inline">\(\overline{\mathcal{M}_{0,n}}\)</span>, cluster-coordinate combinatorics) is isomorphic to the iterated-coaction tree of Part IV. This is arguably the single most interesting open problem the library raises; the five-term relation is the smallest case where both sides are fully explicit (the pentagon <span class="math inline">\(\overline{\mathcal M}_{0,5}\)</span> versus <span class="math inline">\(\ker\delta\)</span> in <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>).</p></li>
+<li><p><strong>Cut/regulator adjunction.</strong> Make precise the complementarity of <a href="#rem:cutreg" data-reference-type="ref+Label" data-reference="rem:cutreg">14</a>: is “take a discontinuity” (Part IV) adjoint, in a suitable sense, to “apply a regulator” (Part V) on the motivic coaction? A theorem here would unify the amplitudes community’s cut/discontinuity calculus with the arithmetic geometers’ regulator machinery.</p></li>
+<li><p><strong>Beilinson beyond the tame regime.</strong> Extend the regulator/Beilinson formalism to the elliptic and modular non-Tate regime obstructed in <a href="#sec:limitations" data-reference-type="ref+Label" data-reference="sec:limitations">8</a>: what is the correct “regulator” on the elliptic-polylogarithm coalgebra, and does an elliptic analogue of the Bloch–Wigner five-term consistency (<a href="#cor:measure-primitives" data-reference-type="ref+Label" data-reference="cor:measure-primitives">11</a>) hold?</p></li>
+<li><p><strong>Higher-weight measurement maps.</strong> Using the recent <span class="math inline">\(K\)</span>-theoretic reconstructions of the Goncharov Lie coalgebra (Kupers–Rudenko–Sierra; Greenberg–Kaufman–Li–Zickert), determine the weight-three and higher analogues of the Bloch–Wigner regulator — the measurement maps out of <span class="math inline">\(K_5^{(3)}(F)\)</span> and beyond — and their five-term-type consistency conditions.</p></li>
+<li><p><strong>The cosmic Galois group for a general QFT.</strong> Give a precise definition of the cosmic Galois group <span class="math inline">\(G_c\)</span> acting on the periods of an arbitrary quantum field theory (Brown’s conjecture), and determine whether the recent reformulations of <span class="math inline">\(\mathcal{L}_{G}(F)\)</span> bear on it. This is the <span class="math inline">\(\mathsf{H/P}\)</span> apex of the ladder.</p></li>
+</ol>
+<h1 data-number="10" id="sec:formal"><span class="header-section-number">10</span> Formalisation</h1>
+<p>In the spirit of the library’s commitment to formal transparency, the synthesis is accompanied by machine-checkable artifacts that exhibit the <em>composite</em> of the ladder.</p>
+<h4 data-number="10.0.0.1" id="haskell."><span class="header-section-number">10.0.0.1</span> <span class="smallcaps">Haskell</span>.</h4>
+<p>The module <code>Ladder</code> (in the topic’s <code>src/</code> directory) provides a weight-graded model of the five rungs and their composition: a <code>Rung</code> enumeration and a <code>Weight</code>-indexed representation; the weight-one identification <span class="math inline">\(P_1\cong F^{\times}\otimes\mathbb{Q}\)</span> realised as the Kummer period <span class="math inline">\(\log\)</span>; the weight-two cobracket <span class="math inline">\(\{x\}\mapsto(1-x)\wedge x\)</span> into <span class="math inline">\(\Lambda^2F^{\times}\)</span>; a numerical Bloch–Wigner function with a check of the five-term relation <a href="#eq:fiveterm" data-reference-type="eqref" data-reference="eq:fiveterm">[eq:fiveterm]</a> and of <span class="math inline">\(D(i)=G\)</span> (Catalan) and <span class="math inline">\(D(e^{i\pi/3})=1.01494\ldots\)</span> (the regular ideal tetrahedron volume); and a <code>closure</code> routine witnessing <a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>(4) — that the period output of a weight-one class re-enters the domain as a new ratio. A <code>main</code> routine prints a labelled PASS/FAIL verification report and compiles under GHC with no dependency beyond <code>base</code>.</p>
+<h4 data-number="10.0.0.2" id="lean-4."><span class="header-section-number">10.0.0.2</span> <span class="smallcaps">Lean</span> 4.</h4>
+<p>The file <code>Synthesis.lean</code> (in the topic’s <code>lean/</code> directory) is self-contained (it does not import <span class="sans-serif">Mathlib</span>) and declares, inside <code>namespace Synthesis</code>: the <code>Rung</code> inductive type; a <code>ladderStep</code> successor function and the composite <code>pipeline</code>; the weight grading; the statement that the cobracket lowers weight; and the <em>closure</em> statement that the realisation of a weight-one primitive is a new domain element. Statements provable from the elementary scaffolding are proved; the deep theorems (cogeneration, Suslin’s isomorphism, Borel’s covolume) are recorded as <code>theorem</code> with <code>sorry</code> and a comment naming the corresponding synthesis result, in the honest spirit of the <span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>/<span class="math inline">\(\mathsf{P}\)</span> discipline.</p>
+<h1 data-number="11" id="sec:conclusion"><span class="header-section-number">11</span> Conclusion</h1>
+<p>We set out to recompose a modular library of five standalone parts into a coherent whole, and to extract the emergent property that only the whole possesses. The recomposition (<a href="#sec:recompose" data-reference-type="ref+Label" data-reference="sec:recompose">3</a>) showed each hand-off <span class="math inline">\(\mathrm{I}\!\to\!\mathrm{II}\!\to\!\mathrm{III}\!\to\!\mathrm{IV}\!\to\!\mathrm{V}\)</span> to be a concrete mathematical fact: Part I’s cross-ratio domain <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> is precisely where Part II’s polylogarithms live; those functions’ values are periods of Part III’s motivic fundamental group; that motive’s Hopf algebra <span class="math inline">\(\mathcal{H}(F)\)</span> is decomposed by Part IV’s coproduct and cobracket into a Lie coalgebra whose weight-one primitives are Part I’s ratios; and Part V’s period pairing evaluates the surviving primitives to a real number. The unified framework (<a href="#sec:unified" data-reference-type="ref+Label" data-reference="sec:unified">4</a>) collapsed the chain into a single object: <span class="math inline">\(\mathcal{H}(F)\)</span> carries the domain in weight one, the functions as elements, the object as its own coordinate ring, the decomposition as its indecomposables, and the measurement as its period map — the <em>Five Faces</em> of <a href="#thm:fivefaces" data-reference-type="ref+Label" data-reference="thm:fivefaces">7</a>. The <em>Closure Theorem</em> (<a href="#thm:closure" data-reference-type="ref+Label" data-reference="thm:closure">9</a>) proved that the composite reproduces <span class="math inline">\(\text{observable}=\mathop{\mathrm{per}}(\text{motive})\)</span> and that its numerical output re-enters Part I’s domain on the identical group <span class="math inline">\(F^{\times}\otimes\mathbb{Q}\)</span>, so the ladder closes into a loop rather than terminating.</p>
+<p>The capstone emergent property (<a href="#prin:capstone" data-reference-type="ref+Label" data-reference="prin:capstone">15</a>) is <strong>measurement as the closure of the ladder</strong>. Measurement belongs to no single rung: Part I has a domain but nothing to measure, Part V has a regulator but no observable. It is the arrow <span class="math inline">\(\mathrm{V}\to\mathrm{I}\)</span> that closes the loop — the evaluation of the primitives that survive the decomposition law, landing back in the ground floor of ratios from which the whole apparatus was built. The five-term dilogarithm relation (<a href="#prin:thread" data-reference-type="ref+Label" data-reference="prin:thread">12</a>) is the golden thread that makes this concrete: one identity that is simultaneously kinematic, functional, motivic, a cobracket kernel, and a regulator consistency condition — the coalgebra’s grammar read five ways.</p>
+<p>The library’s governing thesis is thereby made precise across all six rungs: <em>a Goncharov-style Lie coalgebra is the bookkeeping system for how physical observables decompose into irreducible informational constituents</em>, and measurement is the closure of that bookkeeping — the moment the pre-numerical anatomy is paired against a cycle to yield a number, which is itself a new observable ratio. Physics observes numerical shadows of deeper motivic structures; the synthesis shows those shadows form a loop, and that the loop’s closure is measurement itself.</p>
+<h1 class="unnumbered" id="acknowledgements">Acknowledgements</h1>
+<p>This work is the synthesis rung of a standalone modular library on the representation of physical observables by motivic and coalgebraic structures. The author thanks the YonedaAI Research Collective.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>M. Kontsevich, D. Zagier, “Periods,” in <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, 2001, pp. 771–808.</p>
+<p>A. B. Goncharov, “Multiple polylogarithms and mixed Tate motives,” arXiv:math/0103059 (2001).</p>
+<p>A. B. Goncharov, “Galois symmetries of fundamental groupoids and noncommutative geometry,” <em>Duke Math. J.</em> <strong>128</strong> (2005), 209–284; arXiv:math/0208144.</p>
+<p>A. B. Goncharov, M. Spradlin, C. Vergu, A. Volovich, “Classical Polylogarithms for Amplitudes and Wilson Loops,” <em>Phys. Rev. Lett.</em> <strong>105</strong> (2010) 151605; arXiv:1006.5703.</p>
+<p>J. Golden, A. B. Goncharov, M. Spradlin, C. Vergu, A. Volovich, “Motivic Amplitudes and Cluster Coordinates,” <em>JHEP</em> <strong>01</strong> (2014) 091; arXiv:1305.1617.</p>
+<p>N. Arkani-Hamed, Y. Bai, T. Lam, “Positive geometries and canonical forms,” <em>JHEP</em> <strong>11</strong> (2017) 039; arXiv:1703.04541.</p>
+<p>F. Cachazo, S. He, E. Y. Yuan, “Scattering of Massless Particles: Scalars, Gluons and Gravitons,” <em>JHEP</em> <strong>07</strong> (2014) 033; arXiv:1309.0885.</p>
+<p>K.-T. Chen, “Iterated path integrals,” <em>Bull. Amer. Math. Soc.</em> <strong>83</strong> (1977), 831–879.</p>
+<p>C. Duhr, H. Gangl, J. Rhodes, “From polygons and symbols to polylogarithmic functions,” <em>JHEP</em> <strong>10</strong> (2012) 075; arXiv:1110.0458.</p>
+<p>C. Duhr, “Mathematical aspects of scattering amplitudes,” in <em>Journeys Through the Precision Frontier: Amplitudes for Colliders</em> (TASI 2014), World Scientific, 2016, pp. 419–476; arXiv:1411.7538.</p>
+<p>D. Zagier, “The Dilogarithm Function,” in <em>Frontiers in Number Theory, Physics, and Geometry II</em>, Springer, 2007, pp. 3–65.</p>
+<p>D. Zagier, “The Bloch–Wigner–Ramakrishnan polylogarithm function,” <em>Math. Ann.</em> <strong>286</strong> (1990), 613–624.</p>
+<p>D. Zagier, “Polylogarithms, Dedekind zeta functions and the algebraic <span class="math inline">\(K\)</span>-theory of fields,” in <em>Arithmetic Algebraic Geometry</em>, Progress in Mathematics <strong>89</strong>, Birkhäuser, 1991, pp. 391–430.</p>
+<p>F. Brown, “Mixed Tate motives over <span class="math inline">\(\mathbb Z\)</span>,” <em>Ann. of Math.</em> <strong>175</strong> (2012), 949–976; arXiv:1102.1312.</p>
+<p>F. Brown, “Feynman amplitudes, coaction principle, and cosmic Galois group,” <em>Commun. Number Theory Phys.</em> <strong>11</strong> (2017), 453–556; arXiv:1512.06409.</p>
+<p>F. Brown, “Single-valued periods and multiple zeta values,” <em>Forum Math. Sigma</em> <strong>2</strong> (2014), e25; arXiv:1309.5309.</p>
+<p>E. Panzer, O. Schnetz, “The Galois coaction on <span class="math inline">\(\phi^4\)</span> periods,” <em>Commun. Number Theory Phys.</em> <strong>11</strong> (2017), 657–705; arXiv:1603.04289.</p>
+<p>A. Connes, D. Kreimer, “Renormalization in quantum field theory and the Riemann–Hilbert problem I,” <em>Comm. Math. Phys.</em> <strong>210</strong> (2000), 249–273; arXiv:hep-th/9912092.</p>
+<p>P. Deligne, A. B. Goncharov, “Groupes fondamentaux motiviques de Tate mixte,” <em>Ann. Sci. École Norm. Sup.</em> <strong>38</strong> (2005), 1–56; arXiv:math/0302267.</p>
+<p>S. Bloch, I. Kriz, “Mixed Tate Motives,” <em>Ann. of Math.</em> <strong>140</strong> (1994), 557–605.</p>
+<p>Y. André, <em>Une introduction aux motifs (motifs purs, motifs mixtes, périodes)</em>, Panoramas et Synthèses <strong>17</strong>, SMF, 2004.</p>
+<p>A. Huber, “Realization of Voevodsky’s motives,” <em>J. Algebraic Geom.</em> <strong>9</strong> (2000), 755–799 (with corrigendum).</p>
+<p>R. Hain, “The geometry of the mixed Hodge structure on the fundamental group,” <em>Proc. Sympos. Pure Math.</em> <strong>46</strong> (1987), 247–282.</p>
+<p>W. Michaelis, “Lie coalgebras,” <em>Adv. Math.</em> <strong>38</strong> (1980), 1–54.</p>
+<p>A. Borel, “Cohomologie de <span class="math inline">\(\mathrm{SL}_n\)</span> et valeurs de fonctions zêta aux points entiers,” <em>Ann. Sc. Norm. Super. Pisa Cl. Sci.</em> (4) <strong>4</strong> (1977), 613–636.</p>
+<p>A. A. Suslin, “<span class="math inline">\(K_3\)</span> of a field, and the Bloch group,” <em>Proc. Steklov Inst. Math.</em> <strong>183</strong> (1991), 217–239.</p>
+<p>A. A. Beilinson, “Higher regulators and values of <span class="math inline">\(L\)</span>-functions,” <em>J. Soviet Math.</em> <strong>30</strong> (1985), 2036–2070.</p>
+<p>H. Esnault, E. Viehweg, “Deligne–Beilinson cohomology,” in <em>Beilinson’s Conjectures on Special Values of <span class="math inline">\(L\)</span>-Functions</em>, Perspectives in Mathematics <strong>4</strong>, Academic Press, 1988, pp. 43–91.</p>
+<p>J. Nekovář, “Beilinson’s conjectures,” in <em>Motives</em> (Seattle, WA, 1991), Proc. Sympos. Pure Math. <strong>55</strong>, Part 1, AMS, 1994, pp. 537–570.</p>
+<p>A. B. Goncharov, “Regulators,” in <em>Handbook of <span class="math inline">\(K\)</span>-theory</em>, Vol. 1–2, Springer, 2005, pp. 295–349; arXiv:math/0407308.</p>
+<p>S. Bloch, <em>Higher Regulators, Algebraic <span class="math inline">\(K\)</span>-Theory, and Zeta Functions of Elliptic Curves</em>, CRM Monograph Series <strong>11</strong>, AMS, 2000.</p>
+<p>J. Broedel, C. Duhr, F. Dulat, L. Tancredi, “Elliptic polylogarithms and iterated integrals on elliptic curves,” <em>JHEP</em> <strong>05</strong> (2018) 093; arXiv:1712.07089.</p>
+<p>A. Levin, G. Racinet, “Towards multiple elliptic polylogarithms,” arXiv:math/0703237.</p>
+<p>A. Kupers, D. Rudenko, I. Sierra, “The Goncharov Lie coalgebra of a field,” arXiv:2606.23863 (2026).</p>
+<p>Z. Greenberg, D. Kaufman, H. Li, C. K. Zickert, “The Lie coalgebra of multiple polylogarithms,” <em>J. Algebra</em> <strong>645</strong> (2024), 164–182; arXiv:2203.11588.</p>
+</div>

@@ -1,0 +1,98 @@
+\documentclass[12pt]{article}
+
+% ---- Core math ----
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---- Page layout ----
+\usepackage[margin=1in]{geometry}
+
+% ---- Diagrams ----
+\usepackage{tikz}
+\usepackage{tikz-cd}
+
+% ---- Graphics + color ----
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% ---- References (hyperref then cleveref) ----
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Kinematic Domains and Observable Ratios},
+  pdfauthor={Matthew Long}
+}
+\usepackage{cleveref}
+
+% ---- Theorem environments ----
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---- Macros ----
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Fx}{\F^{\times}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Conf}{\mathrm{Conf}}
+\newcommand{\Mzn}{\mathcal{M}_{0,n}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\MTM}{\mathrm{MTM}}
+\newcommand{\Real}{\mathrm{Real}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Am}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Hopf}{\mathcal{H}}
+\newcommand{\Lg}{\mathcal{L}_G}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\dep}{\mathrm{dep}}
+\newcommand{\Mot}{\mathrm{Mot}}
+\newcommand{\cross}[1]{r(#1)}
+\DeclareMathOperator{\Aut}{Aut}
+
+% ---- GrokRxiv sidebar (page 1 only) ----
+% Uses the native LaTeX kernel shipout hook (the everypage package is
+% obsolete since the 2020-10-01 kernel integrated this functionality).
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.kinematic-domains-observable-ratios\quad
+       [\,hep-th\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\textbf{Kinematic Domains and Observable Ratios:\\
+Cross-Ratios and the Field of Physical Values}}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{05 July 2026}
+

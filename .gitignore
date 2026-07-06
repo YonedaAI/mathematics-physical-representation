@@ -1,0 +1,33 @@
+# Node / Next.js
+node_modules/
+website/node_modules/
+website/.next/
+website/out/
+website/.vercel/
+.vercel/
+
+# Lean build
+lean/.lake/
+
+# Haskell build artifacts
+*.o
+*.hi
+
+# LaTeX build artifacts
+papers/latex/*.aux
+papers/latex/*.log
+papers/latex/*.toc
+papers/latex/*.out
+papers/latex/*.fls
+papers/latex/*.fdb_latexmk
+papers/latex/*.synctex.gz
+papers/latex/*.bbl
+papers/latex/*.blg
+
+# OS / editor
+.DS_Store
+*.swp
+
+# stray local build/review temp
+/tmp/
+tmp/

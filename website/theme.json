@@ -1,0 +1,29 @@
+{
+  "name": "Motivic Gold on Indigo Void",
+  "domain": "Pure mathematics (motives, number theory, Lie coalgebras) meeting high-energy physics (amplitudes, periods, regulators)",
+  "rationale": "Deep indigo-violet evokes the abstract, pre-numerical world of motives and the transcendental void from which periods are drawn. Luminous gold/amber is the measured number itself -- the 'golden' period that a regulator finally outputs. Analytic cyan is the secondary hand-off: the functional/analytic layer (polylogarithms, iterated integrals) that bridges the abstract object and its measured value. The abstract geometric lattice motif recalls cross-ratios, moduli points, and the cobracket wedge.",
+  "colors": {
+    "bg": "#0c0a1f",
+    "surface": "#16122e",
+    "surface-hover": "#201a44",
+    "accent": "#f5c451",
+    "accent-hover": "#ffd873",
+    "accent-glow": "rgba(245, 196, 81, 0.14)",
+    "accent-secondary": "#5ad1e6",
+    "text": "#ece9f5",
+    "text-muted": "#b3accb",
+    "text-dim": "#726a95",
+    "border": "#2a2350",
+    "code-bg": "#100d24",
+    "success": "#5eead4",
+    "warning": "#fbbf24"
+  },
+  "fonts": {
+    "display": "Space Grotesk",
+    "body": "Spectral",
+    "mono": "JetBrains Mono"
+  },
+  "heroGradient": "radial-gradient(120% 120% at 15% 0%, #211a52 0%, #12102c 45%, #0c0a1f 100%)",
+  "cardEffect": "translateY(-6px) with luminous gold border glow and a rising cyan underline",
+  "bgPattern": "faint diagonal lattice of thin indigo lines with sparse gold nodes, evoking a moduli-space point configuration"
+}

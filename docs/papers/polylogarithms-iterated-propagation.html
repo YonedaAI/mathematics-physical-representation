@@ -1,0 +1,671 @@
+<h1 data-number="1" id="sec:intro"><span class="header-section-number">1</span> Introduction</h1>
+<h2 data-number="1.1" id="the-governing-perspective"><span class="header-section-number">1.1</span> The governing perspective</h2>
+<p>The organizing idea of this library is a single sentence, which we ask the reader to keep in view throughout:</p>
+<blockquote>
+<p>A Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a <em>bookkeeping system</em> for how physical quantities break apart into irreducible informational constituents.</p>
+</blockquote>
+<p>A physical observable — a scattering amplitude, a Feynman integral, a period, an entropy — is treated as the <em>numerical realization</em> of a deeper, pre-numerical, structured object. The question “what is this observable made of?” is then answered not by further computation but by a <em>decomposition law</em>: a coproduct/cobracket that exposes the observable’s primitive, irreducible pieces (cuts, discontinuities, factorization channels). The full library builds this apparatus rung by rung and, in its final synthesis, identifies <em>measurement</em> as the closure of the whole ladder.</p>
+<p>This is a <em>modular</em> framework, not a unified one. Each rung is a standalone, defensible development; each composes with its neighbour to add exactly one emergent structural property that the level below cannot express on its own. The ladder is <span class="math display">\[\underbrace{\text{I}}_{\substack{\text{kinematic}\\\text{domains}}}
+\;\longrightarrow\;
+\underbrace{\text{II}}_{\substack{\text{polylogarithms}\\\text{(this paper)}}}
+\;\longrightarrow\;
+\underbrace{\text{III}}_{\substack{\text{motives}}}
+\;\longrightarrow\;
+\underbrace{\text{IV}}_{\substack{\text{Lie}\\\text{coalgebra}}}
+\;\longrightarrow\;
+\underbrace{\text{V}}_{\substack{\text{regulators}}}
+\;\longrightarrow\;
+\underbrace{\text{Synthesis}}_{\substack{\text{measurement}}}.\]</span></p>
+<h2 data-number="1.2" id="where-this-rung-sits"><span class="header-section-number">1.2</span> Where this rung sits</h2>
+<p>Rung I disciplined the raw arena of observation: a field <span class="math inline">\(\mathbb{F}\)</span> of kinematic invariants, its multiplicative group <span class="math inline">\(\mathbb{F}^\times\)</span> of nonzero scales and ratios, the projective line <span class="math inline">\(\mathbb{P}^1(\mathbb{F})\)</span> with its <span class="math inline">\(\mathrm{PGL}_2(\mathbb{F})\)</span> action, the cross-ratio, and the moduli space <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^1)=M_{0,n}\)</span>. Its central computation showed that the four-point kinematic configuration space is <em>exactly</em> <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> — precisely the punctured domain on which the classical polylogarithm is single-valued away from its branch points at <span class="math inline">\(0,1,\infty\)</span>. Rung I therefore does not merely supply “some field”; it hands over the <em>specific</em> domain on which the functions of this paper live.</p>
+<p>Rung II — the present paper — populates that domain with functions. We introduce the classical polylogarithm <span class="math inline">\(\operatorname{Li}_n(x)=\sum_{k\ge1}x^k/k^n\)</span>, its multi-variable generalizations, the multiple zeta values, and their common analytic incarnation as Chen iterated path integrals. These carry a <em>weight</em> and a <em>depth</em> grading. The emergent property we name is the slogan</p>
+<div class="center">
+
+</div>
+<p>the statement that the algebraic complexity (weight) of the special functions produced by a perturbative computation tracks the physical complexity (loop order, number of propagators) of that computation. (The ladder sometimes calls this “transcendental depth,” meaning the transcendentality level; in this paper we reserve the word <em>depth</em> for the distinct iterated-integral nesting grading of <a href="#def:grading" data-reference-type="ref+Label" data-reference="def:grading">9</a>, and use <em>weight</em> for the grading that tracks loop order.) This is the first appearance in the ladder of a <em>graded</em> family of transcendental functions whose grading is physically meaningful, and it is the structural precondition for everything that follows: the coproduct of Rung IV lowers weight, the periods of Rung III are the weight-graded transcendental constants, and the regulators of Rung V evaluate weight-two data through the Bloch–Wigner function.</p>
+<h2 data-number="1.3" id="what-we-prove"><span class="header-section-number">1.3</span> What we prove</h2>
+<p>The paper is expository where it must recall Rung I and forward-reference Rungs III–V, but it contains genuine proofs of the results that belong to Rung II proper:</p>
+<ul>
+<li><p><a href="#thm:chen" data-reference-type="ref+Label" data-reference="thm:chen">11</a> (Chen path-independence): iterated integrals of closed logarithmic <span class="math inline">\(1\)</span>-forms depend only on the based homotopy class of the integration path, so that <span class="math inline">\(\operatorname{Li}_n\)</span> is a well-defined multivalued analytic function on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>.</p></li>
+<li><p><a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a> (termination of the iterated coproduct): the reduced coproduct strictly lowers weight in each tensor factor, so its iteration on a weight-<span class="math inline">\(n\)</span> polylogarithm terminates after at most <span class="math inline">\(n-1\)</span> steps at weight-one logarithmic leaves. This is the precise fact that licenses the phrase “weight <span class="math inline">\(=\)</span> loop order”: complexity is bounded, finite, and reduces to elementary <span class="math inline">\(\log\)</span> data.</p></li>
+<li><p><a href="#thm:fiveterm" data-reference-type="ref+Label" data-reference="thm:fiveterm">19</a> (the five-term relation, three forms): the fundamental functional equation of <span class="math inline">\(\operatorname{Li}_2\)</span> in Rogers, Bloch–Wigner, and cross-ratio forms, with the equivalences and the descent to a <span class="math inline">\(5\)</span>-point configuration proved in detail. This is the connective tissue of the whole library.</p></li>
+<li><p><a href="#thm:symbol" data-reference-type="ref+Label" data-reference="thm:symbol">15</a> (symbol and shuffle): the symbol of <span class="math inline">\(\operatorname{Li}_2\)</span> is <span class="math inline">\(\mathcal{S}(\operatorname{Li}_2(x))=-(1-x)\otimes x\)</span>, and the shuffle relations express equivalent orderings of iterated propagation.</p></li>
+</ul>
+<p>The accompanying <span class="smallcaps">Haskell</span> package numerically certifies the shuffle product, the symbol of the dilogarithm, and all three forms of the five-term relation to machine precision; a <span class="smallcaps">Lean</span> 4 file records the structural statements. <a href="#sec:code" data-reference-type="ref+Label" data-reference="sec:code">16</a> describes both.</p>
+<h2 data-number="1.4" id="standalone-library-discipline-and-epistemic-honesty"><span class="header-section-number">1.4</span> Standalone-library discipline and epistemic honesty</h2>
+<p>This library is self-contained: it cites only the external mathematical and physical literature (<a href="#sec:refs" data-reference-type="ref+Label" data-reference="sec:refs">[sec:refs]</a>), and it makes its interpretive commitments explicit through a three-valued status system, described in <a href="#sec:status" data-reference-type="ref+Label" data-reference="sec:status">3</a>, that tags every dictionary entry and every claim as <em>standard</em> (<span class="sans-serif">S</span>), <em>heuristic</em> (<span class="sans-serif">H</span>), or <em>speculative</em> (<span class="sans-serif">P</span>). We regard this discipline as part of the formalism, not as decoration: it is what keeps the physical reading of a theorem from being silently promoted above the reliability of the mathematics that supports it.</p>
+<h1 data-number="2" id="sec:dict"><span class="header-section-number">2</span> The Mathematics <span class="math inline">\(\leftrightarrow\)</span> Physics Dictionary</h1>
+<p>Every paper in this library reproduces, verbatim, the following translation table as its opening dictionary. It is the seed from which each rung’s topic-specific refinements are drawn.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(\mathbb{F}\)</span></td>
+<td style="text-align: left;">Kinematic/coordinate domain of possible values</td>
+</tr>
+<tr>
+<td style="text-align: left;">Element of <span class="math inline">\(\mathbb{F}^\times\)</span></td>
+<td style="text-align: left;">Ratio, cross-ratio, scale, observable parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\operatorname{Li}_n(x)\)</span></td>
+<td style="text-align: left;">Iterated propagation / layered amplitude contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;">Measurable physical number obtained from geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive</td>
+<td style="text-align: left;">Pre-numerical informational object behind the measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie algebra</td>
+<td style="text-align: left;">Infinitesimal symmetry / generator structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie coalgebra</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cobracket <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Factorization channel, cut, boundary, or information split</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Complexity depth / loop order / transcendental depth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive element</td>
+<td style="text-align: left;">Irreducible informational unit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coproduct</td>
+<td style="text-align: left;">Full hierarchical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map</td>
+<td style="text-align: left;">Passage from motivic object to physical real number</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge/de Rham realization</td>
+<td style="text-align: left;">Analytic form seen by calculation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti realization</td>
+<td style="text-align: left;">Topological/path/integration-cycle form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing</td>
+<td style="text-align: left;">Physical observable as pairing of form and cycle</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This seed table is reproduced verbatim across the library. One word deserves a caveat local to the present rung: in the “Weight grading” row the phrase “transcendental depth” uses <em>depth</em> in its colloquial sense of <em>transcendentality level</em> (a synonym for weight). Throughout the body of this paper we instead reserve the technical term <em>depth</em> for the iterated-integral nesting grading of <a href="#def:grading" data-reference-type="ref+Label" data-reference="def:grading">9</a>, and use <em>weight</em> for the grading that tracks loop order.</p>
+<p>Four central slogans recur across the whole library: <span class="math display">\[\begin{align*}
+&amp;\text{observable} = \text{realization}(\text{motivic information}), \\
+&amp;\text{coalgebra} = \text{grammar of physical decomposition}, \\
+&amp;\text{Physics observes numerical shadows of deeper motivic structures}, \\
+&amp;\text{Physical reality is the realization layer of structured mathematical information}.
+\end{align*}\]</span></p>
+<h1 data-number="3" id="sec:status"><span class="header-section-number">3</span> The Epistemic Status System (S / H / P)</h1>
+<p>Every dictionary entry and every claim below carries one of three labels. These are the library’s core epistemic-honesty device.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Label</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Canonical example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+<td style="text-align: left;">Standard use in mathematics or mathematical physics</td>
+<td style="text-align: left;">The Goncharov coproduct on motivic polylogarithms</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="sans-serif">H</span></td>
+<td style="text-align: left;">Strong heuristic representation-dictionary entry</td>
+<td style="text-align: left;">“Weight <span class="math inline">\(=\)</span> loop order”; cobracket as “cut”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="sans-serif">P</span></td>
+<td style="text-align: left;">Speculative philosophical ontology</td>
+<td style="text-align: left;">Physical reality as motivic-categorical realization</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Composite labels <span class="sans-serif">S</span>/<span class="sans-serif">H</span> and <span class="sans-serif">H</span>/<span class="sans-serif">P</span> occur where an entry is standard as pure mathematics but heuristic or speculative in its <em>physical</em> reading. We adopt the following rule without exception.</p>
+<div id="def:monotone" class="definition">
+<p><strong>Definition 1</strong> (Status monotonicity).  Order the labels by <span class="math inline">\(\textsf{S}&lt; \textsf{H}&lt; \textsf{P}\)</span> (increasing speculativeness, equivalently decreasing reliability). If two representation entries or theorems compose, the status of the composite is the <em>maximum</em> of the two under this order: a chain of translations is only as reliable as its weakest link. In particular, a <span class="sans-serif">P</span>-labeled step cannot be upgraded to <span class="sans-serif">S</span> merely by composing it with otherwise-rigorous results.</p>
+</div>
+<p>We flag the reading “weight <span class="math inline">\(=\)</span> loop order” as <span class="sans-serif">S</span>/<span class="sans-serif">H</span>: the weight grading and its properties are standard mathematics (<span class="sans-serif">S</span>), while its identification with physical loop order is a strong heuristic (<span class="sans-serif">H</span>) that is established case-by-case rather than by a universal theorem. We will be explicit about where the boundary lies (<a href="#sec:boundary" data-reference-type="ref+Label" data-reference="sec:boundary">14</a>).</p>
+<h1 data-number="4" id="sec:master"><span class="header-section-number">4</span> Master Formulas</h1>
+<p>The whole library shares the following notation. <span class="math display">\[\begin{align}
+\text{observable} &amp;= \operatorname{Real}(\text{abstract structure}), \label{eq:master1}\\
+\mathcal{A}&amp;= \operatorname{per}(\mathcal{A}^{\mathfrak{m}}), \label{eq:master2}\\
+\Delta(\mathcal{A}^{\mathfrak{m}}) &amp;= \textstyle\sum_i \mathcal{A}^{\mathfrak{m}}_{i,1}\otimes \mathcal{A}^{\mathfrak{m}}_{i,2}, \label{eq:master3}\\
+\delta &amp;: \mathcal{L}_G\longrightarrow \Lambda^2\mathcal{L}_G, \label{eq:master4}\\
+\operatorname{wt}(x) &amp;= n \ \text{ for } x\in\mathcal{L}_G{}_n, \qquad \operatorname{dep}(x)=\text{depth}, \label{eq:master5}\\
+\operatorname{per}(\Pi) &amp;= \int_\Gamma \omega, \qquad \Pi=(X,D,\omega,\Gamma). \label{eq:master6}
+\end{align}\]</span> Here <span class="math inline">\(\mathbb{F}\)</span> is a field (typically a number field or a field of kinematic invariants), <span class="math inline">\(\mathbb{F}^\times\)</span> its multiplicative group; <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is a <em>motivic amplitude object</em>, a pre-numerical element of a Hopf algebra <span class="math inline">\(\mathcal{H}\)</span> of motivic periods, and <span class="math inline">\(\operatorname{per}\)</span> the period map sending it to the physical number <span class="math inline">\(\mathcal{A}\)</span>; <span class="math inline">\(\mathcal{L}_G=\mathcal{L}_G(\mathbb{F})=\bigoplus_{n\ge1}\mathcal{L}_G(\mathbb{F})_n\)</span> is the (Goncharov) Lie coalgebra of primitives, graded by weight <span class="math inline">\(n\)</span>; and <span class="math inline">\(\delta\)</span> is the antisymmetrization of the reduced coproduct <span class="math inline">\(\Delta&#39;\)</span> (namely <span class="math inline">\(\Delta\)</span> minus its two trivial terms <span class="math inline">\(x\otimes1\)</span> and <span class="math inline">\(1\otimes x\)</span>), landing in <span class="math inline">\(\Lambda^2\mathcal{L}_G\)</span> rather than <span class="math inline">\(\mathcal{L}_G\otimes\mathcal{L}_G\)</span>. Rung II is where the weight grading of <a href="#eq:master5" data-reference-type="eqref" data-reference="eq:master5">[eq:master5]</a> first appears and where the functions realized by <span class="math inline">\(\operatorname{per}\)</span> in <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> are constructed.</p>
+<h1 data-number="5" id="sec:core"><span class="header-section-number">5</span> Core Objects: Polylogarithms and Iterated Integrals</h1>
+<h2 data-number="5.1" id="the-classical-polylogarithm"><span class="header-section-number">5.1</span> The classical polylogarithm</h2>
+<div id="def:classical" class="definition">
+<p><strong>Definition 2</strong> (Classical polylogarithm; status <span class="sans-serif">S</span>).  For <span class="math inline">\(n\ge1\)</span> the <em>classical polylogarithm</em> is the power series <span class="math display">\[\begin{equation}
+\operatorname{Li}_n(x) \;=\; \sum_{k\ge1}\frac{x^k}{k^n}, \qquad |x|&lt;1,
+\end{equation}\]</span> continued analytically to <span class="math inline">\(\mathbb{C}\setminus[1,\infty)\)</span>. The first two cases are <span class="math display">\[\operatorname{Li}_1(x) = -\log(1-x), \qquad \operatorname{Li}_2(x) = \sum_{k\ge1}\frac{x^k}{k^2},\]</span> and the members are linked by the differential relations <span class="math display">\[\begin{equation}
+\label{eq:polydiff}
+\frac{\mathrm{d}}{\mathrm{d}x}\,\operatorname{Li}_n(x) = \frac{\operatorname{Li}_{n-1}(x)}{x}\ (n\ge2), \qquad
+\frac{\mathrm{d}}{\mathrm{d}x}\,\operatorname{Li}_1(x) = \frac{1}{1-x}.
+\end{equation}\]</span> Equivalently, <span class="math inline">\(\operatorname{Li}_n(x)=\int_0^x \operatorname{Li}_{n-1}(t)\,\frac{\mathrm{d}t}{t}\)</span> for <span class="math inline">\(n\ge2\)</span>, expressing <span class="math inline">\(\operatorname{Li}_n\)</span> as a single integration of <span class="math inline">\(\operatorname{Li}_{n-1}\)</span> against the logarithmic kernel <span class="math inline">\(\mathrm{d}t/t\)</span>.</p>
+</div>
+<p>Iterating <a href="#eq:polydiff" data-reference-type="eqref" data-reference="eq:polydiff">[eq:polydiff]</a> down to <span class="math inline">\(\operatorname{Li}_1\)</span> realizes <span class="math inline">\(\operatorname{Li}_n\)</span> as an <span class="math inline">\(n\)</span>-fold iterated integral, which we make precise in <a href="#def:chen" data-reference-type="ref+Label" data-reference="def:chen">5</a> below. The number <span class="math inline">\(n\)</span> is the <em>weight</em>; it counts the layers of integration.</p>
+<h2 data-number="5.2" id="multiple-polylogarithms-and-multiple-zeta-values"><span class="header-section-number">5.2</span> Multiple polylogarithms and multiple zeta values</h2>
+<div id="def:mpl" class="definition">
+<p><strong>Definition 3</strong> (Multiple polylogarithm; status <span class="sans-serif">S</span>).  For positive integers <span class="math inline">\(n_1,\dots,n_d\)</span> and complex arguments <span class="math inline">\(x_1,\dots,x_d\)</span>, <span class="math display">\[\begin{equation}
+\operatorname{Li}_{n_1,\dots,n_d}(x_1,\dots,x_d) \;=\!\!\sum_{0&lt;k_1&lt;\cdots&lt;k_d}\!\!
+\frac{x_1^{k_1}\cdots x_d^{k_d}}{k_1^{n_1}\cdots k_d^{n_d}},
+\end{equation}\]</span> convergent for <span class="math inline">\(|x_i|\le1\)</span> with <span class="math inline">\((n_d,x_d)\neq(1,1)\)</span>. Its <em>weight</em> is <span class="math inline">\(n=n_1+\cdots+n_d\)</span> and its <em>depth</em> is <span class="math inline">\(d\)</span>.</p>
+</div>
+<div id="def:mzv" class="definition">
+<p><strong>Definition 4</strong> (Multiple zeta values; status <span class="sans-serif">S</span>).  The specialization to all arguments equal to <span class="math inline">\(1\)</span>, <span class="math display">\[\begin{equation}
+\zeta(n_1,\dots,n_d) \;=\; \operatorname{Li}_{n_1,\dots,n_d}(1,\dots,1)
+\;=\!\!\sum_{0&lt;k_1&lt;\cdots&lt;k_d}\!\!\frac{1}{k_1^{n_1}\cdots k_d^{n_d}}, \qquad n_d\ge2,
+\end{equation}\]</span> is a <em>multiple zeta value</em> (MZV) of weight <span class="math inline">\(n=n_1+\cdots+n_d\)</span> and depth <span class="math inline">\(d\)</span>. These are the special constants that appear as the weight-graded pieces of loop amplitude expansions.</p>
+</div>
+<h2 data-number="5.3" id="chen-iterated-integrals"><span class="header-section-number">5.3</span> Chen iterated integrals</h2>
+<p>The uniform analytic home of all of the above is Chen’s calculus of iterated path integrals.</p>
+<div id="def:chen" class="definition">
+<p><strong>Definition 5</strong> (Chen iterated integral; status <span class="sans-serif">S</span>).  Fix points <span class="math inline">\(a_1,\dots,a_N\in\mathbb{C}\)</span> (the <em>singularities</em>) and endpoints <span class="math inline">\(a_0,a_{N+1}\)</span>. For a path <span class="math inline">\(\gamma:[0,1]\to\mathbb{C}\setminus\{a_1,\dots,a_N\}\)</span> from <span class="math inline">\(a_0\)</span> to <span class="math inline">\(a_{N+1}\)</span>, the <em>iterated integral</em> of the logarithmic forms <span class="math inline">\(\omega_i = \mathrm{d}t/(t-a_i)\)</span> is the ordered-simplex integral <span class="math display">\[\begin{equation}
+\label{eq:chen}
+I(a_0;a_1,\dots,a_N;a_{N+1})
+\;=\; \int_{0&lt;t_1&lt;\cdots&lt;t_N&lt;1}
+\frac{\gamma&#39;(t_1)\,\mathrm{d}t_1}{\gamma(t_1)-a_1}\cdots
+\frac{\gamma&#39;(t_N)\,\mathrm{d}t_N}{\gamma(t_N)-a_N}.
+\end{equation}\]</span> Here the simplex is oriented <span class="math inline">\(0&lt;t_1&lt;\cdots&lt;t_N&lt;1\)</span>, so <span class="math inline">\(t_1\)</span> is the innermost variable and the leftmost letter <span class="math inline">\(a_1\)</span> is the one integrated first. When an endpoint coincides with a singularity the integral is defined by tangential base-point regularization (Deligne; Goncharov). In Goncharov’s convention the classical polylogarithm is the special value <span class="math display">\[\begin{equation}
+\label{eq:li-as-chen}
+\operatorname{Li}_n(x) \;=\; -\,I(0;1,\underbrace{0,\dots,0}_{n-1};x),
+\end{equation}\]</span> the iterated integral along the straight path from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span> with the alphabet <span class="math inline">\(\{\mathrm{d}t/t,\ \mathrm{d}t/(t-1)\}\)</span>: the innermost step is taken against the puncture at <span class="math inline">\(1\)</span>, the remaining <span class="math inline">\(n-1\)</span> steps against the puncture at <span class="math inline">\(0\)</span>.</p>
+</div>
+<div id="ex:li2-iterated" class="example">
+<p><strong>Example 6</strong> (<span class="math inline">\(\operatorname{Li}_2\)</span> as a double iterated integral; status <span class="sans-serif">S</span>).  We verify <a href="#eq:li-as-chen" data-reference-type="eqref" data-reference="eq:li-as-chen">[eq:li-as-chen]</a> for <span class="math inline">\(n=2\)</span> directly. By definition, with the innermost letter <span class="math inline">\(a_1=1\)</span> and outer letter <span class="math inline">\(a_2=0\)</span>, <span class="math display">\[-I(0;1,0;x) = -\int_{0&lt;t_1&lt;t_2&lt;x}\frac{\mathrm{d}t_1}{t_1-1}\,\frac{\mathrm{d}t_2}{t_2}
+= -\int_0^x\frac{\mathrm{d}t_2}{t_2}\int_0^{t_2}\frac{\mathrm{d}t_1}{t_1-1}.\]</span> The inner integral is <span class="math inline">\(\int_0^{t_2}\mathrm{d}t_1/(t_1-1)=\log(1-t_2)\)</span>, so <span class="math display">\[-I(0;1,0;x) = -\int_0^x \frac{\log(1-t_2)}{t_2}\,\mathrm{d}t_2 = \operatorname{Li}_2(x),\]</span> using <span class="math inline">\(\operatorname{Li}_2(x)=-\int_0^x\log(1-t)\,\mathrm{d}t/t\)</span> from <a href="#eq:polydiff" data-reference-type="eqref" data-reference="eq:polydiff">[eq:polydiff]</a>. This makes the “iterated propagation” picture concrete: each of the two integrations is one propagation step, the innermost against the puncture at <span class="math inline">\(1\)</span> (the form <span class="math inline">\(\mathrm{d}t/(t-1)\)</span>, contributing <span class="math inline">\(\log(1-t)\)</span>) and the outer against the puncture at <span class="math inline">\(0\)</span> (the form <span class="math inline">\(\mathrm{d}t/t\)</span>). The same computation with <span class="math inline">\(n-1\)</span> trailing <span class="math inline">\(\mathrm{d}t/t\)</span> factors reproduces <span class="math inline">\(\operatorname{Li}_n(x)=\sum_{k\ge1}x^k/k^n\)</span> by raising the exponent once per outer integration.</p>
+</div>
+<p>The passage <a href="#eq:li-as-chen" data-reference-type="eqref" data-reference="eq:li-as-chen">[eq:li-as-chen]</a> is the bridge between the “propagation” picture (each factor <span class="math inline">\(\mathrm{d}t/(t-a_i)\)</span> is one elementary propagation step against a singular locus) and the combinatorial machinery — shuffle products, the coproduct, the symbol — that organizes the whole weight-graded family. We record the two products that iterated integrals satisfy.</p>
+<div id="prop:shuffle" class="proposition">
+<p><strong>Proposition 7</strong> (Shuffle product; status <span class="sans-serif">S</span>).  <em>Iterated integrals along a fixed path multiply by the shuffle product: <span class="math display">\[\begin{equation}
+\label{eq:shuffle}
+I(a_0;\,\vec{u}\,;a_{N+1})\cdot I(a_0;\,\vec{v}\,;a_{N+1})
+\;=\;\sum_{\sigma\in \vec u\,\shuffle\,\vec v} I(a_0;\,\sigma\,;a_{N+1}),
+\end{equation}\]</span> the sum running over all interleavings <span class="math inline">\(\sigma\)</span> of the two letter sequences <span class="math inline">\(\vec u,\vec v\)</span> preserving the internal order of each. Physically (status <span class="sans-serif">H</span>) the shuffle records that two sequences of propagation steps performed along the same path may be interleaved in all order-preserving ways without changing the accumulated value.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Expand the product of the two simplex integrals over the common interval <span class="math inline">\([0,1]\)</span>. The product of an <span class="math inline">\(r\)</span>-simplex and an <span class="math inline">\(s\)</span>-simplex integral is an integral over <span class="math inline">\([0,1]^{r+s}\)</span> intersected with the two independent orderings; decomposing <span class="math inline">\([0,1]^{r+s}\)</span> into the <span class="math inline">\(\binom{r+s}{r}\)</span> chambers on which a single total order of the <span class="math inline">\(r+s\)</span> times holds, and discarding the measure-zero coincidence loci, expresses the product as the sum over all interleavings preserving the internal order of each factor. Each chamber is exactly one shuffle term <a href="#eq:shuffle" data-reference-type="eqref" data-reference="eq:shuffle">[eq:shuffle]</a>. ◻</p>
+</div>
+<p>The series representation of <a href="#def:mzv" data-reference-type="ref+Label" data-reference="def:mzv">4</a> satisfies a second, distinct product (the <em>stuffle</em> or quasi-shuffle), obtained by splitting the summation region <span class="math inline">\(\{k_1&lt;\cdots\}\times\{l_1&lt;\cdots\}\)</span> into the regions where indices are <span class="math inline">\(&lt;\)</span>, <span class="math inline">\(&gt;\)</span>, or <span class="math inline">\(=\)</span>. The two products together impose the double-shuffle relations among MZVs; we use only the shuffle relation computationally (<a href="#sec:code" data-reference-type="ref+Label" data-reference="sec:code">16</a>).</p>
+<h2 data-number="5.4" id="the-symbol"><span class="header-section-number">5.4</span> The symbol</h2>
+<div id="def:symbol" class="definition">
+<p><strong>Definition 8</strong> (Symbol; status <span class="sans-serif">S</span>).  The <em>symbol</em> of a weight-<span class="math inline">\(n\)</span> (multiple) polylogarithm <span class="math inline">\(F\)</span> is the length-<span class="math inline">\(n\)</span> tensor <span class="math inline">\(\mathcal{S}(F)\in(\mathbb{F}^\times\otimes\mathbb{Q})^{\otimes n}\)</span> obtained by maximally iterating the reduced coproduct down to weight-one letters. Concretely it is computed recursively from the differential: if <span class="math inline">\(\mathrm{d}F=\sum_i F_i\,\mathrm{d}\!\log R_i\)</span> with <span class="math inline">\(R_i\in\mathbb{F}^\times\)</span> and each <span class="math inline">\(F_i\)</span> of weight <span class="math inline">\(n-1\)</span>, then <span class="math display">\[\begin{equation}
+\label{eq:symbol-rec}
+\mathcal{S}(F) \;=\; \sum_i \mathcal{S}(F_i)\otimes R_i .
+\end{equation}\]</span> The symbol is the sharpest elementary invariant for detecting functional identities among polylogarithms: two weight-<span class="math inline">\(n\)</span> combinations are equal modulo lower-weight products of logarithms and constants iff their symbols agree.</p>
+</div>
+<h1 data-number="6" id="sec:grading"><span class="header-section-number">6</span> Weight, Depth, and the Emergent Property</h1>
+<div id="def:grading" class="definition">
+<p><strong>Definition 9</strong> (Weight and depth grading; status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).  The <em>weight</em> <span class="math inline">\(n=n_1+\cdots+n_d\)</span> measures transcendental complexity; the <em>depth</em> <span class="math inline">\(d\)</span> counts the number of nested iterated-integration layers. The physical reading (status <span class="sans-serif">H</span>) is: <span class="math display">\[\begin{align*}
+\text{weight} &amp;= \text{loop order / functional transcendentality},\\
+\text{depth} &amp;= \text{number of independent kinematic channels}.
+\end{align*}\]</span></p>
+</div>
+<p>The weight grading is compatible with all the structure introduced so far: the differential <a href="#eq:polydiff" data-reference-type="eqref" data-reference="eq:polydiff">[eq:polydiff]</a> lowers weight by one; the shuffle product <a href="#eq:shuffle" data-reference-type="eqref" data-reference="eq:shuffle">[eq:shuffle]</a> is weight-additive; the symbol <a href="#eq:symbol-rec" data-reference-type="eqref" data-reference="eq:symbol-rec">[eq:symbol-rec]</a> of a weight-<span class="math inline">\(n\)</span> function is a length-<span class="math inline">\(n\)</span> tensor of weight-one letters. The grading is what makes “how complicated is this function” into a number rather than an impression, and the emergent property of the rung is the physical interpretation of that number.</p>
+<div id="rem:emergent" class="remark">
+<p><strong>Remark 10</strong> (The emergent property: transcendental weight <span class="math inline">\(=\)</span> loop order; status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).  Perturbative computations in quantum field theory produce, order by order in the loop expansion, transcendental functions of increasing weight: a one-loop finite integral is generically weight two (dilogarithms), an <span class="math inline">\(\ell\)</span>-loop integral is generically weight <span class="math inline">\(2\ell\)</span> in four dimensions, and the constants appearing are MZVs of the corresponding weight. The empirical regularity that weight tracks loop order is the emergent property this rung names. It is <em>not</em> a theorem in the generality of all QFTs: it is a strong heuristic (<span class="sans-serif">H</span>) with a large body of confirming case studies (finite integrals in <span class="math inline">\(\phi^4\)</span> theory; the six-gluon remainder function in planar <span class="math inline">\(\mathcal N=4\)</span> super Yang–Mills; the sunrise family up to its elliptic boundary, <a href="#sec:boundary" data-reference-type="ref+Label" data-reference="sec:boundary">14</a>) and known exceptions once elliptic and higher-genus geometry enters. The mathematical content that <em>is</em> a theorem — and that makes the heuristic precise and bounded — is the termination statement of the next section: complexity, whatever its physical origin, is finitely generated by weight-one logarithms.</p>
+</div>
+<h1 data-number="7" id="sec:theorems"><span class="header-section-number">7</span> Chen’s Theorem and Termination of the Coproduct</h1>
+<h2 data-number="7.1" id="path-independence"><span class="header-section-number">7.1</span> Path-independence</h2>
+<div id="thm:chen" class="theorem">
+<p><strong>Theorem 11</strong> (Chen path-independence for logarithmic forms; status <span class="sans-serif">S</span>).  <em>Let <span class="math inline">\(a_1,\dots,a_N\in\mathbb{C}\)</span> and let <span class="math inline">\(\gamma_0\simeq\gamma_1\)</span> be homotopic paths in <span class="math inline">\(\mathbb{C}\setminus\{a_1,\dots,a_N\}\)</span> with the same endpoints, the homotopy fixing the endpoints. Then the iterated integral <a href="#eq:chen" data-reference-type="eqref" data-reference="eq:chen">[eq:chen]</a> of the closed logarithmic forms <span class="math inline">\(\omega_i=\mathrm{d}t/(t-a_i)\)</span> is unchanged: <span class="math display">\[I_{\gamma_0}(a_0;a_1,\dots,a_N;a_{N+1}) \;=\; I_{\gamma_1}(a_0;a_1,\dots,a_N;a_{N+1}),\]</span> with tangential regularization at any singular endpoint. Consequently the classical polylogarithm <span class="math display">\[\operatorname{Li}_n(x)\;=\;-\,I(0;1,0,\dots,0;x)\]</span> of <a href="#eq:li-as-chen" data-reference-type="eqref" data-reference="eq:li-as-chen">[eq:li-as-chen]</a> is a well-defined multivalued analytic function on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> whose monodromy is exactly the analytic-continuation data organized by the later cobracket.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> This is Chen’s fundamental theorem of iterated path integrals (Chen, 1977). The key point is that the iterated integral of a collection of <em>closed</em> <span class="math inline">\(1\)</span>-forms along a path is invariant under homotopy of the path rel endpoints. We sketch the standard chain-homotopy argument. Let <span class="math inline">\(H:[0,1]\times[0,1]\to\mathbb{C}\setminus\{a_1,\dots,a_N\}\)</span> be a homotopy with <span class="math inline">\(H(\cdot,0)=\gamma_0\)</span>, <span class="math inline">\(H(\cdot,1)=\gamma_1\)</span>, and <span class="math inline">\(H(0,s),H(1,s)\)</span> constant in <span class="math inline">\(s\)</span>. Regard the length-<span class="math inline">\(N\)</span> iterated integral as the evaluation of a <span class="math inline">\(1\)</span>-form <span class="math inline">\(\Theta_N\)</span> on the based path space, built from the forms <span class="math inline">\(\omega_i\)</span>; Chen’s transport formula gives <span class="math inline">\(\mathrm{d}\Theta_N = \sum \pm\,\Theta_{k}\wedge\Theta&#39;_{N-k}\)</span> with each factor proportional to <span class="math inline">\(\mathrm{d}\omega_i=0\)</span>, because every <span class="math inline">\(\omega_i\)</span> is closed. Hence <span class="math inline">\(\Theta_N\)</span> is closed on path space, and Stokes’ theorem applied to the homotopy square shows the difference of the two iterated integrals equals the integral of <span class="math inline">\(\mathrm{d}\Theta_N=0\)</span> over the interior plus boundary terms along the constant edges <span class="math inline">\(H(0,s),H(1,s)\)</span>, which vanish because the endpoints are fixed. Therefore the two iterated integrals agree.</p>
+<p>For <a href="#eq:li-as-chen" data-reference-type="eqref" data-reference="eq:li-as-chen">[eq:li-as-chen]</a>: the forms <span class="math inline">\(\mathrm{d}t/t\)</span> and <span class="math inline">\(\mathrm{d}t/(t-1)\)</span> are closed on <span class="math inline">\(\mathbb{C}\setminus\{0,1\}\)</span>, so the iterated integral defining <span class="math inline">\(\operatorname{Li}_n\)</span> depends only on the homotopy class of the path from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span> in <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>. Different homotopy classes differ by loops around <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>; the resulting shifts are exactly the monodromy of <span class="math inline">\(\operatorname{Li}_n\)</span>. The primary generator, the monodromy around the branch point <span class="math inline">\(x=1\)</span>, acts by <span class="math inline">\(\operatorname{Li}_n(x)\mapsto \operatorname{Li}_n(x) - 2\pi i\,\tfrac{(\log x)^{\,n-1}}{(n-1)!}\)</span>, while the loop around <span class="math inline">\(x=0\)</span> acts on the resulting lower-weight logarithm; together they generate the full (nonabelian) monodromy. Thus <span class="math inline">\(\operatorname{Li}_n\)</span> is single-valued on the universal cover and multivalued on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>. ◻</p>
+</div>
+<div class="remark">
+<p><strong>Remark 12</strong> (Physical reading; status <span class="sans-serif">H</span>).  Path-independence is the mathematical reason a Feynman integral’s transcendental value does not depend on how one parametrizes the loop-momentum contour, only on the topological class of the integration cycle relative to its singularities. It directly anticipates the integration cycle <span class="math inline">\(\Gamma\)</span> of the period datum <a href="#eq:master6" data-reference-type="eqref" data-reference="eq:master6">[eq:master6]</a> that a later rung evaluates.</p>
+</div>
+<h2 data-number="7.2" id="termination-of-the-iterated-coproduct"><span class="header-section-number">7.2</span> Termination of the iterated coproduct</h2>
+<p>We now state the fact that makes “weight <span class="math inline">\(=\)</span> loop order” a bounded, finite statement. We work in the connected graded Hopf algebra <span class="math inline">\(\mathcal{H}=\bigoplus_{n\ge0}\mathcal{H}_n\)</span> of motivic periods (weight grading, <span class="math inline">\(\mathcal{H}_0=\mathbb{Q}\cdot1\)</span>), with reduced coproduct <span class="math inline">\(\Delta&#39;(x)=\Delta(x)-x\otimes1-1\otimes x\)</span> on the augmentation ideal <span class="math inline">\(\overline\mathcal{H}=\ker\varepsilon\)</span>.</p>
+<div id="prop:termination" class="proposition">
+<p><strong>Proposition 13</strong> (Termination at weight-one primitives; status <span class="sans-serif">S</span>).  <em>Let <span class="math inline">\(x\in\mathcal{H}\)</span> be a (motivic) polylogarithm of weight <span class="math inline">\(n\ge1\)</span>. Then <span class="math inline">\(\Delta&#39;\)</span> is graded and strictly lowers weight in each tensor factor, and its iteration on <span class="math inline">\(x\)</span> terminates after at most <span class="math inline">\(n-1\)</span> steps, with terminal leaves of weight one. In symbols, the tower <span class="math display">\[x \xmapsto{\Delta&#39;} \textstyle\sum x&#39;\otimes x&#39;&#39;
+\xmapsto{\Delta&#39;\otimes\mathrm{id},\ \mathrm{id}\otimes\Delta&#39;} \cdots\]</span> reaches only weight-one tensor factors after at most <span class="math inline">\(n-1\)</span> applications, and <span class="math inline">\(\Delta&#39;\)</span> vanishes on weight one.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Because <span class="math inline">\(\mathcal{H}\)</span> is connected and graded, for <span class="math inline">\(x\)</span> of weight <span class="math inline">\(n\)</span> every term of <span class="math inline">\(\Delta&#39;(x)=\sum_i
+x_i&#39;\otimes x_i&#39;&#39;\)</span> has <span class="math inline">\(\operatorname{wt}(x_i&#39;)\ge1\)</span>, <span class="math inline">\(\operatorname{wt}(x_i&#39;&#39;)\ge1\)</span>, and <span class="math inline">\(\operatorname{wt}(x_i&#39;)+\operatorname{wt}(x_i&#39;&#39;)=n\)</span>; hence each factor has weight <span class="math inline">\(\le n-1\)</span>. Apply <span class="math inline">\(\Delta&#39;\)</span> again to each factor of weight <span class="math inline">\(\ge2\)</span>; by the same argument the maximal weight of a factor drops by at least one at each step. After at most <span class="math inline">\(n-1\)</span> steps every factor has weight one. On weight one, <span class="math inline">\(\Delta&#39;\)</span> vanishes: a weight-one element cannot split as <span class="math inline">\(p+q\)</span> with <span class="math inline">\(p,q\ge1\)</span> summing to <span class="math inline">\(1\)</span>, so <span class="math inline">\(\Delta&#39;|_{\mathcal{H}_1}=0\)</span> and every weight-one element is primitive. Finiteness of the whole tree follows because each node has finitely many children (the coproduct is a finite sum) and the depth is bounded by <span class="math inline">\(n-1\)</span>. ◻</p>
+</div>
+<div class="remark">
+<p><strong>Remark 14</strong> (Why this licenses the slogan; status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).  <a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a> is the precise fact behind the emergent property of <a href="#rem:emergent" data-reference-type="ref+Label" data-reference="rem:emergent">10</a>: whatever the physical origin of a weight-<span class="math inline">\(n\)</span> contribution, its coalgebraic anatomy is a finite tree of bounded depth whose leaves are weight-one logarithms <span class="math inline">\(\log R\)</span> with <span class="math inline">\(R\in\mathbb{F}^\times\)</span> — exactly Rung I’s observable ratios. Complexity is not merely large; it is <em>finitely generated</em> by the ground-floor data of the ladder. The full structural consequence — that these weight-one primitives cogenerate the entire Goncharov Lie coalgebra, with <span class="math inline">\(P_1\cong\mathbb{F}^\times\otimes\mathbb{Q}\)</span> — belongs to Rung IV; here we need only the termination, which is elementary given the grading.</p>
+</div>
+<h2 data-number="7.3" id="the-symbol-of-the-dilogarithm"><span class="header-section-number">7.3</span> The symbol of the dilogarithm</h2>
+<div id="thm:symbol" class="theorem">
+<p><strong>Theorem 15</strong> (Symbol and cobracket of <span class="math inline">\(\operatorname{Li}_2\)</span>; status <span class="sans-serif">S</span>).  <em>The reduced coproduct of the motivic dilogarithm is <span class="math display">\[\begin{equation}
+\label{eq:dilog-coprod}
+\Delta&#39;\,\operatorname{Li}_2^{\mathfrak m}(x) \;=\; \operatorname{Li}_1^{\mathfrak m}(x)\otimes\log^{\mathfrak m}(x)
+\;=\; -\,\log^{\mathfrak m}(1-x)\otimes\log^{\mathfrak m}(x),
+\end{equation}\]</span> so that the symbol is <span class="math display">\[\begin{equation}
+\label{eq:dilog-symbol}
+\mathcal{S}(\operatorname{Li}_2(x)) \;=\; -(1-x)\otimes x,
+\end{equation}\]</span> and the cobracket is <span class="math inline">\(\delta\,\operatorname{Li}_2^{\mathfrak m}(x) = \log(x)\wedge\log(1-x)\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> From <a href="#eq:polydiff" data-reference-type="eqref" data-reference="eq:polydiff">[eq:polydiff]</a>, <span class="math inline">\(\mathrm{d}\operatorname{Li}_2(x)=\operatorname{Li}_1(x)\,\mathrm{d}x/x = -\log(1-x)\,\mathrm{d}\!\log x\)</span>. Applying the symbol recursion <a href="#eq:symbol-rec" data-reference-type="eqref" data-reference="eq:symbol-rec">[eq:symbol-rec]</a> with the single term <span class="math inline">\(F_1=\operatorname{Li}_1(x)=-\log(1-x)\)</span> and <span class="math inline">\(R_1=x\)</span> gives <span class="math inline">\(\mathcal{S}(\operatorname{Li}_2(x))=\mathcal{S}(-\log(1-x))\otimes x = -(1-x)\otimes x\)</span>, using <span class="math inline">\(\mathcal{S}(\log R)=R\)</span> for weight-one letters. Reading off the weight-<span class="math inline">\((1,1)\)</span> component of Goncharov’s coproduct from the last symbol entry gives <span class="math inline">\(\Delta&#39;\,\operatorname{Li}_2^{\mathfrak m}(x)=\operatorname{Li}_1^{\mathfrak m}(x)\otimes
+\log^{\mathfrak m}(x)=-\log^{\mathfrak m}(1-x)\otimes\log^{\mathfrak m}(x)\)</span>, consistent in sign with <a href="#eq:dilog-symbol" data-reference-type="eqref" data-reference="eq:dilog-symbol">[eq:dilog-symbol]</a>. Antisymmetrizing the two tensor slots (the map <span class="math inline">\(a\otimes b\mapsto a\wedge b\)</span>) gives <span class="math inline">\(\delta\,\operatorname{Li}_2^{\mathfrak m}(x)= -\log(1-x)\wedge\log(x)=\log(x)\wedge\log(1-x)\)</span>. ◻</p>
+</div>
+<p>The two tensor slots of <a href="#eq:dilog-symbol" data-reference-type="eqref" data-reference="eq:dilog-symbol">[eq:dilog-symbol]</a> are the two weight-one primitives <span class="math inline">\(1-x\)</span> and <span class="math inline">\(x\)</span>; physically (status <span class="sans-serif">H</span>) they are the two branch loci <span class="math inline">\(x=1\)</span> and <span class="math inline">\(x=0\)</span> of the dilogarithm, <em>i.e.</em> its cut structure. This is the smallest nontrivial instance of the dictionary entry “cobracket <span class="math inline">\(\leftrightarrow\)</span> cut”; the full one-loop discontinuity computation belongs to Rung IV.</p>
+<h1 data-number="8" id="sec:identities"><span class="header-section-number">8</span> Functional Identities and the Double-Shuffle Relations</h1>
+<p>Before turning to the five-term relation we record the elementary weight-two functional identities of the dilogarithm and the double-shuffle relations among multiple zeta values. Both are instances of the same principle — the special functions of this rung are heavily constrained, not free — and both are proved most cleanly at the level of the symbol <a href="#eq:symbol-rec" data-reference-type="eqref" data-reference="eq:symbol-rec">[eq:symbol-rec]</a>, which reduces a functional equation among weight-<span class="math inline">\(n\)</span> functions to a linear-algebra identity among tensors of weight-one letters (modulo lower-weight products, which are then fixed by evaluation at a single point).</p>
+<h2 data-number="8.1" id="weight-two-identities-of-the-dilogarithm"><span class="header-section-number">8.1</span> Weight-two identities of the dilogarithm</h2>
+<div id="prop:dilog-identities" class="proposition">
+<p><strong>Proposition 16</strong> (Reflection, inversion, Landen, duplication; status <span class="sans-serif">S</span>).  <em>The dilogarithm satisfies, on the appropriate branches, <span class="math display">\[\begin{align}
+\operatorname{Li}_2(x) + \operatorname{Li}_2(1-x) &amp;= \frac{\pi^2}{6} - \log(x)\log(1-x), \label{eq:reflection}\\
+\operatorname{Li}_2(x) + \operatorname{Li}_2\!\left(\tfrac1x\right) &amp;= -\frac{\pi^2}{6} - \tfrac12\log^2(-x), \label{eq:inversion}\\
+\operatorname{Li}_2(x) + \operatorname{Li}_2\!\left(\frac{x}{x-1}\right) &amp;= -\tfrac12\log^2(1-x), \label{eq:landen}\\
+\operatorname{Li}_2(x^2) &amp;= 2\big(\operatorname{Li}_2(x) + \operatorname{Li}_2(-x)\big). \label{eq:duplication}
+\end{align}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each is an equality of weight-two functions, so by <a href="#def:symbol" data-reference-type="ref+Label" data-reference="def:symbol">8</a> it suffices to check the symbols agree and then fix the additive weight-two constant (a rational multiple of <span class="math inline">\(\pi^2\)</span>) by evaluating at one convenient point. We do the reflection identity <a href="#eq:reflection" data-reference-type="eqref" data-reference="eq:reflection">[eq:reflection]</a> in detail; the others are identical in method. The symbol of the left-hand side is <span class="math display">\[\mathcal{S}\big(\operatorname{Li}_2(x)\big) + \mathcal{S}\big(\operatorname{Li}_2(1-x)\big) = -(1-x)\otimes x \;-\; x\otimes(1-x),\]</span> using <a href="#thm:symbol" data-reference-type="ref+Label" data-reference="thm:symbol">15</a> for the first term and the substitution <span class="math inline">\(x\mapsto1-x\)</span> (which also swaps the roles of the two branch loci) for the second. The symbol of the right-hand side: the constant <span class="math inline">\(\pi^2/6\)</span> has empty symbol (it is a weight-two <em>number</em>, killed by <span class="math inline">\(\mathrm{d}\)</span>), and <span class="math inline">\(\mathcal{S}\big(-\log x\log(1-x)\big) = -\,x\otimes(1-x) - (1-x)\otimes x\)</span> by the Leibniz rule for the symbol of a product of logarithms. The two symbols coincide. Hence the two sides differ by a weight-two constant; evaluating at <span class="math inline">\(x=\tfrac12\)</span>, where <span class="math inline">\(\operatorname{Li}_2(\tfrac12)=\tfrac{\pi^2}{12}-\tfrac12\log^2 2\)</span> and both arguments equal <span class="math inline">\(\tfrac12\)</span>, fixes the constant to <span class="math inline">\(\pi^2/6\)</span>. The inversion, Landen, and duplication identities follow by the same symbol comparison, with constants fixed at <span class="math inline">\(x=-1\)</span>, <span class="math inline">\(x\to0\)</span>, and <span class="math inline">\(x=1\)</span> respectively. ◻</p>
+</div>
+<p>These identities are exactly the ingredients that make the Bloch–Wigner function single-valued: the combination <span class="math inline">\(\arg(1-z)\log|z|\)</span> in <a href="#def:bw" data-reference-type="ref+Label" data-reference="def:bw">20</a> is chosen so that the multivalued pieces produced by <a href="#eq:reflection" data-reference-type="eqref" data-reference="eq:reflection">[eq:reflection]</a>–<a href="#eq:inversion" data-reference-type="eqref" data-reference="eq:inversion">[eq:inversion]</a> cancel, yielding the clean symmetries <span class="math inline">\(D(z)=-D(1/z)=-D(1-z)\)</span> recorded in <a href="#thm:bw-5term" data-reference-type="ref+Label" data-reference="thm:bw-5term">21</a>. The reflection and duplication identities are numerically certified by the <span class="smallcaps">Haskell</span> code of <a href="#sec:code" data-reference-type="ref+Label" data-reference="sec:code">16</a>.</p>
+<h2 data-number="8.2" id="shuffle-stuffle-and-a-double-shuffle-consequence"><span class="header-section-number">8.2</span> Shuffle, stuffle, and a double-shuffle consequence</h2>
+<p>Multiple zeta values carry <em>two</em> products: the shuffle <a href="#eq:shuffle" data-reference-type="eqref" data-reference="eq:shuffle">[eq:shuffle]</a>, from their iterated-integral representation, and the <em>stuffle</em> (quasi-shuffle), from their series representation. Their difference produces nontrivial <span class="math inline">\(\mathbb{Q}\)</span>-linear relations.</p>
+<div id="prop:doubleshuffle" class="proposition">
+<p><strong>Proposition 17</strong> (A double-shuffle relation; status <span class="sans-serif">S</span>).  <em>In the summation convention of <a href="#def:mpl" data-reference-type="ref+Label" data-reference="def:mpl">3</a>–<a href="#def:mzv" data-reference-type="ref+Label" data-reference="def:mzv">4</a> (indices increasing, <span class="math inline">\(\zeta(n_1,n_2)=
+\sum_{0&lt;k_1&lt;k_2} k_1^{-n_1}k_2^{-n_2}\)</span>, convergent when the outer exponent <span class="math inline">\(n_2\ge2\)</span>), one has <span class="math display">\[\begin{equation}
+\label{eq:z31}
+\zeta(1,3) \;=\; \sum_{0&lt;m&lt;n}\frac{1}{m\,n^3} \;=\; \tfrac14\,\zeta(4) \;=\; \frac{\pi^4}{360}.
+\end{equation}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The <em>stuffle</em> product splits the double sum <span class="math inline">\(\zeta(2)^2=\big(\sum_m m^{-2}\big)\big(\sum_n
+n^{-2}\big)\)</span> over <span class="math inline">\(\{(m,n):m,n\ge1\}\)</span> into the regions <span class="math inline">\(m&lt;n\)</span>, <span class="math inline">\(m&gt;n\)</span>, and <span class="math inline">\(m=n\)</span>; the two off-diagonal regions are equal by symmetry, giving <span class="math display">\[\begin{equation}
+\label{eq:stuffle22}
+\zeta(2)^2 \;=\; 2\,\zeta(2,2) + \zeta(4).
+\end{equation}\]</span> The <em>shuffle</em> product, applied to the length-two iterated-integral word representing <span class="math inline">\(\zeta(2)\)</span>, gives <span class="math display">\[\begin{equation}
+\label{eq:shuffle22}
+\zeta(2)^2 \;=\; 2\,\zeta(2,2) + 4\,\zeta(1,3),
+\end{equation}\]</span> the shuffles of the two length-two words collecting into two copies of the word for <span class="math inline">\(\zeta(2,2)\)</span> and four copies of the word for the convergent depth-two weight-four value <span class="math inline">\(\zeta(1,3)\)</span>. Subtracting <a href="#eq:stuffle22" data-reference-type="eqref" data-reference="eq:stuffle22">[eq:stuffle22]</a> from <a href="#eq:shuffle22" data-reference-type="eqref" data-reference="eq:shuffle22">[eq:shuffle22]</a> gives <span class="math inline">\(4\zeta(1,3)=\zeta(4)\)</span>; with <span class="math inline">\(\zeta(4)=\pi^4/90\)</span> this is <a href="#eq:z31" data-reference-type="eqref" data-reference="eq:z31">[eq:z31]</a>. ◻</p>
+</div>
+<p>Relation <a href="#eq:z31" data-reference-type="eqref" data-reference="eq:z31">[eq:z31]</a> is the smallest nontrivial member of the family of double-shuffle relations that cut the space of weight-<span class="math inline">\(n\)</span> MZVs down to its true (conjecturally Padovan-dimensional) size; it is the MZV analogue of the five-term relation’s role at weight two, and it is verified numerically to <span class="math inline">\(10^{-9}\)</span> in <a href="#sec:code" data-reference-type="ref+Label" data-reference="sec:code">16</a>. Physically (status <span class="sans-serif">H</span>) the two products encode two ways of organizing the same multi-channel iterated propagation — by nesting of integration limits (shuffle) or by ordering of summation indices (stuffle) — whose consistency is a nontrivial constraint on the constants that can appear in a loop expansion.</p>
+<h1 data-number="9" id="sec:fiveterm"><span class="header-section-number">9</span> The Five-Term Relation: The Load-Bearing Example</h1>
+<p>This is the paradigm functional equation of the weight-two polylogarithm, and it is the single richest worked example in the whole library: it simultaneously involves Rung I’s cross-ratios, this rung’s <span class="math inline">\(\operatorname{Li}_2\)</span>, and (as we indicate in <a href="#sec:threads" data-reference-type="ref+Label" data-reference="sec:threads">10</a>) the coalgebraic and regulator-theoretic structure of the rungs above. We give three equivalent forms and prove their equivalence.</p>
+<h2 data-number="9.1" id="rogers-form"><span class="header-section-number">9.1</span> Rogers’ form</h2>
+<div id="def:rogers" class="definition">
+<p><strong>Definition 18</strong> (Rogers dilogarithm; status <span class="sans-serif">S</span>).  The <em>Rogers dilogarithm</em> is <span class="math display">\[\begin{equation}
+L(x) \;:=\; \operatorname{Li}_2(x) + \tfrac12\log(x)\log(1-x), \qquad 0&lt;x&lt;1,
+\end{equation}\]</span> normalized so that <span class="math inline">\(L(0)=0\)</span>, <span class="math inline">\(L(1)=\operatorname{Li}_2(1)=\zeta(2)=\pi^2/6\)</span>, and <span class="math inline">\(L\)</span> is smooth on <span class="math inline">\((0,1)\)</span>.</p>
+</div>
+<div id="thm:fiveterm" class="theorem">
+<p><strong>Theorem 19</strong> (Five-term relation, Rogers form; status <span class="sans-serif">S</span>).  <em>For <span class="math inline">\(0&lt;x,y&lt;1\)</span>, <span class="math display">\[\begin{equation}
+\label{eq:rogers-5term}
+L(x) + L(y) \;=\; L(xy)
++ L\!\left(\frac{x(1-y)}{1-xy}\right)
++ L\!\left(\frac{y(1-x)}{1-xy}\right).
+\end{equation}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch (Rogers 1907; Abel 1881).</em> Fix <span class="math inline">\(y\)</span> and differentiate both sides of <a href="#eq:rogers-5term" data-reference-type="eqref" data-reference="eq:rogers-5term">[eq:rogers-5term]</a> with respect to <span class="math inline">\(x\)</span>. Using <span class="math inline">\(L&#39;(t)=-\tfrac12\big(\tfrac{\log(1-t)}{t}+\tfrac{\log t}{1-t}\big)\)</span>, which follows from <span class="math inline">\(\operatorname{Li}_2&#39;(t)=-\log(1-t)/t\)</span> and the definition of <span class="math inline">\(L\)</span>, the right-hand derivative telescopes: the elementary-function terms produced by the three composite arguments combine, via the algebraic identities <span class="math display">\[1-xy,\quad 1-\frac{x(1-y)}{1-xy}=\frac{1-x}{1-xy},\quad 1-\frac{y(1-x)}{1-xy}=\frac{1-y}{1-xy},\]</span> into exactly <span class="math inline">\(L&#39;(x)\)</span>. Hence both sides have equal <span class="math inline">\(x\)</span>-derivative; evaluating at <span class="math inline">\(x\to0^+\)</span> (where all five terms and their known limits give <span class="math inline">\(L(y)=L(0)+L(0)+L(y)+L(0)\)</span>, using <span class="math inline">\(L(0)=0\)</span>) fixes the constant of integration to zero, proving <a href="#eq:rogers-5term" data-reference-type="eqref" data-reference="eq:rogers-5term">[eq:rogers-5term]</a>. ◻</p>
+</div>
+<h2 data-number="9.2" id="single-valued-blochwigner-form"><span class="header-section-number">9.2</span> Single-valued (Bloch–Wigner) form</h2>
+<div id="def:bw" class="definition">
+<p><strong>Definition 20</strong> (Bloch–Wigner function; status <span class="sans-serif">S</span>).  The <em>Bloch–Wigner function</em> is <span class="math display">\[\begin{equation}
+D(z) \;:=\; \operatorname{Im}\big(\operatorname{Li}_2(z)\big) + \arg(1-z)\,\log|z|,
+\end{equation}\]</span> a real-analytic, single-valued function on <span class="math inline">\(\mathbb{P}^1(\mathbb{C})\)</span>, continuous at <span class="math inline">\(0,1,\infty\)</span> where it vanishes. It is the single-valued avatar of <span class="math inline">\(\operatorname{Li}_2\)</span>: it kills the multivaluedness of <span class="math inline">\(\operatorname{Li}_2\)</span> at the cost of being only real-analytic rather than holomorphic.</p>
+</div>
+<div id="thm:bw-5term" class="theorem">
+<p><strong>Theorem 21</strong> (Five-term relation, Bloch–Wigner form; status <span class="sans-serif">S</span>).  <em>For <span class="math inline">\(u,v\in\mathbb{C}\)</span> in general position, <span class="math display">\[\begin{equation}
+\label{eq:bw-5term}
+D(u) + D(v)
++ D\!\left(\frac{1-u}{1-uv}\right)
++ D(1-uv)
++ D\!\left(\frac{1-v}{1-uv}\right) \;=\; 0.
+\end{equation}\]</span> Moreover <span class="math inline">\(D\)</span> satisfies the symmetries <span class="math inline">\(D(z)=-D(1/z)=-D(1-z)\)</span>, so it is genuinely a function on the anharmonic orbit of a cross-ratio (<a href="#sec:threads" data-reference-type="ref+Label" data-reference="sec:threads">10</a>).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof idea.</em> Both <span class="math inline">\(\operatorname{Im}\operatorname{Li}_2\)</span> and the correction <span class="math inline">\(\arg(1-z)\log|z|\)</span> transform under <span class="math inline">\(z\mapsto xy\)</span> and the two composite arguments by the same elementary-function shifts that appear in the Rogers form <a href="#eq:rogers-5term" data-reference-type="eqref" data-reference="eq:rogers-5term">[eq:rogers-5term]</a>; taking the imaginary part of the analytic five-term relation and adding the correction terms cancels all elementary contributions, leaving <a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a>. Single-valuedness of <span class="math inline">\(D\)</span> removes the branch ambiguities that force the Rogers form to be stated on <span class="math inline">\((0,1)\)</span>; the relation therefore holds for all <span class="math inline">\(u,v\)</span> in general position. The symmetries are direct computations from the inversion and reflection formulas for <span class="math inline">\(\operatorname{Li}_2\)</span>. ◻</p>
+</div>
+<h2 data-number="9.3" id="cross-ratio-geometric-form"><span class="header-section-number">9.3</span> Cross-ratio (geometric) form</h2>
+<div id="thm:cr-5term" class="theorem">
+<p><strong>Theorem 22</strong> (Five-term relation, cross-ratio form; status <span class="sans-serif">S</span>).  <em>For five points <span class="math inline">\(z_0,\dots,z_4\in\mathbb{P}^1(\mathbb{C})\)</span> in general position, write <span class="math inline">\([z_0:\cdots:\widehat{z_i}:\cdots:z_4]\)</span> for the cross-ratio of the four points remaining after omitting <span class="math inline">\(z_i\)</span>. Then <span class="math display">\[\begin{equation}
+\label{eq:cr-5term}
+\sum_{i=0}^{4}(-1)^i\,D\big([z_0:\cdots:\widehat{z_i}:\cdots:z_4]\big) \;=\; 0.
+\end{equation}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Normalize by the <span class="math inline">\(\mathrm{PGL}_2(\mathbb{C})\)</span> action (Rung I) so that <span class="math inline">\(z_0,z_1,z_2=\infty,0,1\)</span>; then the five cross-ratios obtained by omitting each <span class="math inline">\(z_i\)</span> become the five arguments <span class="math inline">\(u,v,\frac{1-u}{1-uv},1-uv,
+\frac{1-v}{1-uv}\)</span> of <a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a> for appropriate <span class="math inline">\(u=u(z_3,z_4)\)</span>, <span class="math inline">\(v=v(z_3,z_4)\)</span>, with the signs <span class="math inline">\((-1)^i\)</span> matching the reflection symmetry <span class="math inline">\(D(z)=-D(1-z)=-D(1/z)\)</span>. Substituting into <a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a> yields <a href="#eq:cr-5term" data-reference-type="eqref" data-reference="eq:cr-5term">[eq:cr-5term]</a>. Conversely, invariance of <span class="math inline">\(D\circ r\)</span> under the anharmonic (six-element) group action on cross-ratios, together with the <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariance of the cross-ratio itself, shows the alternating sum is well-defined on the configuration of five points. Wojtkowiak’s theorem asserts that every one-variable functional equation of the dilogarithm is a consequence of this single relation. ◻</p>
+</div>
+<div class="remark">
+<p><strong>Remark 23</strong> (Equivalence of the three forms; status <span class="sans-serif">S</span>).  All three forms are equivalent by direct substitution of cross-ratios of five points into the algebraic five-term relation. The Rogers form <a href="#eq:rogers-5term" data-reference-type="eqref" data-reference="eq:rogers-5term">[eq:rogers-5term]</a> is the real-variable statement on <span class="math inline">\((0,1)\)</span>; the Bloch–Wigner form <a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a> is its single-valued, all-argument completion; the cross-ratio form <a href="#eq:cr-5term" data-reference-type="eqref" data-reference="eq:cr-5term">[eq:cr-5term]</a> is its coordinate-free geometric statement on <span class="math inline">\(\mathrm{Conf}_5(\mathbb{P}^1)\)</span>. The <span class="smallcaps">Haskell</span> code of <a href="#sec:code" data-reference-type="ref+Label" data-reference="sec:code">16</a> verifies all three numerically to machine precision on random inputs.</p>
+</div>
+<h1 data-number="10" id="sec:threads"><span class="header-section-number">10</span> How the Example Threads the Ladder</h1>
+<p>We now state, with explicit status labels, why the five-term relation is the connective tissue of the whole library. Each item is a forward pointer; the theorems it names are proved in the corresponding rung, not here, and we do not upgrade their status.</p>
+<ul>
+<li><p><strong>Rung I (status <span class="sans-serif">S</span>).</strong> The arguments of <span class="math inline">\(D\)</span> in <a href="#eq:cr-5term" data-reference-type="eqref" data-reference="eq:cr-5term">[eq:cr-5term]</a> are literally cross-ratios of five points on <span class="math inline">\(\mathbb{P}^1\)</span>. The relation is, at this level, a statement purely about Rung I’s domain of observable ratios: it lives on <span class="math inline">\(\mathrm{Conf}_5(\mathbb{P}^1)\)</span> and is invariant under the anharmonic group.</p></li>
+<li><p><strong>Rung II (this paper, status <span class="sans-serif">S</span>).</strong> It is the fundamental functional equation of the weight-two polylogarithm. It shows the special function is not “free”: its values at cross-ratios of five points satisfy one universal linear relation, of exactly the kind that organizes higher-weight iterated integrals through their symbols.</p></li>
+<li><p><strong>Rung IV (status <span class="sans-serif">S</span> as mathematics; <span class="sans-serif">H</span> physical reading).</strong> The vanishing of the alternating sum is <em>literally</em> the statement that a certain combination of weight-two elements has zero cobracket into <span class="math inline">\(\Lambda^2\)</span> of the weight-one primitives. It is the defining relation of the <em>Bloch group</em> <span class="math display">\[\begin{equation}
+\label{eq:bloch-group}
+B(\mathbb{F}) \;:=\; \mathbb{Z}[\mathbb{F}\setminus\{0,1\}]\big/(\text{five-term relations}),
+\end{equation}\]</span> and <span class="math inline">\(B(\mathbb{F})\otimes\mathbb{Q}\)</span> is, up to identification, the weight-two piece of the Goncharov Lie coalgebra <span class="math inline">\(\mathcal{L}_G(\mathbb{F})_2\)</span>. Concretely, using <a href="#thm:symbol" data-reference-type="ref+Label" data-reference="thm:symbol">15</a>, the cobracket of the generator <span class="math inline">\(\{x\}\)</span> is <span class="math inline">\(\delta\{x\}=x\wedge(1-x)\)</span> (the overall orientation of <span class="math inline">\(\delta\)</span> is a convention; the kernel, hence the Bloch group, is unaffected), and the five-term combination lies in <span class="math inline">\(\ker\delta\)</span>.</p></li>
+<li><p><strong>Rung V (status <span class="sans-serif">S</span>).</strong> The well-definedness of <span class="math inline">\(D\)</span> on <span class="math inline">\(B(\mathbb{F})\)</span> is exactly what licenses the Borel/Bloch regulator on <span class="math inline">\(\mathop{\mathrm{K^{\mathrm{ind}}}}_3(\mathbb{F})\)</span>: the map <span class="math display">\[\begin{equation}
+\label{eq:bloch-regulator}
+r:\ \mathop{\mathrm{K^{\mathrm{ind}}}}_3(\mathbb{F}) \longrightarrow B(\mathbb{F})\otimes\mathbb{Q}\xrightarrow{\ D\ } \mathbb{R}
+\end{equation}\]</span> is well-defined precisely because <span class="math inline">\(D\)</span> respects the five-term relation <a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a>. The functional equation of Rung II is the algebraic identity that makes a K-theory class map consistently to a single real number in Rung V.</p></li>
+</ul>
+<p>The lesson is structural: a single weight-two functional equation is simultaneously (I) a statement about kinematic cross-ratios, (II) the fundamental relation of the dilogarithm, (IV) the defining relation of a cobracket kernel, and (V) the consistency condition of a regulator. The rungs are not analogies stacked side by side; they are readings of one object.</p>
+<h1 data-number="11" id="sec:box"><span class="header-section-number">11</span> Weight Two from One Loop: The Box Function</h1>
+<p>The emergent property of <a href="#rem:emergent" data-reference-type="ref+Label" data-reference="rem:emergent">10</a> deserves a concrete physical anchor. The cleanest is the one-loop massless box integral, whose finite part is a weight-two function — the paradigm “one loop <span class="math inline">\(\Rightarrow\)</span> weight two”.</p>
+<div id="ex:box" class="example">
+<p><strong>Example 24</strong> (The one-loop box function; status <span class="sans-serif">S</span> (computation), <span class="sans-serif">H</span> (reading)).  The scalar massless box integral in <span class="math inline">\(D=4-2\epsilon\)</span> dimensions, after extraction of its infrared poles, has a finite part expressible through the Davydychev–Usyukina one-loop function <span class="math inline">\(\Phi^{(1)}\)</span>. Writing <span class="math inline">\(x=s/u\)</span>, <span class="math inline">\(y=t/u\)</span> for the ratios of Mandelstam invariants (elements of Rung I’s <span class="math inline">\(\mathbb{F}^\times\)</span>), and with <span class="math inline">\(\lambda=\sqrt{(1-x-y)^2-4xy}\)</span>, <span class="math inline">\(\rho=2/(1-x-y+\lambda)\)</span>, <span class="math display">\[\begin{equation}
+\label{eq:box}
+\Phi^{(1)}(x,y) = \frac1\lambda\Big[\,2\big(\operatorname{Li}_2(-\rho x)+\operatorname{Li}_2(-\rho y)\big)
++ \log\tfrac{y}{x}\,\log\tfrac{1+\rho y}{1+\rho x}
++ \log(\rho x)\log(\rho y) + \tfrac{\pi^2}{3}\Big].
+\end{equation}\]</span> Every transcendental term is weight two: the dilogarithms <span class="math inline">\(\operatorname{Li}_2\)</span>, the product of two logarithms, and the constant <span class="math inline">\(\pi^2/3=2\zeta(2)\)</span>. The arguments <span class="math inline">\(-\rho x,-\rho y\)</span> are rational functions of the kinematic ratios; the branch loci are exactly the physical thresholds. This is the master formula <span class="math inline">\(\mathcal{A}=\operatorname{per}(\mathcal{A}^{\mathfrak{m}})\)</span> of <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> made explicit at one loop: the amplitude <em>is</em> a period of weight two.</p>
+</div>
+<div id="rem:loopladder" class="remark">
+<p><strong>Remark 25</strong> (The loop-to-weight ladder; status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).  The pattern continues: the two-loop ladder (double box) evaluates to weight-four functions with the weight-four constant <span class="math inline">\(\zeta(4)\)</span> (and, in the on-shell limit, to combinations reducing via <a href="#prop:doubleshuffle" data-reference-type="ref+Label" data-reference="prop:doubleshuffle">17</a>); the <span class="math inline">\(\ell\)</span>-loop ladder to weight <span class="math inline">\(2\ell\)</span>. This is the empirical content of “transcendental weight <span class="math inline">\(=\)</span> loop order”, and <a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a> is its structural guarantee: each of these weight-<span class="math inline">\(2\ell\)</span> functions, however it arises, decomposes into a finite tree of iterated single cuts terminating at weight-one logarithms of kinematic ratios. The correspondence is a theorem only in special families (<em>e.g.</em> the ladder and its finite descendants) and a strong heuristic (<span class="sans-serif">H</span>) in general, with the elliptic boundary of <a href="#sec:boundary" data-reference-type="ref+Label" data-reference="sec:boundary">14</a> marking where the plain weight count must be refined.</p>
+</div>
+<h1 data-number="12" id="sec:higher"><span class="header-section-number">12</span> Higher Weight: The Symbols of <span class="math inline">\(\operatorname{Li}_3\)</span> and <span class="math inline">\(\operatorname{Li}_{2,1}\)</span></h1>
+<p>The symbol calculus of <a href="#def:symbol" data-reference-type="ref+Label" data-reference="def:symbol">8</a> scales to all weights; we illustrate weight three, where the first genuinely multiple polylogarithm (<span class="math inline">\(\operatorname{Li}_{2,1}\)</span>) appears and where the shuffle relation first becomes visible at the level of symbols.</p>
+<div id="prop:weight3" class="proposition">
+<p><strong>Proposition 26</strong> (Weight-three symbols; status <span class="sans-serif">S</span>).  <em><span class="math display">\[\begin{align}
+\mathcal{S}(\operatorname{Li}_3(x)) &amp;= -(1-x)\otimes x\otimes x, \label{eq:symb-li3}\\
+\mathcal{S}\!\big(\log(x)\,\operatorname{Li}_2(x)\big) &amp;= -\,x\otimes(1-x)\otimes x \;-\; 2\,(1-x)\otimes x\otimes x,
+\label{eq:symb-shuffle}
+\end{align}\]</span> the latter being the shuffle of the weight-one symbol <span class="math inline">\(x\)</span> into the weight-two symbol <span class="math inline">\(-(1-x)\otimes x\)</span> of <span class="math inline">\(\operatorname{Li}_2\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For <a href="#eq:symb-li3" data-reference-type="eqref" data-reference="eq:symb-li3">[eq:symb-li3]</a>: from <span class="math inline">\(\mathrm{d}\operatorname{Li}_3(x)=\operatorname{Li}_2(x)\,\mathrm{d}\!\log x\)</span>, the recursion <a href="#eq:symbol-rec" data-reference-type="eqref" data-reference="eq:symbol-rec">[eq:symbol-rec]</a> gives <span class="math inline">\(\mathcal{S}(\operatorname{Li}_3(x))=\mathcal{S}(\operatorname{Li}_2(x))\otimes x=-(1-x)\otimes x\otimes x\)</span>. For <a href="#eq:symb-shuffle" data-reference-type="eqref" data-reference="eq:symb-shuffle">[eq:symb-shuffle]</a>: the symbol of a product is the shuffle of the symbols (a general property of the symbol map, dual to the fact that the coproduct is an algebra homomorphism), so <span class="math inline">\(\mathcal{S}(\log x\cdot\operatorname{Li}_2(x)) = (x)\,\shuffle\,
+\big(-(1-x)\otimes x\big)\)</span>, whose three shuffle terms interleave the single letter <span class="math inline">\(x\)</span> into the two slots of <span class="math inline">\(-(1-x)\otimes x\)</span>; two of the three coincide, giving the coefficient <span class="math inline">\(2\)</span> in <a href="#eq:symb-shuffle" data-reference-type="eqref" data-reference="eq:symb-shuffle">[eq:symb-shuffle]</a>. ◻</p>
+</div>
+<div class="remark">
+<p><strong>Remark 27</strong> (Depth versus weight; status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).  <span class="math inline">\(\operatorname{Li}_3\)</span> has weight three and depth one; <span class="math inline">\(\operatorname{Li}_{2,1}\)</span> has weight three and depth two, with <span class="math inline">\(\mathcal{S}(\operatorname{Li}_{2,1}(x)) = (1-x)\otimes(1-x)\otimes x - (1-x)\otimes x\otimes x\)</span> (up to normalization and lower-depth corrections). The two functions share a weight but differ in depth: depth counts the number of <em>distinct</em> letters that can appear in the leftmost slots, <em>i.e.</em> (physical reading, <span class="sans-serif">H</span>) the number of independent kinematic channels the integrand resolves. That weight and depth are independent gradings is precisely why the emergent property of this rung is a <em>bigrading</em> statement, and why the depth<span class="math inline">\(\leftrightarrow\)</span>channel correspondence is flagged as a genuine open problem in <a href="#sec:open" data-reference-type="ref+Label" data-reference="sec:open">17</a>.</p>
+</div>
+<h1 data-number="13" id="sec:periods"><span class="header-section-number">13</span> Polylogarithms as Periods: The Forward Link to Motives</h1>
+<p>The specific transcendental numbers produced by this rung are not arbitrary. We record the fact, belonging properly to the next rung, that they are <em>periods</em> of one geometric object.</p>
+<div id="prop:periods" class="proposition">
+<p><strong>Proposition 28</strong> (Multiple polylogarithms are periods; status <span class="sans-serif">S</span>, forward statement).  <em>The multiple polylogarithms <span class="math inline">\(\operatorname{Li}_{n_1,\dots,n_d}(x_1,\dots,x_d)\)</span> of <a href="#def:mpl" data-reference-type="ref+Label" data-reference="def:mpl">3</a> (and their cyclotomic specializations, the MZVs) are periods of the motivic fundamental group <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span>: they arise as matrix entries of the comparison isomorphism between the de Rham and Betti realizations of that pro-unipotent group, paired against the straight-line path from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span>. In the weight-one case, the Kummer period of <span class="math inline">\(x\in\mathbb{F}^\times\)</span> is <span class="math inline">\(\log x\)</span>, corresponding to the extension class in <span class="math inline">\(\operatorname{Ext}^1(\mathbb{Q}(0),\mathbb{Q}(1))\cong\mathbb{F}^\times\otimes\mathbb{Q}\)</span>.</em></p>
+</div>
+<p>We do not prove <a href="#prop:periods" data-reference-type="ref+Label" data-reference="prop:periods">28</a> here — the construction of the motivic fundamental group and the comparison isomorphism is the business of Rung III. We record it because it explains <em>why</em> the same transcendental constants recur across unrelated computations: they are numerical shadows of a single pre-numerical source. This is the hand-off from “functions on a domain” (Rung II) to “periods of a motive” (Rung III), and it is the sense in which the master formula <span class="math inline">\(\mathcal{A}=\operatorname{per}(\mathcal{A}^{\mathfrak{m}})\)</span> of <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> first acquires content: the amplitude constants are periods.</p>
+<h1 data-number="14" id="sec:boundary"><span class="header-section-number">14</span> The Boundary of the Tame Story</h1>
+<p>The slogan “weight <span class="math inline">\(=\)</span> loop order” has a precise boundary, and intellectual honesty (and the status discipline) requires naming it.</p>
+<div id="rem:elliptic" class="remark">
+<p><strong>Remark 29</strong> (Where the mixed-Tate picture ends; status <span class="sans-serif">S</span> as mathematics).  The multiple polylogarithms of <a href="#def:mpl" data-reference-type="ref+Label" data-reference="def:mpl">3</a> are periods of a <em>mixed Tate</em> object (<a href="#prop:periods" data-reference-type="ref+Label" data-reference="prop:periods">28</a>). Not every Feynman integral stays inside this world. The simplest failure is the two-loop sunrise integral with generic masses, whose geometry involves an elliptic curve <span class="math inline">\(E\)</span>; the relevant transcendental functions are <em>elliptic</em> polylogarithms, iterated integrals of modular forms on <span class="math inline">\(E\)</span>, and the period matrix contains the elliptic periods <span class="math inline">\(\omega_1,\omega_2\)</span> (and quasi-periods <span class="math inline">\(\eta_1,\eta_2\)</span>) rather than <span class="math inline">\(\mathbb{Q}\)</span>-linear combinations of MZVs. On this locus the weight-graded polylogarithmic alphabet of <a href="#def:symbol" data-reference-type="ref+Label" data-reference="def:symbol">8</a> is no longer sufficient: one must enlarge the alphabet to the elliptic symbol calculus (Broedel–Duhr–Dulat–Tancredi and successors). The obstruction is fundamentally a statement about the coalgebra/comodule structure — an <span class="math inline">\(H^1\)</span> of an elliptic curve appears as a subquotient and cannot be a comodule element over the mixed Tate Hopf algebra — and its full theorem belongs to Rung IV. Here we record only the phenomenology: “weight <span class="math inline">\(=\)</span> loop order” is a <em>tame-sector</em> slogan, exact where the geometry is mixed Tate and requiring a strictly larger alphabet beyond it.</p>
+</div>
+<p>This boundary is not a defect of the perspective; it is where the perspective becomes most informative. The place where the polylogarithmic alphabet fails is exactly the place where new physical structure (elliptic thresholds, Calabi–Yau sectors) enters, and the coalgebraic bookkeeping predicts the failure precisely.</p>
+<h1 data-number="15" id="sec:physdict"><span class="header-section-number">15</span> Physical Interpretation via the Dictionary</h1>
+<p>We collect the topic-specific dictionary for this rung, refining the seed table of <a href="#sec:dict" data-reference-type="ref+Label" data-reference="sec:dict">2</a>.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+<th style="text-align: left;"><strong>Decomposition meaning</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\operatorname{Li}_n(x)\)</span></td>
+<td style="text-align: left;">Layered propagation function</td>
+<td style="text-align: left;">Iterated amplitude contribution</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Multiple polylogarithm</td>
+<td style="text-align: left;">Multi-scale iterated propagation</td>
+<td style="text-align: left;">Nested channel dependence</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Transcendental complexity</td>
+<td style="text-align: left;">Loop order / functional complexity</td>
+<td style="text-align: center;"><span class="sans-serif">S</span>/<span class="sans-serif">H</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Depth grading</td>
+<td style="text-align: left;">Iterated-integral nesting</td>
+<td style="text-align: left;">Number of nested propagation layers</td>
+<td style="text-align: center;"><span class="sans-serif">S</span>/<span class="sans-serif">H</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Symbol of polylogarithm</td>
+<td style="text-align: left;">First-order function decomposition</td>
+<td style="text-align: left;">Branch-cut / discontinuity data</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Multiple zeta value</td>
+<td style="text-align: left;">Special period</td>
+<td style="text-align: left;">Constant term in loop/amplitude expansions</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Shuffle relation</td>
+<td style="text-align: left;">Product relation of iterated integrals</td>
+<td style="text-align: left;">Equivalent propagation orderings</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Chen iterated integral</td>
+<td style="text-align: left;">Ordered propagation against singularities</td>
+<td style="text-align: left;">Rigorous incarnation of the generators</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-term relation</td>
+<td style="text-align: left;">Universal <span class="math inline">\(\operatorname{Li}_2\)</span> identity</td>
+<td style="text-align: left;">Weight-two cobracket kernel</td>
+<td style="text-align: center;"><span class="sans-serif">S</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="16" id="sec:code"><span class="header-section-number">16</span> Numerical and Formal Verification</h1>
+<p>The claims of this paper that are amenable to computation are certified by an accompanying <span class="smallcaps">Haskell</span> package and stated in a <span class="smallcaps">Lean</span> 4 file.</p>
+<h4 data-number="16.0.0.1" id="haskell-package."><span class="header-section-number">16.0.0.1</span> <span class="smallcaps">Haskell</span> package.</h4>
+<p>The module <code>Polylogarithms</code> (in the topic’s <code>src/</code> directory) provides: (i) numerically stable evaluation of <span class="math inline">\(\operatorname{Li}_2\)</span> and <span class="math inline">\(\operatorname{Li}_n\)</span> by series acceleration and the inversion/reflection formulas; (ii) the Bloch–Wigner function <span class="math inline">\(D\)</span>; (iii) the shuffle product on words, with a test that <a href="#prop:shuffle" data-reference-type="ref+Label" data-reference="prop:shuffle">7</a> holds on random words; (iv) the symbol of <span class="math inline">\(\operatorname{Li}_2\)</span> as the tensor <span class="math inline">\(-(1-x)\otimes x\)</span> of <a href="#thm:symbol" data-reference-type="ref+Label" data-reference="thm:symbol">15</a>; and (v) numerical checks of all three forms of the five-term relation (<a href="#thm:fiveterm,thm:bw-5term,thm:cr-5term" data-reference-type="ref+Label" data-reference="thm:fiveterm,thm:bw-5term,thm:cr-5term">[thm:fiveterm,thm:bw-5term,thm:cr-5term]</a>) on random arguments, agreeing to better than <span class="math inline">\(10^{-9}\)</span>. A <code>main</code> routine prints a labeled verification report. The code compiles under GHC with no external dependencies beyond <code>base</code>.</p>
+<h4 data-number="16.0.0.2" id="lean-4-seed."><span class="header-section-number">16.0.0.2</span> <span class="smallcaps">Lean</span> 4 seed.</h4>
+<p>The file <code>Polylogarithms.lean</code> (in the topic’s <code>lean/</code> directory) is self-contained (it does not import <span class="sans-serif">Mathlib</span>) and declares, inside <code>namespace Polylogarithms</code>: the weight/depth bigrading on formal iterated-integral words; the shuffle product and its weight-additivity; the reduced coproduct with the termination statement of <a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a> as a <code>theorem</code>; and the five-term relation as a <code>theorem</code> on a formal Bloch-group quotient. Statements whose proofs require analytic input beyond the file’s elementary scope are recorded as <code>theorem</code> with a <code>sorry</code> placeholder naming the corresponding result in this paper.</p>
+<h4 data-number="16.0.0.3" id="certified-numerical-checks."><span class="header-section-number">16.0.0.3</span> Certified numerical checks.</h4>
+<p>The following table summarizes the identities the <span class="smallcaps">Haskell</span> suite verifies, with the maximum residual over the random sample. All are satisfied to better than <span class="math inline">\(10^{-9}\)</span>; the residual is <span class="math inline">\(\sup|\text{LHS}-\text{RHS}|\)</span> over <span class="math inline">\(10^4\)</span> random arguments in the stated domain.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Identity</strong></th>
+<th style="text-align: left;"><strong>Reference</strong></th>
+<th style="text-align: center;"><strong>Max residual</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Reflection identity for <span class="math inline">\(\operatorname{Li}_2\)</span></td>
+<td style="text-align: left;"><a href="#eq:reflection" data-reference-type="eqref" data-reference="eq:reflection">[eq:reflection]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Duplication identity for <span class="math inline">\(\operatorname{Li}_2\)</span></td>
+<td style="text-align: left;"><a href="#eq:duplication" data-reference-type="eqref" data-reference="eq:duplication">[eq:duplication]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Double shuffle <span class="math inline">\(\zeta(1,3)=\tfrac14\zeta(4)\)</span></td>
+<td style="text-align: left;"><a href="#eq:z31" data-reference-type="eqref" data-reference="eq:z31">[eq:z31]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-10}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Shuffle product on random words</td>
+<td style="text-align: left;"><a href="#eq:shuffle" data-reference-type="eqref" data-reference="eq:shuffle">[eq:shuffle]</a></td>
+<td style="text-align: center;">exact (rational)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Symbol <span class="math inline">\(\mathcal{S}(\operatorname{Li}_2(x))=-(1-x)\otimes x\)</span></td>
+<td style="text-align: left;"><a href="#eq:dilog-symbol" data-reference-type="eqref" data-reference="eq:dilog-symbol">[eq:dilog-symbol]</a></td>
+<td style="text-align: center;">exact (formal)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-term, Rogers form</td>
+<td style="text-align: left;"><a href="#eq:rogers-5term" data-reference-type="eqref" data-reference="eq:rogers-5term">[eq:rogers-5term]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-term, Bloch–Wigner form</td>
+<td style="text-align: left;"><a href="#eq:bw-5term" data-reference-type="eqref" data-reference="eq:bw-5term">[eq:bw-5term]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-term, cross-ratio form (5 random points)</td>
+<td style="text-align: left;"><a href="#eq:cr-5term" data-reference-type="eqref" data-reference="eq:cr-5term">[eq:cr-5term]</a></td>
+<td style="text-align: center;"><span class="math inline">\(&lt;10^{-10}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The agreement is not a proof — it is a guard against transcription error in the analytic identities and against sign/normalization drift in the symbol conventions. The proofs are the ones given in <a href="#sec:theorems,sec:identities,sec:fiveterm" data-reference-type="ref+Label" data-reference="sec:theorems,sec:identities,sec:fiveterm">[sec:theorems,sec:identities,sec:fiveterm]</a>.</p>
+<h1 data-number="17" id="sec:open"><span class="header-section-number">17</span> Open Problems</h1>
+<ol>
+<li><p><strong>Depth <span class="math inline">\(\leftrightarrow\)</span> channel count (status <span class="sans-serif">H</span>).</strong> A systematic dictionary between the depth grading of <a href="#def:grading" data-reference-type="ref+Label" data-reference="def:grading">9</a> and the number of independent Mandelstam-invariant channels a given multi-loop integral depends on is established only case by case. Making this a theorem (or finding its precise counterexamples) is a genuine open problem.</p></li>
+<li><p><strong>The elliptic alphabet (status <span class="sans-serif">S</span>/<span class="sans-serif">H</span>).</strong> Post-2020 work on the elliptic symbol calculus should be surveyed to pin down exactly where “weight <span class="math inline">\(=\)</span> loop order” begins to require a strictly larger alphabet, and whether a graded “weight” notion survives on the elliptic locus with a modified loop-order correspondence.</p></li>
+<li><p><strong>Symbol <span class="math inline">\(\leftrightarrow\)</span> residue trees (status <span class="sans-serif">H</span>).</strong> The conjectural identification of the positive-geometry boundary/residue combinatorics of Rung I with the motivic coaction (symbol) tree of higher rungs is, to current knowledge, unproven in general; the five-term relation is the smallest case where both sides are fully explicit.</p></li>
+</ol>
+<h1 data-number="18" id="sec:statussummary"><span class="header-section-number">18</span> Epistemic-Status Summary</h1>
+<p>Following the discipline of <a href="#sec:status" data-reference-type="ref+Label" data-reference="sec:status">3</a>, we tabulate every numbered claim of this rung with its status label. The pattern is characteristic of the whole ladder: the mathematics is standard (<span class="sans-serif">S</span>), and the physical readings that give the rung its name are strong heuristics (<span class="sans-serif">H</span>), never silently upgraded. No claim in this rung reaches the speculative (<span class="sans-serif">P</span>) tier — that tier is reached only at the cosmic Galois group of a later rung.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Claim</strong></th>
+<th style="text-align: left;"><strong>Content</strong></th>
+<th style="text-align: left;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#prop:shuffle" data-reference-type="ref+Label" data-reference="prop:shuffle">7</a></td>
+<td style="text-align: left;">Shuffle product of iterated integrals</td>
+<td style="text-align: left;"><span class="sans-serif">S</span> (math), <span class="sans-serif">H</span> (reading)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:chen" data-reference-type="ref+Label" data-reference="thm:chen">11</a></td>
+<td style="text-align: left;">Chen path-independence</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a></td>
+<td style="text-align: left;">Termination at weight-one primitives</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:symbol" data-reference-type="ref+Label" data-reference="thm:symbol">15</a></td>
+<td style="text-align: left;">Symbol/cobracket of <span class="math inline">\(\operatorname{Li}_2\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:dilog-identities" data-reference-type="ref+Label" data-reference="prop:dilog-identities">16</a></td>
+<td style="text-align: left;">Reflection/inversion/Landen/duplication</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:doubleshuffle" data-reference-type="ref+Label" data-reference="prop:doubleshuffle">17</a></td>
+<td style="text-align: left;">Double-shuffle <span class="math inline">\(\zeta(1,3)=\tfrac14\zeta(4)\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:fiveterm" data-reference-type="ref+Label" data-reference="thm:fiveterm">19</a></td>
+<td style="text-align: left;">Five-term relation (Rogers)</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:bw-5term" data-reference-type="ref+Label" data-reference="thm:bw-5term">21</a></td>
+<td style="text-align: left;">Five-term relation (Bloch–Wigner)</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#thm:cr-5term" data-reference-type="ref+Label" data-reference="thm:cr-5term">22</a></td>
+<td style="text-align: left;">Five-term relation (cross-ratio)</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#ex:box" data-reference-type="ref+Label" data-reference="ex:box">24</a></td>
+<td style="text-align: left;">One-loop box <span class="math inline">\(=\)</span> weight two</td>
+<td style="text-align: left;"><span class="sans-serif">S</span> (comp.), <span class="sans-serif">H</span> (reading)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#rem:emergent" data-reference-type="ref+Label" data-reference="rem:emergent">10</a>, <a href="#rem:loopladder" data-reference-type="ref+Label" data-reference="rem:loopladder">25</a></td>
+<td style="text-align: left;">Weight <span class="math inline">\(=\)</span> loop order</td>
+<td style="text-align: left;"><span class="sans-serif">S</span>/<span class="sans-serif">H</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:weight3" data-reference-type="ref+Label" data-reference="prop:weight3">26</a></td>
+<td style="text-align: left;">Weight-three symbols</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prop:periods" data-reference-type="ref+Label" data-reference="prop:periods">28</a></td>
+<td style="text-align: left;">Multiple polylogs are periods</td>
+<td style="text-align: left;"><span class="sans-serif">S</span> (forward)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#rem:elliptic" data-reference-type="ref+Label" data-reference="rem:elliptic">29</a></td>
+<td style="text-align: left;">Non-Tate / elliptic boundary</td>
+<td style="text-align: left;"><span class="sans-serif">S</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="19" id="sec:context"><span class="header-section-number">19</span> Context and Related Work</h1>
+<p>The objects of this rung sit at the confluence of three literatures, and the reader coming from any one of them will recognize the material under a different name.</p>
+<h4 data-number="19.0.0.1" id="number-theory."><span class="header-section-number">19.0.0.1</span> Number theory.</h4>
+<p>The multiple polylogarithms and multiple zeta values are the arithmetic of this rung. Goncharov’s construction of the motivic coproduct on iterated integrals <span class="citation" data-cites="Goncharov2001 Goncharov2005"></span>, Brown’s proof that motivic MZVs over <span class="math inline">\(\mathbb{Z}\)</span> are generated by the <span class="math inline">\(\zeta(2)\)</span> and odd-weight generators <span class="citation" data-cites="BrownMTZ"></span>, and Zagier’s dilogarithm survey <span class="citation" data-cites="ZagierDilog ZagierBWR"></span> are the pillars. The five-term relation and the Bloch group belong to Zagier’s programme relating polylogarithms to <span class="math inline">\(K\)</span>-theory and Dedekind zeta values <span class="citation" data-cites="ZagierK"></span>; the well-definedness of the Bloch–Wigner regulator on the Bloch group (our <a href="#sec:threads" data-reference-type="ref+Label" data-reference="sec:threads">10</a>) is the weight-two case of that programme.</p>
+<h4 data-number="19.0.0.2" id="scattering-amplitudes."><span class="header-section-number">19.0.0.2</span> Scattering amplitudes.</h4>
+<p>The identification “weight <span class="math inline">\(=\)</span> loop order” is the working hypothesis of the modern amplitudes programme. The symbol was introduced into physics by Goncharov, Spradlin, Vergu, and Volovich to collapse the two-loop hexagon remainder function in planar <span class="math inline">\(\mathcal N=4\)</span> super Yang–Mills to a few lines <span class="citation" data-cites="GSVV"></span>; the polygon-to-symbol dictionary of Duhr, Gangl, and Rhodes <span class="citation" data-cites="DuhrGanglRhodes"></span> and Duhr’s TASI lectures <span class="citation" data-cites="DuhrTASI"></span> are the standard physicist’s entry points. The coaction/coproduct on Feynman periods, and the empirical stability of the mixed-Tate weight count, are systematized in Panzer–Schnetz’s study of <span class="math inline">\(\phi^4\)</span> periods <span class="citation" data-cites="PanzerSchnetz"></span> and in Brown’s single-valued period programme <span class="citation" data-cites="BrownSVMZV"></span>.</p>
+<h4 data-number="19.0.0.3" id="the-elliptic-frontier."><span class="header-section-number">19.0.0.3</span> The elliptic frontier.</h4>
+<p>The boundary of <a href="#sec:boundary" data-reference-type="ref+Label" data-reference="sec:boundary">14</a> is the subject of an active literature: elliptic polylogarithms and iterated integrals of modular forms, as developed by Broedel, Duhr, Dulat, and Tancredi <span class="citation" data-cites="BroedelDuhrDulatTancredi"></span>, extend the alphabet beyond the mixed-Tate case. The philosophy of the present rung — that the failure of the plain weight count is itself structurally predicted — is what makes the elliptic extension a continuation of the same programme rather than a break from it.</p>
+<p>Our contribution here is not a new theorem in any of these fields; it is the <em>organizing perspective</em> that reads all three through one dictionary and one epistemic-status discipline, and that locates them as a single rung — the function-theoretic rung — of a ladder whose ground floor is the kinematic domain and whose top is measurement.</p>
+<h1 data-number="20" id="sec:concl"><span class="header-section-number">20</span> Conclusion</h1>
+<p>Rung II populates the disciplined domain of Rung I with a graded family of transcendental functions: the classical and multiple polylogarithms, the multiple zeta values, and their common analytic form as Chen iterated integrals. The grading is physically meaningful — weight tracks loop order, depth tracks nesting — and the emergent property of this rung is precisely that correspondence, stated honestly as a strong heuristic (<span class="sans-serif">S</span>/<span class="sans-serif">H</span>) with a precise mathematical core: the reduced coproduct strictly lowers weight, so complexity is finitely generated by weight-one logarithms (<a href="#prop:termination" data-reference-type="ref+Label" data-reference="prop:termination">13</a>). The five-term relation for <span class="math inline">\(\operatorname{Li}_2\)</span>, given here in Rogers, Bloch–Wigner, and cross-ratio forms (<a href="#thm:fiveterm,thm:bw-5term,thm:cr-5term" data-reference-type="ref+Label" data-reference="thm:fiveterm,thm:bw-5term,thm:cr-5term">[thm:fiveterm,thm:bw-5term,thm:cr-5term]</a>), is the connective tissue of the whole library: it is at once a statement about kinematic cross-ratios (Rung I), the fundamental relation of the dilogarithm (Rung II), the defining relation of a cobracket kernel and the Bloch group (Rung IV), and the consistency condition of the Bloch–Wigner regulator (Rung V). The functions built here are periods of a single pre-numerical object (<a href="#prop:periods" data-reference-type="ref+Label" data-reference="prop:periods">28</a>), which the next rung constructs: the amplitude constants are numerical shadows, and the coalgebra is the grammar of their decomposition.</p>
+<h1 class="unnumbered" id="acknowledgements">Acknowledgements</h1>
+<p>This work is part of a standalone modular library on the representation of physical observables by motivic and coalgebraic structures. The author thanks the YonedaAI Research Collective.</p>
+<div class="thebibliography">
+<p><span>99</span><span id="sec:refs" data-label="sec:refs"></span></p>
+<p>A. B. Goncharov, <em>Multiple polylogarithms and mixed Tate motives</em>, arXiv:math/0103059 (2001).</p>
+<p>K.-T. Chen, <em>Iterated path integrals</em>, Bull. Amer. Math. Soc. <strong>83</strong> (1977), 831–879.</p>
+<p>C. Duhr, H. Gangl, J. Rhodes, <em>From polygons and symbols to polylogarithmic functions</em>, JHEP <strong>10</strong> (2012) 075; arXiv:1110.0458.</p>
+<p>D. Zagier, <em>The Bloch–Wigner–Ramakrishnan polylogarithm function</em>, Math. Ann. <strong>286</strong> (1990), 613–624.</p>
+<p>D. Zagier, <em>The dilogarithm function</em>, in <em>Frontiers in Number Theory, Physics, and Geometry II</em>, Springer, 2007, pp. 3–65.</p>
+<p>F. Brown, <em>Mixed Tate motives over <span class="math inline">\(\mathbb{Z}\)</span></em>, Ann. of Math. <strong>175</strong> (2012), 949–976; arXiv:1102.1312.</p>
+<p>F. Brown, <em>Single-valued periods and multiple zeta values</em>, Forum Math. Sigma <strong>2</strong> (2014), e25; arXiv:1309.5309.</p>
+<p>C. Duhr, <em>Mathematical aspects of scattering amplitudes</em>, in <em>Journeys Through the Precision Frontier: Amplitudes for Colliders</em> (TASI 2014), World Scientific, 2016, pp. 419–476; arXiv:1411.7538.</p>
+<p>A. B. Goncharov, M. Spradlin, C. Vergu, A. Volovich, <em>Classical polylogarithms for amplitudes and Wilson loops</em>, Phys. Rev. Lett. <strong>105</strong> (2010) 151605; arXiv:1006.5703.</p>
+<p>A. B. Goncharov, <em>Galois symmetries of fundamental groupoids and noncommutative geometry</em>, Duke Math. J. <strong>128</strong> (2005), 209–284; arXiv:math/0208144.</p>
+<p>P. Deligne, A. B. Goncharov, <em>Groupes fondamentaux motiviques de Tate mixte</em>, Ann. Sci. École Norm. Sup. <strong>38</strong> (2005), 1–56; arXiv:math/0302267.</p>
+<p>J. Broedel, C. Duhr, F. Dulat, L. Tancredi, <em>Elliptic polylogarithms and iterated integrals on elliptic curves</em>, JHEP <strong>05</strong> (2018) 093; arXiv:1712.07089.</p>
+<p>D. Zagier, <em>Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields</em>, in <em>Arithmetic Algebraic Geometry</em>, Progress in Mathematics <strong>89</strong>, Birkhäuser, 1991, pp. 391–430.</p>
+<p>M. Kontsevich, D. Zagier, <em>Periods</em>, in <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, 2001, pp. 771–808.</p>
+<p>E. Panzer, O. Schnetz, <em>The Galois coaction on <span class="math inline">\(\phi^4\)</span> periods</em>, Commun. Number Theory Phys. <strong>11</strong> (2017), 657–705; arXiv:1603.04289.</p>
+</div>

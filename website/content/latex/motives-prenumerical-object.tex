@@ -1,0 +1,133 @@
+\documentclass[12pt]{article}
+
+% ---------- Core math ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+% ---------- Page layout ----------
+\usepackage[margin=1in]{geometry}
+\emergencystretch=3em % absorb minor overfull boxes from long inline math
+
+% ---------- Graphics / colour / diagrams ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------- GrokRxiv sidebar: uses the built-in LaTeX kernel shipout hook ----------
+
+% ---------- References (load hyperref then cleveref LAST) ----------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  bookmarksnumbered=true,
+  pdftitle={Motives as the Pre-Numerical Object},
+  pdfauthor={Matthew Long}
+}
+\usepackage{cleveref}
+
+% ---------- Theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- Operators ----------
+\DeclareMathOperator{\Real}{Real}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Mot}{Mot}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Homop}{Hom}
+\DeclareMathOperator{\Endop}{End}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\dep}{dep}
+\DeclareMathOperator{\Galois}{Gal}
+\DeclareMathOperator{\Autop}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\FE}{FE}
+\DeclareMathOperator{\dRham}{dR}
+\DeclareMathOperator{\Betti}{B}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\gr}{gr}
+
+% ---------- Shorthands ----------
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bG}{\mathbb{G}}
+\newcommand{\Fx}{F^{\times}}
+\newcommand{\kx}{k^{\times}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\Am}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\MTMcat}{\mathrm{MTM}}
+\newcommand{\MMcat}{\mathrm{MM}}
+\newcommand{\MRcat}{\mathrm{MR}}
+\newcommand{\DMcat}{\mathrm{DM}}
+\newcommand{\Tw}[1]{\bQ(#1)}
+\newcommand{\pimot}{\pi_1^{\mathrm{mot}}}
+\newcommand{\statusS}{\textbf{\textup{S}}}
+\newcommand{\statusH}{\textbf{\textup{H}}}
+\newcommand{\statusP}{\textbf{\textup{P}}}
+\newcommand{\statusSH}{\textbf{\textup{S/H}}}
+\newcommand{\statusHP}{\textbf{\textup{H/P}}}
+
+% ---------- Caution box (base LaTeX only) ----------
+\newcommand{\cautionbox}[1]{%
+  \par\medskip\noindent
+  \begin{center}
+  \fbox{\parbox{0.94\linewidth}{\small #1}}
+  \end{center}
+  \par\medskip}
+
+% ---------- GrokRxiv sidebar hook (built-in kernel hook, first page only) ----------
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.motives-prenumerical-object\quad
+       [\,math.AG\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+% ---------- Title ----------
+\title{\bfseries Motives as the Pre-Numerical Object:\\
+Betti, de Rham, and Hodge Realizations of Physical Information}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{05 July 2026}
+

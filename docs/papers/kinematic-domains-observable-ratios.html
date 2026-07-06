@@ -1,0 +1,493 @@
+<h1 data-number="1" id="sec:intro"><span class="header-section-number">1</span> Introduction</h1>
+<h2 data-number="1.1" id="sec:perspective"><span class="header-section-number">1.1</span> The governing perspective</h2>
+<p>A physical observable — a scattering amplitude, a Feynman integral, a period, an entropy — is here treated as the <em>numerical realization</em> of a deeper, pre-numerical, structured object. The question “what is this observable made of?” is answered not by further computation but by a decomposition law: a coproduct or cobracket that exposes the observable’s primitive, irreducible constituents (its cuts, discontinuities, and factorization channels). The organizing slogans of the library, which recur in every paper of the series, are:</p>
+<blockquote>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\text{observable} = \mathrm{Real}(\text{motivic information})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\text{coalgebra} = \text{grammar of physical decomposition}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Physics observes numerical shadows of deeper motivic structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Physical reality is the realization layer of structured mathematical information.</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>The thesis in one sentence: <em>a Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a bookkeeping system for how physical quantities break apart into irreducible informational constituents.</em> Making that sentence precise, and proving pieces of it, is the work of the whole library. The present paper builds the arena in which the observables to be decomposed actually live.</p>
+<h2 data-number="1.2" id="sec:modular"><span class="header-section-number">1.2</span> A modular, not unified, framework</h2>
+<p>This library is deliberately <strong>modular</strong>. It is not a single grand unified construction but a ladder of standalone, individually defensible papers, each of which composes with its neighbour to add exactly one emergent structural property that the level below cannot express on its own. <a href="#tab:ladder" data-reference-type="ref+Label" data-reference="tab:ladder">1</a> records the five rungs and the synthesis that recomposes them.</p>
+<table id="tab:ladder" style="width:90%;">
+<caption>The modular ladder. Each rung is standalone; composition creates the emergent property in the right-hand column. This paper is Rung I.</caption>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 30%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Rung</strong></th>
+<th style="text-align: left;"><strong>New structure</strong></th>
+<th style="text-align: left;"><strong>Emergent property</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">I</td>
+<td style="text-align: left;">Field <span class="math inline">\(\mathbb{F}\)</span>, group <span class="math inline">\(\mathbb{F}^{\times}\)</span>, cross-ratios, moduli <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^1)=\mathcal{M}_{0,n}\)</span></td>
+<td style="text-align: left;"><em>A disciplined domain of observable values</em> — the raw arena of ratios, scales, and dimensionless invariants</td>
+</tr>
+<tr>
+<td style="text-align: left;">II</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Li}_n(x)\)</span>, iterated integrals, weight/depth grading, the symbol</td>
+<td style="text-align: left;"><em>Transcendental depth <span class="math inline">\(=\)</span> loop order</em> — special functions whose complexity tracks physical complexity</td>
+</tr>
+<tr>
+<td style="text-align: left;">III</td>
+<td style="text-align: left;">Motives <span class="math inline">\(\mathrm{Mot}(X)\)</span>, realizations, comparison isomorphism, mixed Tate motives</td>
+<td style="text-align: left;"><em>The pre-numerical object behind measurement</em> — the transcendental numbers of Rung II are periods</td>
+</tr>
+<tr>
+<td style="text-align: left;">IV</td>
+<td style="text-align: left;">Hopf algebra of motivic periods, coproduct <span class="math inline">\(\Delta\)</span>, cobracket <span class="math inline">\(\delta\)</span>, <span class="math inline">\(\mathcal{L}_G(\mathbb{F})\)</span></td>
+<td style="text-align: left;"><em>The decomposition law of observables</em> — coalgebraic anatomy terminating at weight-one primitives</td>
+</tr>
+<tr>
+<td style="text-align: left;">V</td>
+<td style="text-align: left;">Regulator maps, Deligne–Beilinson cohomology, period pairing <span class="math inline">\(\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;"><em>Passage from motive to measurable real number</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Synth.</td>
+<td style="text-align: left;">Recomposition into <span class="math inline">\(\text{observable}=\mathrm{per}(\text{motive})\)</span></td>
+<td style="text-align: left;"><em>Measurement as the closure of the ladder</em></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.3" id="sec:place"><span class="header-section-number">1.3</span> This paper’s place in the ladder</h2>
+<p>Rung I is the ground floor. Before one can ask how an amplitude decomposes, one must say precisely <em>what an amplitude is a function of</em>: what values its arguments may take, what redundancies (frame or gauge choices) those arguments carry, and which combinations of them are honest, frame-independent observables. We answer this by identifying:</p>
+<ul>
+<li><p>the <em>field</em> <span class="math inline">\(\mathbb{F}\)</span> as the domain of allowed values of a physical parameter;</p></li>
+<li><p>the <em>multiplicative group</em> <span class="math inline">\(\mathbb{F}^{\times}=\mathbb{F}\setminus\{0\}\)</span> as the group of nonzero scales and ratios;</p></li>
+<li><p>the <em>cross-ratio</em> as the universal <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant of four marked points, and hence the model of a dimensionless, scale-free observable;</p></li>
+<li><p>the <em>moduli space</em> <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^1)=\mathcal{M}_{0,n}\)</span> as the space of physically distinct <span class="math inline">\(n\)</span>-particle kinematic configurations.</p></li>
+</ul>
+<p>The emergent property we establish is <strong>a disciplined domain of observable values</strong>: “domain” because it is where the arguments of every later function live; “disciplined” because the <span class="math inline">\(\mathrm{PGL}_2\)</span>-quotient removes the labelling redundancy and leaves exactly the invariant ratios, and because — as <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a> shows — the resulting arena is <em>precisely</em> the analytic domain the next rung requires.</p>
+<h2 data-number="1.4" id="sec:standalone"><span class="header-section-number">1.4</span> Standalone-library discipline</h2>
+<p>This project is self-contained. All citations are to the external mathematical and physical literature listed in the references; no sibling project is cited, linked, or relied upon. The reader needs only the standard background in field theory, projective geometry, and scattering amplitudes recalled in <a href="#sec:framework" data-reference-type="ref+Label" data-reference="sec:framework">3</a>.</p>
+<h2 data-number="1.5" id="outline"><span class="header-section-number">1.5</span> Outline</h2>
+<p><a href="#sec:dictionary" data-reference-type="ref+Label" data-reference="sec:dictionary">2</a> fixes the math <span class="math inline">\(\leftrightarrow\)</span> physics dictionary, the S/H/P epistemic status system, and the master formulas that recur across the library. <a href="#sec:framework" data-reference-type="ref+Label" data-reference="sec:framework">3</a> recalls fields, multiplicative groups, the projective line, and the Möbius action. <a href="#sec:crossratio" data-reference-type="ref+Label" data-reference="sec:crossratio">4</a> proves Möbius invariance of the cross-ratio and the trivialization of <span class="math inline">\(\mathcal{M}_{0,4}\)</span>. <a href="#sec:moduli" data-reference-type="ref+Label" data-reference="sec:moduli">5</a> treats configuration spaces and their boundary structure. <a href="#sec:weightone" data-reference-type="ref+Label" data-reference="sec:weightone">6</a> records the motivic role of <span class="math inline">\(\mathbb{F}^{\times}\)</span> as weight-one classifying data. <a href="#sec:dict-table" data-reference-type="ref+Label" data-reference="sec:dict-table">7</a> gives the topic-specific dictionary. <a href="#sec:worked" data-reference-type="ref+Label" data-reference="sec:worked">8</a> works the four-point cross-ratio as an amplitude’s domain, and <a href="#sec:higher" data-reference-type="ref+Label" data-reference="sec:higher">9</a> treats higher-point domains via cluster coordinates, the positive Grassmannian, and the scattering equations. <a href="#sec:results,sec:discussion,sec:conclusion" data-reference-type="ref+Label" data-reference="sec:results,sec:discussion,sec:conclusion">[sec:results,sec:discussion,sec:conclusion]</a> collect results, discuss limitations and open problems, and conclude.</p>
+<h1 data-number="2" id="sec:dictionary"><span class="header-section-number">2</span> The Dictionary, the Status System, and the Master Formulas</h1>
+<h2 data-number="2.1" id="sec:the-dictionary"><span class="header-section-number">2.1</span> The math <span class="math inline">\(\leftrightarrow\)</span> physics dictionary</h2>
+<p>Every paper in this library reproduces, verbatim, the seed translation table of <a href="#tab:dictionary" data-reference-type="ref+Label" data-reference="tab:dictionary">2</a>. It is the interface between the mathematical objects (left column) and their proposed physical readings (right column). Later sections refine it with topic-specific entries; those refinements never replace the seed table.</p>
+<table id="tab:dictionary">
+<caption>The seed math <span class="math inline">\(\leftrightarrow\)</span> physics dictionary, reproduced verbatim in every paper of the library.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(\mathbb{F}\)</span></td>
+<td style="text-align: left;">Kinematic/coordinate domain of possible values</td>
+</tr>
+<tr>
+<td style="text-align: left;">Element of <span class="math inline">\(\mathbb{F}^{\times}\)</span></td>
+<td style="text-align: left;">Ratio, cross-ratio, scale, observable parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\operatorname{Li}_n(x)\)</span></td>
+<td style="text-align: left;">Iterated propagation / layered amplitude contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;">Measurable physical number obtained from geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive</td>
+<td style="text-align: left;">Pre-numerical informational object behind the measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie algebra</td>
+<td style="text-align: left;">Infinitesimal symmetry / generator structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie coalgebra</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cobracket <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Factorization channel, cut, boundary, or information split</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Complexity depth / loop order / transcendental depth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive element</td>
+<td style="text-align: left;">Irreducible informational unit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coproduct</td>
+<td style="text-align: left;">Full hierarchical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map</td>
+<td style="text-align: left;">Passage from motivic object to physical real number</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge/de Rham realization</td>
+<td style="text-align: left;">Analytic form seen by calculation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti realization</td>
+<td style="text-align: left;">Topological/path/integration-cycle form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing</td>
+<td style="text-align: left;">Physical observable as pairing of form and cycle</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="2.2" id="sec:shp"><span class="header-section-number">2.2</span> The epistemic status system (S/H/P)</h2>
+<p>The dictionary mixes rigorous mathematics with interpretive proposals of varying boldness. To keep the two apart we tag <em>every</em> dictionary entry and <em>every</em> claim with one of three status labels, following <a href="#tab:shp" data-reference-type="ref+Label" data-reference="tab:shp">3</a>.</p>
+<table id="tab:shp" style="width:76%;">
+<caption>The three-valued epistemic status system. Composite labels S/H and H/P occur where an entry is standard as pure mathematics but heuristic or speculative in its physical reading.</caption>
+<colgroup>
+<col />
+<col style="width: 30%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Label</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Canonical example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>S</strong></td>
+<td style="text-align: left;">Standard use in mathematics or mathematical physics</td>
+<td style="text-align: left;">The Goncharov coproduct on motivic polylogarithms</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H</strong></td>
+<td style="text-align: left;">Strong heuristic representation-dictionary entry</td>
+<td style="text-align: left;">Motive as “functional essence”; cobracket as “factorization channel”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>P</strong></td>
+<td style="text-align: left;">Speculative philosophical ontology</td>
+<td style="text-align: left;">Physical reality as motivic-categorical realization; a universal cosmic Galois group acting on all amplitudes</td>
+</tr>
+</tbody>
+</table>
+<p>Composite labels <strong>S/H</strong> and <strong>H/P</strong> occur where an entry is standard as pure mathematics but heuristic or speculative in its physical reading. We preserve composite labels wherever they occur.</p>
+<div id="rem:monotone" class="remark">
+<p><em>Remark 1</em> (Status monotonicity).  If two representation entries or theorems compose, the status of the composite is the minimum under the order <span class="math inline">\(\mathrm{S}&lt;\mathrm{H}&lt;\mathrm{P}\)</span>: a chain of translations is only as reliable as its weakest link. A <strong>P</strong>-labelled step cannot be upgraded to <strong>S</strong> merely by composing it with otherwise-rigorous results. This rule is used silently throughout the library and explicitly in the synthesis paper’s epistemic audit.</p>
+</div>
+<h2 data-number="2.3" id="sec:master"><span class="header-section-number">2.3</span> Master formulas</h2>
+<p>The following notation is fixed for the whole library; only the first two lines are used substantively in this paper, but all are recorded so the reader can see where Rung I feeds: <span class="math display">\[\begin{align}
+\text{observable} &amp;= \mathrm{Real}(\text{abstract structure}) &amp;&amp;\text{(compressed master slogan)}\label{eq:master1}\\
+\mathcal{A} &amp;= \mathrm{per}(\mathcal{A}^{\mathfrak{m}}) &amp;&amp;\text{(amplitude $=$ period of motivic amplitude)}\label{eq:master2}\\
+\Delta(\mathcal{A}^{\mathfrak{m}}) &amp;= \textstyle\sum_i \mathcal{A}^{\mathfrak{m}}_{i,1}\otimes \mathcal{A}^{\mathfrak{m}}_{i,2} &amp;&amp;\text{(coproduct / full decomposition)}\label{eq:master3}\\
+\delta &amp;: \mathcal{L}_G(\mathbb{F}) \to \textstyle\bigwedge^2 \mathcal{L}_G(\mathbb{F}) &amp;&amp;\text{(cobracket / primitive split)}\label{eq:master4}\\
+\mathrm{per}(\Pi) &amp;= \textstyle\int_\Gamma \omega,\quad \Pi=(X,D,\omega,\Gamma) &amp;&amp;\text{(period pairing)}\label{eq:master5}
+\end{align}\]</span> Here <span class="math inline">\(\mathbb{F}\)</span> is a field (typically a number field, or a field of kinematic invariants), <span class="math inline">\(\mathbb{F}^{\times}\)</span> its multiplicative group; <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is a pre-numerical element of a Hopf algebra <span class="math inline">\(\mathcal{H}\)</span> of motivic periods; and <span class="math inline">\(\mathcal{L}_G(\mathbb{F})=\bigoplus_{n\ge1}\mathcal{L}_G(\mathbb{F})_n\)</span> is the Goncharov Lie coalgebra of primitives, graded by weight <span class="math inline">\(n\)</span>. Rung I is responsible for the objects <span class="math inline">\(\mathbb{F}\)</span> and <span class="math inline">\(\mathbb{F}^{\times}\)</span> appearing in <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a> and, as <a href="#sec:weightone" data-reference-type="ref+Label" data-reference="sec:weightone">6</a> explains, for the weight-one piece <span class="math inline">\(\mathcal{L}_G(\mathbb{F})_1\)</span> of <a href="#eq:master4" data-reference-type="eqref" data-reference="eq:master4">[eq:master4]</a>.</p>
+<h1 data-number="3" id="sec:framework"><span class="header-section-number">3</span> Mathematical Framework: Fields, Ratios, and the Projective Line</h1>
+<h2 data-number="3.1" id="fields-as-kinematic-domains"><span class="header-section-number">3.1</span> Fields as kinematic domains</h2>
+<div id="def:kinematic" class="definition">
+<p><strong>Definition 2</strong> (Kinematic domain, status <strong>S/H</strong>).  For a physical process with <span class="math inline">\(n\)</span> particles, the <em>kinematic domain</em> is the field (or function field) <span class="math inline">\(\mathbb{F}\)</span> generated by the independent Lorentz-invariant combinations of the momenta — masses, Mandelstam invariants <span class="math inline">\(s_{ij}=(p_i+p_j)^2\)</span>, momentum-twistor brackets — subject to momentum conservation and the on-shell constraints. The translation “physical parameter <span class="math inline">\(\mapsto\)</span> element of <span class="math inline">\(\mathbb{F}\)</span>” is status <strong>S/H</strong>: the algebra of invariants is a standard object (<strong>S</strong>); its reading as “the domain of everything the process could be a function of” is a heuristic framing (<strong>H</strong>).</p>
+</div>
+<p>Concretely, <span class="math inline">\(\mathbb{F}\)</span> ranges over <span class="math inline">\(\mathbb{Q}\)</span>, a number field, <span class="math inline">\(\mathbb{R}\)</span>, <span class="math inline">\(\mathbb{C}\)</span>, or a field of rational functions of kinematic invariants, depending on the arithmetic or analytic question at hand. The choice of <span class="math inline">\(\mathbb{F}\)</span> is itself physical data: working over <span class="math inline">\(\mathbb{Q}\)</span> isolates the arithmetic content (which periods and multiple zeta values can appear), while working over a function field isolates the analytic dependence on kinematics.</p>
+<h2 data-number="3.2" id="the-multiplicative-group-as-observable-ratios"><span class="header-section-number">3.2</span> The multiplicative group as observable ratios</h2>
+<div id="def:fx" class="definition">
+<p><strong>Definition 3</strong> (The scale group <span class="math inline">\(\mathbb{F}^{\times}\)</span>, status <strong>S/H</strong>).  The multiplicative group <span class="math inline">\(\mathbb{F}^{\times}=\mathbb{F}\setminus\{0\}\)</span> is the group of nonzero scales, ratios, and dimensionless observable parameters. An element <span class="math inline">\(x\in\mathbb{F}^{\times}\)</span> is read as an energy ratio, a mass ratio, a coupling ratio, or — most importantly for this paper — a cross-ratio.</p>
+</div>
+<p>The distinction between <span class="math inline">\(\mathbb{F}\)</span> and <span class="math inline">\(\mathbb{F}^{\times}\)</span> is not pedantry. Physics is largely a science of <em>ratios</em>: a bare scale carries units and depends on a choice of reference, but a ratio of two like quantities is a pure number, comparable across experiments. The passage from <span class="math inline">\(\mathbb{F}\)</span> to <span class="math inline">\(\mathbb{F}^{\times}\)</span> is the first act of the “discipline” promised in the title. In <a href="#sec:weightone" data-reference-type="ref+Label" data-reference="sec:weightone">6</a> we shall see that <span class="math inline">\(\mathbb{F}^{\times}\otimes\mathbb{Q}\)</span> is not merely a convenient group but is <em>exactly</em> the space of irreducible weight-one informational units of the entire library.</p>
+<h2 data-number="3.3" id="the-projective-line-and-the-möbius-group"><span class="header-section-number">3.3</span> The projective line and the Möbius group</h2>
+<p>Let <span class="math inline">\(\mathbb{P}^1(\mathbb{F})=\mathbb{F}\cup\{\infty\}\)</span> be the projective line over <span class="math inline">\(\mathbb{F}\)</span>, i.e. the set of <span class="math inline">\(\mathbb{F}\)</span>-points of <span class="math inline">\(\mathbb{P}^1\)</span>, with homogeneous coordinates <span class="math inline">\([x_0:x_1]\)</span> and affine chart <span class="math inline">\(x=x_1/x_0\)</span>. The group <span class="math inline">\(\mathrm{GL}_2(\mathbb{F})\)</span> acts on <span class="math inline">\(\mathbb{P}^1(\mathbb{F})\)</span> through its quotient <span class="math inline">\(\mathrm{PGL}_2(\mathbb{F})=\mathrm{GL}_2(\mathbb{F})/\mathbb{F}^{\times}\)</span> by <em>Möbius (fractional linear) transformations</em> <span class="math display">\[\begin{equation}
+g\cdot x = \frac{ax+b}{cx+d},\qquad
+g=\begin{pmatrix} a &amp; b \\ c &amp; d\end{pmatrix},\quad ad-bc\neq 0,
+\label{eq:mobius}
+\end{equation}\]</span> with the usual conventions <span class="math inline">\(g\cdot\infty = a/c\)</span> and <span class="math inline">\(g\cdot(-d/c)=\infty\)</span>.</p>
+<div id="lem:triples" class="lemma">
+<p><strong>Lemma 4</strong> (Simple transitivity on triples, status <strong>S</strong>).  <em><span class="math inline">\(\mathrm{PGL}_2(\mathbb{F})\)</span> acts simply transitively on ordered triples of distinct points of <span class="math inline">\(\mathbb{P}^1(\mathbb{F})\)</span>. Equivalently: given two ordered triples of distinct points there is a <em>unique</em> Möbius transformation carrying the first to the second.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> It suffices to show that for any ordered triple <span class="math inline">\((a,b,c)\)</span> of distinct points there is a unique <span class="math inline">\(g\in\mathrm{PGL}_2(\mathbb{F})\)</span> with <span class="math inline">\(g(a)=0\)</span>, <span class="math inline">\(g(b)=1\)</span>, <span class="math inline">\(g(c)=\infty\)</span>; composing one such map with the inverse of another then carries any triple to any other, uniquely. Existence: the map <span class="math display">\[\begin{equation}
+h(x) = \frac{(x-a)(b-c)}{(x-c)(b-a)}
+\label{eq:standard-mobius}
+\end{equation}\]</span> is Möbius (its matrix has nonzero determinant because <span class="math inline">\(a,b,c\)</span> are distinct) and satisfies <span class="math inline">\(h(a)=0\)</span>, <span class="math inline">\(h(b)=1\)</span>, <span class="math inline">\(h(c)=\infty\)</span> by direct substitution. Uniqueness: if <span class="math inline">\(g_1,g_2\)</span> both carry <span class="math inline">\((a,b,c)\)</span> to <span class="math inline">\((0,1,\infty)\)</span>, then <span class="math inline">\(g_2 g_1^{-1}\)</span> fixes <span class="math inline">\(0,1,\infty\)</span>; a Möbius transformation fixing three distinct points is the identity, because <span class="math inline">\(g\cdot x=x\)</span> becomes <span class="math inline">\(cx^2+(d-a)x-b=0\)</span>, a nonzero polynomial of degree <span class="math inline">\(\le 2\)</span> unless <span class="math inline">\(b=c=0\)</span> and <span class="math inline">\(a=d\)</span>, i.e. unless <span class="math inline">\(g\)</span> is the identity in <span class="math inline">\(\mathrm{PGL}_2\)</span>. Hence <span class="math inline">\(g_1=g_2\)</span>. ◻</p>
+</div>
+<p><a href="#lem:triples" data-reference-type="ref+Label" data-reference="lem:triples">4</a> is the algebraic engine behind every statement of this paper: three points can always be sent to the canonical triple <span class="math inline">\((0,1,\infty)\)</span>, and the fourth point’s image is then a complete invariant. That invariant is the cross-ratio.</p>
+<h1 data-number="4" id="sec:crossratio"><span class="header-section-number">4</span> Cross-Ratios and Möbius Invariance</h1>
+<h2 data-number="4.1" id="the-cross-ratio"><span class="header-section-number">4.1</span> The cross-ratio</h2>
+<div id="def:crossratio" class="definition">
+<p><strong>Definition 5</strong> (Cross-ratio, status <strong>S</strong>).  The <em>cross-ratio</em> of an ordered four-tuple <span class="math inline">\((x_1,x_2,x_3,x_4)\)</span> of points of <span class="math inline">\(\mathbb{P}^1(\mathbb{F})\)</span>, with <span class="math inline">\(x_1,x_2,x_3,x_4\)</span> pairwise distinct, is <span class="math display">\[\begin{equation}
+r(x_1,x_2,x_3,x_4) \;=\; \frac{(x_1-x_3)(x_2-x_4)}{(x_1-x_4)(x_2-x_3)} \;\in\; \mathbb{F}^{\times},
+\label{eq:crossratio}
+\end{equation}\]</span> with the standard conventions for the value at <span class="math inline">\(\infty\)</span> obtained by cancelling the two factors containing <span class="math inline">\(\infty\)</span>.</p>
+</div>
+<p>The cross-ratio lands in <span class="math inline">\(\mathbb{F}^{\times}\)</span> precisely because the four points are distinct: numerator and denominator are then both nonzero. It is the physical archetype of a <em>dimensionless</em> observable — it is unchanged under a common rescaling <span class="math inline">\(x_i\mapsto \lambda x_i\)</span> and, more strongly, under the full Möbius group.</p>
+<h2 data-number="4.2" id="möbius-invariance"><span class="header-section-number">4.2</span> Möbius invariance</h2>
+<div id="prop:mobius" class="proposition">
+<p><strong>Proposition 6</strong> (Möbius invariance of the cross-ratio, status <strong>S</strong>).  <em>For every <span class="math inline">\(g\in\mathrm{PGL}_2(\mathbb{F})\)</span> and every four-tuple of distinct points, <span class="math display">\[r(g x_1, g x_2, g x_3, g x_4) = r(x_1,x_2,x_3,x_4).\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write <span class="math inline">\(g\cdot x=(ax+b)/(cx+d)\)</span> with <span class="math inline">\(ad-bc\neq 0\)</span>. A direct computation gives, for all <span class="math inline">\(i,j\)</span>, <span class="math display">\[\begin{equation}
+g x_i - g x_j
+= \frac{ax_i+b}{cx_i+d}-\frac{ax_j+b}{cx_j+d}
+= \frac{(ad-bc)\,(x_i-x_j)}{(cx_i+d)(cx_j+d)} .
+\label{eq:diff}
+\end{equation}\]</span> Substitute <a href="#eq:diff" data-reference-type="eqref" data-reference="eq:diff">[eq:diff]</a> into the four differences of the cross-ratio <a href="#eq:crossratio" data-reference-type="eqref" data-reference="eq:crossratio">[eq:crossratio]</a>. Each factor <span class="math inline">\((cx_i+d)\)</span> appears once in a numerator difference (through <span class="math inline">\(gx_i-gx_j\)</span>) and once in a denominator difference (through <span class="math inline">\(gx_i-gx_k\)</span>), because each index <span class="math inline">\(i\in\{1,2,3,4\}\)</span> occurs exactly once in the two numerator factors and exactly once in the two denominator factors of <a href="#eq:crossratio" data-reference-type="eqref" data-reference="eq:crossratio">[eq:crossratio]</a>. Hence all four factors <span class="math inline">\((cx_i+d)\)</span> cancel. The factor <span class="math inline">\((ad-bc)\)</span> appears twice in the numerator and twice in the denominator, so the two copies cancel as well. What remains is exactly <span class="math inline">\(r(x_1,x_2,x_3,x_4)\)</span>. ◻</p>
+</div>
+<div id="rem:dual-conformal" class="remark">
+<p><em>Remark 7</em> (Physical reading, status <strong>S/H</strong>).  In the amplitudes literature, Möbius (more precisely, dual-conformal) invariance is the statement that a physical observable does not depend on the redundant labelling of an on-shell kinematic configuration. <a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a> is the exact mathematical content of that physical principle for four marked points: the cross-ratio is the honest, frame-independent datum, while the individual coordinates <span class="math inline">\(x_i\)</span> carry gauge redundancy. Status <strong>S</strong> as mathematics; the identification “<span class="math inline">\(\mathrm{PGL}_2\)</span> redundancy <span class="math inline">\(=\)</span> physical frame choice” is the <strong>H</strong> overlay.</p>
+</div>
+<h2 data-number="4.3" id="sec:anharmonic"><span class="header-section-number">4.3</span> The anharmonic group</h2>
+<p>The cross-ratio depends on the <em>ordering</em> of the four points. Permuting the four arguments produces at most six distinct values, generated by <span class="math inline">\(r\mapsto 1/r\)</span> and <span class="math inline">\(r\mapsto 1-r\)</span>: <span class="math display">\[\begin{equation}
+\Bigl\{\, r,\ \tfrac{1}{r},\ 1-r,\ \tfrac{1}{1-r},\ \tfrac{r}{r-1},\ \tfrac{r-1}{r}\,\Bigr\}.
+\label{eq:anharmonic}
+\end{equation}\]</span></p>
+<div id="lem:anharmonic" class="lemma">
+<p><strong>Lemma 8</strong> (The anharmonic action, status <strong>S</strong>).  <em>The symmetric group <span class="math inline">\(S_4\)</span> acts on the cross-ratio of an ordered four-tuple through its quotient <span class="math inline">\(S_4/V_4\cong S_3\)</span>, where <span class="math inline">\(V_4\)</span> is the Klein four-group; the resulting <span class="math inline">\(S_3\)</span>-action on <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> is generated by the involutions <span class="math inline">\(r\mapsto 1/r\)</span> and <span class="math inline">\(r\mapsto 1-r\)</span> and has orbit <a href="#eq:anharmonic" data-reference-type="eqref" data-reference="eq:anharmonic">[eq:anharmonic]</a>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The Klein four-group <span class="math inline">\(V_4\subset S_4\)</span> of double transpositions fixes the cross-ratio: e.g. the swap <span class="math inline">\((x_1 x_2)(x_3 x_4)\)</span> replaces <a href="#eq:crossratio" data-reference-type="eqref" data-reference="eq:crossratio">[eq:crossratio]</a> by <span class="math inline">\(\frac{(x_2-x_4)(x_1-x_3)}{(x_2-x_3)(x_1-x_4)}=r\)</span>, and similarly for the other two nontrivial elements. Hence the action factors through <span class="math inline">\(S_4/V_4\cong S_3\)</span>. The transposition <span class="math inline">\((x_3 x_4)\)</span> sends <span class="math inline">\(r\mapsto 1/r\)</span> and <span class="math inline">\((x_2 x_3)\)</span> sends <span class="math inline">\(r\mapsto 1-r\)</span>; these two involutions generate a dihedral group of order six acting as <a href="#eq:anharmonic" data-reference-type="eqref" data-reference="eq:anharmonic">[eq:anharmonic]</a>, and one checks the six values are distinct for generic <span class="math inline">\(r\)</span>. ◻</p>
+</div>
+<p>The two exceptional orbits are physically and arithmetically meaningful. The <em>harmonic</em> values <span class="math inline">\(r\in\{-1,2,\tfrac12\}\)</span> form an orbit of size three (each fixed by one of the three transpositions), and the <em>equianharmonic</em> values — the two primitive sixth roots of unity <span class="math inline">\(r=e^{\pm i\pi/3}\)</span>, i.e. the roots of <span class="math inline">\(r^2-r+1=0\)</span>, each fixed by the order-three element <span class="math inline">\(r\mapsto 1/(1-r)\)</span> — form an orbit of size two. These are the fixed configurations of the anharmonic symmetry and are exactly the points where the associated elliptic curve <span class="math inline">\(y^2=x(x-1)(x-r)\)</span> acquires extra automorphisms — a foreshadowing of the non-Tate boundary that the library encounters at Rung III/IV.</p>
+<h2 data-number="4.4" id="sec:generates"><span class="header-section-number">4.4</span> The cross-ratio generates the field of invariants</h2>
+<p>Möbius invariance (<a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>) shows the cross-ratio is <em>an</em> invariant; the following shows it is essentially the <em>only</em> one, so that “dimensionless four-point observable” and “function of the cross-ratio” are synonymous.</p>
+<div id="prop:generates" class="proposition">
+<p><strong>Proposition 9</strong> (Completeness of the cross-ratio, status <strong>S</strong>).  <em>Let <span class="math inline">\(\mathbb{F}\)</span> be infinite. The field of <span class="math inline">\(\mathrm{PGL}_2(\mathbb{F})\)</span>-invariant rational functions of four ordered distinct points of <span class="math inline">\(\mathbb{P}^1\)</span> is the rational function field <span class="math inline">\(\mathbb{F}\bigl(r(x_1,x_2,x_3,x_4)\bigr)\)</span> generated by the single cross-ratio. Equivalently, a rational function <span class="math inline">\(\varphi(x_1,x_2,x_3,x_4)\)</span> is Möbius-invariant if and only if <span class="math inline">\(\varphi=\psi\circ r\)</span> for a rational function <span class="math inline">\(\psi\)</span> of one variable.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The “if” direction is <a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>. Conversely, the configuration space <span class="math inline">\(\mathrm{Conf}_4(\mathbb{P}^1)\)</span> has dimension <span class="math inline">\(4-3=1\)</span> and, by <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a>, is isomorphic to <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> with coordinate <span class="math inline">\(r\)</span>. A <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant rational function descends to a rational function on this one-dimensional quotient, i.e. to a rational function of <span class="math inline">\(r\)</span>; and every rational function of <span class="math inline">\(r\)</span> pulls back to an invariant. Hence the invariant field is <span class="math inline">\(\mathbb{F}(r)\)</span>. (Concretely: use <a href="#lem:triples" data-reference-type="ref+Label" data-reference="lem:triples">4</a> to fix <span class="math inline">\((x_2,x_3,x_4)=(1,0,\infty)\)</span>, so that an invariant <span class="math inline">\(\varphi\)</span> is determined by its restriction to the slice, a rational function of the single remaining coordinate <span class="math inline">\(x_1=r\)</span>.) ◻</p>
+</div>
+<div id="ex:numeric" class="example">
+<p><strong>Example 10</strong> (A numerical cross-ratio and its anharmonic orbit, status <strong>S</strong>).  Take <span class="math inline">\(\mathbb{F}=\mathbb{Q}\)</span> and the four points <span class="math inline">\((x_1,x_2,x_3,x_4)=(3,1,0,\infty)\in\mathbb{P}^1(\mathbb{Q})\)</span>. Cancelling the two factors containing <span class="math inline">\(\infty\)</span> in <a href="#eq:crossratio" data-reference-type="eqref" data-reference="eq:crossratio">[eq:crossratio]</a> gives <span class="math display">\[r(3,1,0,\infty)=\frac{(3-0)}{(1-0)}=3 .\]</span> Its anharmonic orbit <a href="#eq:anharmonic" data-reference-type="eqref" data-reference="eq:anharmonic">[eq:anharmonic]</a> is <span class="math display">\[\Bigl\{\,3,\ \tfrac13,\ -2,\ -\tfrac12,\ \tfrac32,\ \tfrac23\,\Bigr\},\]</span> the six values obtained by reordering the four points; all lie in <span class="math inline">\(\mathbb{Q}^{\times}\setminus\{1\}\)</span>, as <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a> requires. Each is the image of one of the six orderings under a single Möbius normalization, and any <span class="math inline">\(\mathrm{PGL}_2(\mathbb{Q})\)</span>-invariant rational function of the four points is, by <a href="#prop:generates" data-reference-type="ref+Label" data-reference="prop:generates">9</a>, a rational function of the single value <span class="math inline">\(3\)</span>.</p>
+</div>
+<h2 data-number="4.5" id="sec:m04"><span class="header-section-number">4.5</span> The four-point moduli space</h2>
+<div id="def:conf" class="definition">
+<p><strong>Definition 11</strong> (Configuration space, status <strong>S</strong>).  For <span class="math inline">\(n\ge 3\)</span> let <span class="math display">\[\mathrm{Conf}_n(\mathbb{P}^1) \;:=\; \bigl\{(x_1,\dots,x_n)\in(\mathbb{P}^1)^n : x_i\neq x_j \text{ for } i\neq j\bigr\}\big/\mathrm{PGL}_2 ,\]</span> the moduli space of <span class="math inline">\(n\)</span> ordered distinct marked points on the projective line modulo the diagonal Möbius action. It is smooth of dimension <span class="math inline">\(n-3\)</span> and coincides with the moduli space <span class="math inline">\(\mathcal{M}_{0,n}\)</span> of genus-zero curves with <span class="math inline">\(n\)</span> marked points.</p>
+</div>
+<div id="thm:m04" class="theorem">
+<p><strong>Theorem 12</strong> (The cross-ratio trivializes <span class="math inline">\(\mathcal{M}_{0,4}\)</span>, status <strong>S</strong>).  <em>The map <span class="math display">\[z:\ \mathrm{Conf}_4(\mathbb{P}^1)\longrightarrow \mathbb{P}^1\setminus\{0,1,\infty\},\qquad
+(x_1,x_2,x_3,x_4)\longmapsto r(x_1,x_2,x_3,x_4),\]</span> is an isomorphism. Equivalently, every ordered four-tuple of distinct points is <span class="math inline">\(\mathrm{PGL}_2\)</span>-equivalent to <span class="math inline">\((\lambda,1,0,\infty)\)</span> for a unique <span class="math inline">\(\lambda\in\mathbb{F}\setminus\{0,1\}\)</span>, and <span class="math inline">\(\lambda=r(x_1,x_2,x_3,x_4)\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By <a href="#lem:triples" data-reference-type="ref+Label" data-reference="lem:triples">4</a> there is a unique <span class="math inline">\(g\in\mathrm{PGL}_2(\mathbb{F})\)</span> with <span class="math inline">\(g(x_2)=1\)</span>, <span class="math inline">\(g(x_3)=0\)</span>, <span class="math inline">\(g(x_4)=\infty\)</span>; explicitly <span class="math inline">\(g\)</span> is the map <a href="#eq:standard-mobius" data-reference-type="eqref" data-reference="eq:standard-mobius">[eq:standard-mobius]</a> with <span class="math inline">\((a,b,c)=(x_3,x_2,x_4)\)</span> in the roles of <span class="math inline">\((a,b,c)\)</span> there, i.e. <span class="math display">\[g(x)=\frac{(x-x_3)(x_2-x_4)}{(x-x_4)(x_2-x_3)} .\]</span> Direct substitution gives <span class="math inline">\(g(x_2)=1\)</span>, <span class="math inline">\(g(x_3)=0\)</span>, <span class="math inline">\(g(x_4)=\infty\)</span> and <span class="math display">\[g(x_1)=\frac{(x_1-x_3)(x_2-x_4)}{(x_1-x_4)(x_2-x_3)}=r(x_1,x_2,x_3,x_4)=:\lambda .\]</span> Thus <span class="math inline">\((x_1,x_2,x_3,x_4)\sim(\lambda,1,0,\infty)\)</span>. By <a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a> the value <span class="math inline">\(\lambda\)</span> is a <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant, hence descends to <span class="math inline">\(\mathrm{Conf}_4(\mathbb{P}^1)\)</span>; and it determines the configuration uniquely, since the normalized representative <span class="math inline">\((\lambda,1,0,\infty)\)</span> is recovered from <span class="math inline">\(\lambda\)</span>. Finally <span class="math inline">\(\lambda\neq 0,1,\infty\)</span> exactly when the four points remain distinct: one computes directly from <a href="#eq:crossratio" data-reference-type="eqref" data-reference="eq:crossratio">[eq:crossratio]</a> that <span class="math inline">\(\lambda=\infty\iff x_1=x_4\)</span> or <span class="math inline">\(x_2=x_3\)</span>; <span class="math inline">\(\lambda=0\iff x_1=x_3\)</span> or <span class="math inline">\(x_2=x_4\)</span>; and <span class="math inline">\(\lambda=1\iff x_1=x_2\)</span> or <span class="math inline">\(x_3=x_4\)</span> (the last from <span class="math inline">\((x_1-x_3)(x_2-x_4)=(x_1-x_4)(x_2-x_3)\)</span>, which simplifies to <span class="math inline">\((x_1-x_2)(x_3-x_4)=0\)</span>). Therefore <span class="math inline">\(z\)</span> is a bijection onto <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>, and it is an isomorphism of varieties because it and its inverse (normalize, read off <span class="math inline">\(\lambda\)</span>) are given by rational maps. ◻</p>
+</div>
+<div id="rem:handoff" class="remark">
+<p><em>Remark 13</em> (The first hand-off of the ladder, status <strong>S/H</strong>).  <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a> says the “domain of observable values” for a four-point kinematic configuration is <em>exactly</em> <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>. This is precisely the domain on which the classical polylogarithm <span class="math inline">\(\operatorname{Li}_n(z)\)</span> and its relatives are single-valued and holomorphic away from branch points at <span class="math inline">\(0,1,\infty\)</span>. Rung I therefore does not merely supply “some field”; it supplies the <em>specific punctured domain</em> that Rung II’s special functions are functions of. The three punctures are not arbitrary: they are the three ways two of the four marked points can collide, i.e. the three boundary components of the compactified moduli space, and — physically — the three degeneration channels of the configuration. Status <strong>S</strong> as the geometric statement; the reading of the punctures as physical thresholds is <strong>S/H</strong>.</p>
+</div>
+<figure id="fig:handoff" data-latex-placement="t">
+
+<figcaption>The cross-ratio identifies the gauge-reduced four-point kinematic moduli space with the thrice-punctured line, which is exactly the domain handed to Rung II.</figcaption>
+</figure>
+<h1 data-number="5" id="sec:moduli"><span class="header-section-number">5</span> Configuration Spaces and the Geometry of Marked Points</h1>
+<h2 data-number="5.1" id="coordinates-on-mathcalm_0n"><span class="header-section-number">5.1</span> Coordinates on <span class="math inline">\(\mathcal{M}_{0,n}\)</span></h2>
+<p>For <span class="math inline">\(n&gt;4\)</span> the moduli space <span class="math inline">\(\mathcal{M}_{0,n}\)</span> has dimension <span class="math inline">\(n-3&gt;1\)</span>, and a single cross-ratio no longer coordinatizes it. Instead its coordinate ring is generated by cross-ratios of four-element subsets of the <span class="math inline">\(n\)</span> marked points. Fixing three of the points to <span class="math inline">\((0,1,\infty)\)</span> via <a href="#lem:triples" data-reference-type="ref+Label" data-reference="lem:triples">4</a> leaves <span class="math inline">\(n-3\)</span> free points, and the <span class="math inline">\(n-3\)</span> cross-ratios <span class="math display">\[\begin{equation}
+u_i \;=\; r(x_i, x_1, x_2, x_3),\qquad i=4,\dots,n,
+\label{eq:simplicial}
+\end{equation}\]</span> give a system of coordinates realizing <span class="math inline">\(\mathcal{M}_{0,n}\)</span> as an open subvariety of <span class="math inline">\((\mathbb{P}^1\setminus\{0,1,\infty\})^{\,n-3}\)</span> cut out by the conditions that the free points remain distinct from one another. These are the <em>dihedral</em> or <em>simplicial</em> coordinates familiar from the moduli-space description of tree-level string and field-theory amplitudes.</p>
+<h2 data-number="5.2" id="compactification-and-boundary-divisors"><span class="header-section-number">5.2</span> Compactification and boundary divisors</h2>
+<p>The Deligne–Mumford compactification <span class="math inline">\(\overline{\mathcal{M}}_{0,n}\)</span> adds a normal-crossings boundary divisor whose components are indexed by the ways the marked points can collide into stable nodal configurations. Each boundary component corresponds to a partition of the marked points into two clusters of size <span class="math inline">\(\ge 2\)</span> — geometrically, a bubbling-off of a component of the curve.</p>
+<div id="rem:boundaries" class="remark">
+<p><em>Remark 14</em> (Boundaries as factorization channels, status <strong>S/H</strong>).  Physically, a boundary divisor of <span class="math inline">\(\overline{\mathcal{M}}_{0,n}\)</span> is a <em>factorization channel</em>: the degeneration in which a subset of external legs becomes collinear/on-shell, so that the amplitude factorizes into a product of lower-point amplitudes glued along an internal line. This is the geometric origin of the dictionary entry “cobracket <span class="math inline">\(\delta\)</span> <span class="math inline">\(\leftrightarrow\)</span> factorization channel, cut, boundary, or information split.” At Rung I this correspondence is purely geometric (<strong>S</strong>); its promotion to a statement about the coalgebra’s cobracket is Rung IV’s task, and its universality across all amplitudes is heuristic (<strong>H</strong>). We flag here, as a forward pointer, the conjecture that the tree of boundary/residue degenerations of a positive geometry matches the tree of iterated coactions of Rung IV — one of the sharpest open problems the library raises.</p>
+</div>
+<div id="ex:m05" class="example">
+<p><strong>Example 15</strong> (The pentagon <span class="math inline">\(\mathcal{M}_{0,5}\)</span>, status <strong>S</strong>).  The space <span class="math inline">\(\mathcal{M}_{0,5}\)</span> is two-dimensional. Fixing <span class="math inline">\((x_1,x_2,x_3)=(0,1,\infty)\)</span> leaves two free points <span class="math inline">\(x_4,x_5\)</span>, coordinatized by the pair of cross-ratios <span class="math inline">\((u,v)\)</span> from <a href="#eq:simplicial" data-reference-type="eqref" data-reference="eq:simplicial">[eq:simplicial]</a>. Its compactification <span class="math inline">\(\overline{\mathcal{M}}_{0,5}\)</span> is a del Pezzo surface of degree five, and one must keep two different objects distinct.</p>
+<ul>
+<li><p><em>The complex algebraic boundary.</em> The boundary divisor of the complex surface <span class="math inline">\(\overline{\mathcal{M}}_{0,5}\)</span> consists of exactly <em>ten</em> irreducible components, one for each of the ten ways to split five marked points into a pair and a triple. Every one of these ten components is a <span class="math inline">\((-1)\)</span>-curve (each isomorphic to <span class="math inline">\(\overline{\mathcal{M}}_{0,4}\cong\mathbb{P}^1\)</span>), hence one-dimensional; they meet pairwise in fifteen points, the maximally degenerate (doubly nodal) configurations. There are no “vertices” in the algebraic boundary — only curves and their <span class="math inline">\(15\)</span> intersection points.</p></li>
+<li><p><em>The real positive geometry.</em> The totally-positive part <span class="math inline">\(\overline{\mathcal{M}}_{0,5}(\mathbb{R})_{\ge 0}\)</span> is a distinct, and combinatorially smaller, object: the Stasheff associahedron <span class="math inline">\(K_4\)</span>, i.e. a pentagon. Its boundary has <em>five</em> edges (dimension one), one for each cyclically adjacent pair-partition, and <em>five</em> vertices (dimension zero), one for each maximal degeneration where two adjacent partitions coincide. The pentagon is the real positive shadow of the ten-curve complex boundary; a one-dimensional boundary curve of the complex surface is not the same thing as a zero-dimensional vertex of the real pentagon.</p></li>
+</ul>
+<p>Either way, the boundary combinatorics carry exactly the five-term relation for the dilogarithm, which reappears at Rung II as the fundamental functional equation of <span class="math inline">\(\operatorname{Li}_2\)</span> and at Rung IV as the defining relation of the Bloch group. Thus even the ground-floor geometry of Rung I already encodes the connective tissue of the whole library.</p>
+</div>
+<h1 data-number="6" id="sec:weightone"><span class="header-section-number">6</span> <span class="math inline">\(\mathbb{F}^{\times}\)</span> as Weight-One Motivic Classifying Data</h1>
+<p>We now record the precise sense in which Rung I’s raw ratios <span class="math inline">\(\mathbb{F}^{\times}\)</span> are not merely inputs but are the irreducible weight-one building blocks of the entire coalgebraic edifice erected at Rung IV. The following statement is proved in full at Rung III/IV; we quote it here as a forward pointer because it is the arithmetic justification for calling <span class="math inline">\(\mathbb{F}^{\times}\)</span> the “ground floor.”</p>
+<div id="prop:weightone" class="proposition">
+<p><strong>Proposition 16</strong> (<span class="math inline">\(\mathbb{F}^{\times}\)</span> as weight-one classifying data, status <strong>S</strong> as mathematics).  <em>There is a canonical isomorphism <span class="math display">\[\begin{equation}
+\mathrm{Ext}^1_{\mathrm{MTM}(\mathbb{F})}\bigl(\mathbb{Q}(0),\mathbb{Q}(1)\bigr)\;\cong\;\mathbb{F}^{\times}\otimes\mathbb{Q},
+\label{eq:ext1}
+\end{equation}\]</span> under which the extension class attached to <span class="math inline">\(x\in\mathbb{F}^{\times}\)</span> has period <span class="math inline">\(\log x\)</span>. Consequently the weight-one part of the Goncharov Lie coalgebra satisfies <span class="math inline">\(\mathcal{L}_G(\mathbb{F})_1\cong\mathbb{F}^{\times}\otimes\mathbb{Q}\)</span>, and every weight-one primitive is the class of a Kummer motive <span class="math inline">\(H^1(\mathbb{G}_m,\{1,x\})\)</span>.</em></p>
+</div>
+<p>We do not reprove <a href="#eq:ext1" data-reference-type="eqref" data-reference="eq:ext1">[eq:ext1]</a> here — it belongs to the mixed-Tate machinery of Rung III — but we stress its meaning for the present rung. The multiplicative group <span class="math inline">\(\mathbb{F}^{\times}\)</span> that <a href="#def:fx" data-reference-type="ref+Label" data-reference="def:fx">3</a> introduced as “observable ratios” turns out to be, after tensoring with <span class="math inline">\(\mathbb{Q}\)</span>, <em>literally</em> the space <span class="math inline">\(\mathcal{L}_G(\mathbb{F})_1\)</span> of irreducible weight-one informational units. Every higher-weight element of the coalgebra is cogenerated, via iterated cobrackets, from these weight-one primitives (this is the structural anchor theorem of Rung IV). In the language of the dictionary:</p>
+<div id="rem:groundfloor" class="remark">
+<p><em>Remark 17</em> (Status of the “ground floor” reading).  The isomorphism <a href="#eq:ext1" data-reference-type="eqref" data-reference="eq:ext1">[eq:ext1]</a> is status <strong>S</strong> as pure mathematics. The physical reading — “the domain of observable ratios is the ground floor of the whole informational hierarchy, and all amplitude complexity is generated by iterating single cuts of logarithmic building blocks” — is status <strong>H</strong>. By <a href="#rem:monotone" data-reference-type="ref+Label" data-reference="rem:monotone">1</a> (status monotonicity), any downstream claim that composes this heuristic with the rigorous <a href="#eq:ext1" data-reference-type="eqref" data-reference="eq:ext1">[eq:ext1]</a> inherits status <strong>H</strong>.</p>
+</div>
+<figure id="fig:kummer" data-latex-placement="t">
+
+<figcaption>The weight-one hand-off: a ratio <span class="math inline">\(x\in\mathbb{F}^{\times}\)</span> is the period datum of a Kummer motive, whose period is <span class="math inline">\(\log x\)</span>. This is the base case of the entire realization pipeline <span class="math inline">\(\mathcal{A}=\mathrm{per}(\mathcal{A}^{\mathfrak{m}})\)</span>.</figcaption>
+</figure>
+<h1 data-number="7" id="sec:dict-table"><span class="header-section-number">7</span> The Topic-Specific Dictionary</h1>
+<p><a href="#tab:topic-dict" data-reference-type="ref+Label" data-reference="tab:topic-dict">4</a> refines the seed dictionary of <a href="#tab:dictionary" data-reference-type="ref+Label" data-reference="tab:dictionary">2</a> for the objects of Rung I, with the semantic meaning and epistemic status of each entry made explicit. It is the translation table a reader should keep in view for the rest of the paper.</p>
+<table id="tab:topic-dict" style="width:82%;">
+<caption>Topic-specific dictionary for Rung I, with semantic gloss and S/H/P status.</caption>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 34%" />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+<th style="text-align: left;"><strong>Semantic meaning</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(\mathbb{F}\)</span></td>
+<td style="text-align: left;">Kinematic or coordinate domain</td>
+<td style="text-align: left;">Allowed values of physical parameters</td>
+<td style="text-align: center;">S/H</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{F}^{\times}\)</span></td>
+<td style="text-align: left;">Nonzero scales or ratios</td>
+<td style="text-align: left;">Energies, masses, cross-ratios, coupling ratios</td>
+<td style="text-align: center;">S/H</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross-ratio</td>
+<td style="text-align: left;">Conformal invariant</td>
+<td style="text-align: left;">Dimensionless observable independent of scale</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{PGL}_2(\mathbb{F})\)</span>-action</td>
+<td style="text-align: left;">Frame/gauge choice on 4 marked points</td>
+<td style="text-align: left;">Redundancy in labelling identical kinematics</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^1)=\mathcal{M}_{0,n}\)</span></td>
+<td style="text-align: left;">Moduli of <span class="math inline">\(n\)</span>-particle kinematic configurations</td>
+<td style="text-align: left;">Physically distinct on-shell configurations</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cluster <span class="math inline">\(\mathcal{X}\)</span>-coordinate</td>
+<td style="text-align: left;">Natural amplitude variable</td>
+<td style="text-align: left;">Symbol letter or physical cross-ratio</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive Grassmannian</td>
+<td style="text-align: left;">Positive cell geometry</td>
+<td style="text-align: left;">On-shell amplitude combinatorics</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr>
+<td style="text-align: left;">Scattering equations (CHY)</td>
+<td style="text-align: left;">Map from punctured-sphere moduli to kinematics</td>
+<td style="text-align: left;">Realizes <span class="math inline">\(\mathcal{M}_{0,n}\)</span> as the home of massless kinematics</td>
+<td style="text-align: center;">S</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="8" id="sec:worked"><span class="header-section-number">8</span> Worked Example: The Four-Point Cross-Ratio as the Amplitude’s Domain</h1>
+<p>We now make the abstract construction concrete on the paradigmatic case of a four-point massless amplitude, and then indicate the six-point (hexagon) generalization that produces genuine dual-conformal cross-ratios.</p>
+<h2 data-number="8.1" id="massless-four-point-kinematics"><span class="header-section-number">8.1</span> Massless four-point kinematics</h2>
+<p>Consider four massless momenta <span class="math inline">\(p_1,p_2,p_3,p_4\)</span> with <span class="math inline">\(\sum_i p_i=0\)</span> and <span class="math inline">\(p_i^2=0\)</span>. The Mandelstam invariants <span class="math display">\[s=(p_1+p_2)^2,\qquad t=(p_2+p_3)^2,\qquad u=(p_1+p_3)^2\]</span> satisfy <span class="math inline">\(s+t+u=\sum_i p_i^2=0\)</span>, so only two are independent, and the single dimensionless ratio <span class="math display">\[\begin{equation}
+x \;=\; -\,\frac{t}{s}\;\in\;\mathbb{F}^{\times}
+\label{eq:mandelstam-ratio}
+\end{equation}\]</span> captures all scale-free content of the configuration (<span class="math inline">\(u/s=-1-t/s\)</span> is then determined). This <span class="math inline">\(x\in\mathbb{F}^{\times}\)</span> is the four-point instance of <a href="#def:fx" data-reference-type="ref+Label" data-reference="def:fx">3</a>’s “observable ratio.” It is a genuine element of the multiplicative group of the kinematic field, and it is what any dimensionless four-point observable can depend on.</p>
+<h2 data-number="8.2" id="dual-conformal-cross-ratios-at-six-points"><span class="header-section-number">8.2</span> Dual-conformal cross-ratios at six points</h2>
+<p>At four points there is no nontrivial dual-conformal cross-ratio built from the dual (region) coordinates; the first appear at six points. For a six-point configuration in momentum-twistor space, dual conformal symmetry (the <span class="math inline">\(\mathrm{PGL}\)</span>-type redundancy of <a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>, now acting on the dual configuration) leaves three independent cross-ratios <span class="math display">\[\begin{equation}
+u_1=\frac{x_{13}^2 x_{46}^2}{x_{14}^2 x_{36}^2},\qquad
+u_2=\frac{x_{24}^2 x_{15}^2}{x_{25}^2 x_{14}^2},\qquad
+u_3=\frac{x_{35}^2 x_{26}^2}{x_{36}^2 x_{25}^2},
+\label{eq:hexagon}
+\end{equation}\]</span> the hexagon cross-ratios of Goncharov–Spradlin–Vergu–Volovich. Each <span class="math inline">\(u_i\in\mathbb{F}^{\times}\)</span> is a cross-ratio in the exact sense of <a href="#def:crossratio" data-reference-type="ref+Label" data-reference="def:crossratio">5</a>: it is invariant under the dual-conformal group, and the triple <span class="math inline">\((u_1,u_2,u_3)\)</span> coordinatizes the reduced six-point kinematic configuration up to residual redundancy. The six-point remainder function of planar <span class="math inline">\(\mathcal{N}=4\)</span> super-Yang–Mills is a transcendental function on exactly this three-dimensional domain of cross-ratios — a Rung II object living on a Rung I domain.</p>
+<div id="rem:domain-before" class="remark">
+<p><em>Remark 18</em> (Domain before function, status <strong>S/H</strong>).  The point of this example is a separation of concerns that structures the whole library. Rung I fixes the <em>domain</em>: the amplitude is a function of the cross-ratios <a href="#eq:mandelstam-ratio" data-reference-type="eqref" data-reference="eq:mandelstam-ratio">[eq:mandelstam-ratio]</a>, <a href="#eq:hexagon" data-reference-type="eqref" data-reference="eq:hexagon">[eq:hexagon]</a>, each an element of <span class="math inline">\(\mathbb{F}^{\times}\)</span>, on the moduli space <span class="math inline">\(\mathcal{M}_{0,n}\)</span>. Which <em>function</em> of that domain the amplitude equals — a polylogarithm, an iterated integral, an elliptic generalization — is Rung II’s question, and how that function <em>decomposes</em> is Rung IV’s. Confusing domain with function is the standard source of confusion in the amplitudes literature; the modular ladder keeps them apart by design.</p>
+</div>
+<h2 data-number="8.3" id="sec:cft"><span class="header-section-number">8.3</span> The cross-ratio in conformal field theory</h2>
+<p>The same discipline governs correlation functions in conformal field theory, and the parallel is worth drawing because it is the oldest and cleanest instance of “domain before function.” Conformal invariance fixes the two- and three-point functions of primary operators completely; the first place dynamical information can hide is the four-point function. For four scalar primaries <span class="math inline">\(\mathcal{O}_i\)</span> of dimensions <span class="math inline">\(\Delta_i\)</span> at positions <span class="math inline">\(z_i\)</span>, conformal (special conformal <span class="math inline">\(+\)</span> translation <span class="math inline">\(+\)</span> rotation <span class="math inline">\(+\)</span> dilatation) invariance forces <span class="math display">\[\begin{equation}
+\langle \mathcal{O}_1(z_1)\cdots\mathcal{O}_4(z_4)\rangle
+= \frac{\mathcal{G}(u,v)}{\displaystyle\prod_{i&lt;j} z_{ij}^{\,\Delta_i+\Delta_j-\tfrac{1}{3}\Delta}} ,
+\qquad \Delta=\sum_i\Delta_i,
+\label{eq:cft4pt}
+\end{equation}\]</span> where the entire nontrivial content is packaged in a function <span class="math inline">\(\mathcal{G}\)</span> of the two independent conformal cross-ratios <span class="math display">\[\begin{equation}
+u=\frac{z_{12}^2 z_{34}^2}{z_{13}^2 z_{24}^2},\qquad
+v=\frac{z_{14}^2 z_{23}^2}{z_{13}^2 z_{24}^2},\qquad z_{ij}=z_i-z_j .
+\label{eq:cft-cross}
+\end{equation}\]</span> Each of <span class="math inline">\(u,v\)</span> is a cross-ratio in the sense of <a href="#def:crossratio" data-reference-type="ref+Label" data-reference="def:crossratio">5</a>, up to the anharmonic reordering of <a href="#lem:anharmonic" data-reference-type="ref+Label" data-reference="lem:anharmonic">8</a> and (in <span class="math inline">\(d&gt;1\)</span> dimensions) an overall squaring: in a single holomorphic variable <span class="math inline">\(u\)</span> is the square of the anharmonic partner <span class="math inline">\(z_{12}z_{34}/(z_{13}z_{24})\)</span> of <span class="math inline">\(r(z_1,z_2,z_3,z_4)\)</span>. The pair <span class="math inline">\((u,v)\)</span> coordinatizes the reduced configuration exactly as the simplicial coordinates <a href="#eq:simplicial" data-reference-type="eqref" data-reference="eq:simplicial">[eq:simplicial]</a> coordinatize <span class="math inline">\(\mathcal{M}_{0,4}\)</span> in each chiral sector. The conformal bootstrap is then the study of which <em>functions</em> <span class="math inline">\(\mathcal{G}(u,v)\)</span> are consistent — precisely a Rung II-and-beyond question posed on the Rung I domain of cross-ratios. That the crossing equation of the bootstrap is a relation among the values of <span class="math inline">\(\mathcal{G}\)</span> at the anharmonically-related arguments <span class="math inline">\((u,v)\)</span>, <span class="math inline">\((v,u)\)</span>, <span class="math inline">\((1/u, v/u)\)</span> is the CFT avatar of the anharmonic group of <a href="#lem:anharmonic" data-reference-type="ref+Label" data-reference="lem:anharmonic">8</a>.</p>
+<div class="remark">
+<p><em>Remark 19</em> (Status of the CFT parallel, status <strong>S/H</strong>).  The reduction <a href="#eq:cft4pt" data-reference-type="eqref" data-reference="eq:cft4pt">[eq:cft4pt]</a>–<a href="#eq:cft-cross" data-reference-type="eqref" data-reference="eq:cft-cross">[eq:cft-cross]</a> is textbook conformal field theory (<strong>S</strong>). Its reading as “the same modular hand-off, domain (Rung I) before function (Rung II), appearing in a second corner of physics” is the <strong>H</strong> overlay — evidence that the disciplined-domain construction is not an artefact of the amplitudes application but a recurring pattern.</p>
+</div>
+<h1 data-number="9" id="sec:higher"><span class="header-section-number">9</span> Higher-Point Domains: Cluster Coordinates, Positivity, and Scattering Equations</h1>
+<h2 data-number="9.1" id="cluster-mathcalx-coordinates"><span class="header-section-number">9.1</span> Cluster <span class="math inline">\(\mathcal{X}\)</span>-coordinates</h2>
+<p>For <span class="math inline">\(n\)</span>-point amplitudes with <span class="math inline">\(n&gt;4\)</span> the natural variables are the cluster <span class="math inline">\(\mathcal{X}\)</span>-coordinates of the relevant configuration space — for planar <span class="math inline">\(\mathcal{N}=4\)</span> super-Yang–Mills, of <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^3)\)</span> in momentum-twistor space, equivalently of the Grassmannian <span class="math inline">\(\mathrm{Gr}(4,n)\)</span>. Cluster <span class="math inline">\(\mathcal{X}\)</span>-coordinates are ratios of Plücker brackets and are precisely the higher-rank generalization of the cross-ratio: they are the <span class="math inline">\(\mathrm{PGL}\)</span>-invariant, positive coordinates on the configuration space, and empirically they are the “symbol letters” out of which the amplitude’s transcendental function is spelled. For <span class="math inline">\(n\le 7\)</span> the relevant Grassmannian cluster algebras are of finite type and produce a finite symbol alphabet; for <span class="math inline">\(n=8\)</span> the cluster algebra is of infinite type, yet a finite symbol alphabet is still selected by the amplitude, a phenomenon that remains under active investigation.</p>
+<h2 data-number="9.2" id="the-positive-grassmannian"><span class="header-section-number">9.2</span> The positive Grassmannian</h2>
+<p>The positive Grassmannian <span class="math inline">\(\mathrm{Gr}_{\ge 0}(k,n)\)</span> — the locus where all Plücker coordinates are non-negative — is the combinatorial home of on-shell amplitude data. Its cell decomposition (by plabic graphs / the positroid stratification) organizes the residues and factorization channels of amplitudes, and the amplituhedron is the positive geometry whose canonical form is the integrand of <span class="math inline">\(\mathcal{N}=4\)</span> amplitudes. For the purposes of Rung I we note only the structural fact: positivity is an extra piece of <em>discipline</em> on the domain of observable values — not every point of the complex configuration space is physical, and the positive part carves out the physical region.</p>
+<h2 data-number="9.3" id="the-scattering-equations"><span class="header-section-number">9.3</span> The scattering equations</h2>
+<p>The Cachazo–He–Yuan scattering equations realize the moduli space <span class="math inline">\(\mathcal{M}_{0,n}\)</span> of <span class="math inline">\(n\)</span> punctured spheres as <em>literally</em> the geometric home of massless <span class="math inline">\(n\)</span>-point kinematics. The scattering equations <span class="math display">\[\begin{equation}
+E_a \;=\; \sum_{b\neq a}\frac{k_a\cdot k_b}{\sigma_a-\sigma_b} \;=\; 0,\qquad a=1,\dots,n,
+\label{eq:cachazo}
+\end{equation}\]</span> fix the puncture positions <span class="math inline">\(\sigma_a\in\mathbb{P}^1\)</span> in terms of the on-shell momenta <span class="math inline">\(k_a\)</span>, defining a map from <span class="math inline">\(\mathcal{M}_{0,n}\)</span> to kinematic space. Under this map, factorization channels of the amplitude are in one-to-one correspondence with boundary divisors of <span class="math inline">\(\overline{\mathcal{M}}_{0,n}\)</span> (<a href="#rem:boundaries" data-reference-type="ref+Label" data-reference="rem:boundaries">14</a>), and the scattering-equation map restricts to a diffeomorphism between the worldsheet associahedron in moduli space and the kinematic (ABHY) associahedron in kinematic space. This is the sharpest realization of the Rung I thesis: the moduli space of marked points on <span class="math inline">\(\mathbb{P}^1\)</span> is not an analogy for the kinematic domain — through the scattering equations, it <em>is</em> the kinematic domain.</p>
+<div id="rem:forward-iv" class="remark">
+<p><em>Remark 20</em> (A forward pointer to Rung IV, status <strong>H</strong>).  The boundary/residue tree of <span class="math inline">\(\overline{\mathcal{M}}_{0,n}\)</span> (<a href="#rem:boundaries" data-reference-type="ref+Label" data-reference="rem:boundaries">14</a>) and the iterated-coaction tree of Rung IV are conjecturally the same combinatorial object. Proving (or disproving) this identification in general is, to our knowledge, open, and we return to it in the discussion. It is precisely the kind of statement whose <em>domain</em> side lives at Rung I and whose <em>decomposition</em> side lives at Rung IV — a concrete reason the two rungs must be kept modular yet composable.</p>
+</div>
+<h1 data-number="10" id="sec:results"><span class="header-section-number">10</span> Results</h1>
+<p>We collect the rung’s contributions.</p>
+<ol>
+<li><p><strong>The observable arena is a field.</strong> The kinematic domain of a physical process is a field <span class="math inline">\(\mathbb{F}\)</span> (<a href="#def:kinematic" data-reference-type="ref+Label" data-reference="def:kinematic">2</a>); dimensionless observables live in its multiplicative group <span class="math inline">\(\mathbb{F}^{\times}\)</span> (<a href="#def:fx" data-reference-type="ref+Label" data-reference="def:fx">3</a>).</p></li>
+<li><p><strong>Cross-ratios are the frame-independent observables.</strong> The cross-ratio is a <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant (<a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>) and, via the anharmonic group (<a href="#lem:anharmonic" data-reference-type="ref+Label" data-reference="lem:anharmonic">8</a>), its ordered ambiguity is exactly the six-element orbit <a href="#eq:anharmonic" data-reference-type="eqref" data-reference="eq:anharmonic">[eq:anharmonic]</a>.</p></li>
+<li><p><strong>The four-point domain is the thrice-punctured line.</strong> The cross-ratio identifies <span class="math inline">\(\mathcal{M}_{0,4}\)</span> with <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> (<a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a>), which is exactly the analytic domain of the polylogarithms of Rung II (<a href="#rem:handoff" data-reference-type="ref+Label" data-reference="rem:handoff">13</a>).</p></li>
+<li><p><strong>Higher domains have boundary structure.</strong> The moduli spaces <span class="math inline">\(\mathcal{M}_{0,n}\)</span> carry simplicial coordinates <a href="#eq:simplicial" data-reference-type="eqref" data-reference="eq:simplicial">[eq:simplicial]</a> and Deligne–Mumford boundary divisors identified with factorization channels (<a href="#rem:boundaries" data-reference-type="ref+Label" data-reference="rem:boundaries">14</a>, <a href="#ex:m05" data-reference-type="ref+Label" data-reference="ex:m05">15</a>).</p></li>
+<li><p><strong>Ratios are weight-one primitives.</strong> <span class="math inline">\(\mathbb{F}^{\times}\otimes\mathbb{Q}\)</span> is canonically the weight-one part <span class="math inline">\(\mathcal{L}_G(\mathbb{F})_1\)</span> of the Goncharov Lie coalgebra (<a href="#prop:weightone" data-reference-type="ref+Label" data-reference="prop:weightone">16</a>), so Rung I’s ratios are the irreducible informational units of the entire library.</p></li>
+<li><p><strong>Kinematics is genuinely moduli of marked points.</strong> Through the scattering equations <a href="#eq:cachazo" data-reference-type="eqref" data-reference="eq:cachazo">[eq:cachazo]</a>, <span class="math inline">\(\mathcal{M}_{0,n}\)</span> is the geometric home of massless kinematics, with boundaries matching factorization channels (<a href="#sec:higher" data-reference-type="ref+Label" data-reference="sec:higher">9</a>).</p></li>
+</ol>
+<p>The <em>emergent property</em> of this rung is the conjunction of these facts: a <strong>disciplined domain of observable values</strong> — gauge-reduced by <span class="math inline">\(\mathrm{PGL}_2\)</span>, organized by cross-ratios, compactified with physically meaningful boundaries, and identified (at four points) with precisely the punctured line the next rung needs.</p>
+<h1 data-number="11" id="sec:discussion"><span class="header-section-number">11</span> Discussion</h1>
+<h2 data-number="11.1" id="why-disciplined"><span class="header-section-number">11.1</span> Why “disciplined”</h2>
+<p>The word “disciplined” in the emergent-property name is doing real work. A naive “domain of observable values” would be the full tuple space <span class="math inline">\((\mathbb{P}^1)^n\)</span>, or the space of all Mandelstam invariants — but these are riddled with redundancy (frame/gauge choices) and with unphysical regions. Rung I imposes three disciplines: (i) the <span class="math inline">\(\mathrm{PGL}_2\)</span>-quotient removes the labelling redundancy, leaving cross-ratios as the honest coordinates (<a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>, <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a>); (ii) positivity (the positive Grassmannian) carves out the physical region; and (iii) compactification organizes the degenerations into a clean boundary combinatorics (<a href="#rem:boundaries" data-reference-type="ref+Label" data-reference="rem:boundaries">14</a>). The result is not merely a set of numbers but a <em>structured arena</em> — and it is structure, not raw values, that the later rungs act on.</p>
+<h2 data-number="11.2" id="composition-to-rung-ii"><span class="header-section-number">11.2</span> Composition to Rung II</h2>
+<p>The modular composition <span class="math inline">\(\mathrm{I}\to\mathrm{II}\)</span> is concrete and provable, not metaphorical. <a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a> hands Rung II the domain <span class="math inline">\(\mathbb{P}^1\setminus\{0,1,\infty\}\)</span>; Rung II populates that domain with the functions <span class="math inline">\(\operatorname{Li}_n\)</span> and their multiple generalizations, defined by iterated integration against the logarithmic forms <span class="math inline">\(\tfrac{dt}{t}\)</span> and <span class="math inline">\(\tfrac{dt}{t-1}\)</span> with singularities exactly at the three punctures. The punctures of Rung I become the branch points of Rung II; the boundary divisors of <span class="math inline">\(\overline{\mathcal{M}}_{0,n}\)</span> become the entries of the symbol; the anharmonic group of <a href="#lem:anharmonic" data-reference-type="ref+Label" data-reference="lem:anharmonic">8</a> becomes the functional-equation group of the polylogarithm. Nothing in this composition is arbitrary: each Rung II structure is forced by a Rung I structure.</p>
+<h2 data-number="11.3" id="sec:limitations"><span class="header-section-number">11.3</span> Limitations</h2>
+<p>We are explicit about what is <em>not</em> claimed, in keeping with the S/H/P discipline.</p>
+<ul>
+<li><p><strong>The strongest results are status S as mathematics, H as universal physics.</strong> <a href="#prop:mobius,thm:m04,prop:weightone" data-reference-type="ref+Label" data-reference="prop:mobius,thm:m04,prop:weightone">[prop:mobius,thm:m04,prop:weightone]</a> are theorems of geometry and arithmetic. Their reading as statements about <em>all</em> physical observables is heuristic (<strong>H</strong>); by <a href="#rem:monotone" data-reference-type="ref+Label" data-reference="rem:monotone">1</a> that heuristic status propagates to any composite claim.</p></li>
+<li><p><strong>There is no single universal functor <span class="math inline">\(\mathrm{Math}\to\mathrm{Phys}\)</span>.</strong> Each rung is a local, domain-indexed construction. Rung I disciplines the values of one process at a time; it does not assert a global correspondence.</p></li>
+<li><p><strong>The higher-rank dictionary is only case-by-case.</strong> A fully general correspondence between the cluster varieties <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^k)\)</span> for <span class="math inline">\(k&gt;1\)</span> and physical kinematic domains for higher-multiplicity amplitudes is established only in cases (hexagon, heptagon); the general statement is open.</p></li>
+<li><p><strong>The residue-tree/coaction-tree identification is conjectural.</strong> <a href="#rem:forward-iv" data-reference-type="ref+Label" data-reference="rem:forward-iv">20</a> flags this as an open problem, not a theorem.</p></li>
+</ul>
+<h2 data-number="11.4" id="sec:open"><span class="header-section-number">11.4</span> Open problems</h2>
+<ol>
+<li><p>A general dictionary between <span class="math inline">\(\mathrm{Conf}_n(\mathbb{P}^k)\)</span> cluster varieties (<span class="math inline">\(k&gt;1\)</span>) and physical kinematic domains for <span class="math inline">\(n\)</span>-point higher-multiplicity amplitudes, beyond the hexagon/heptagon cases.</p></li>
+<li><p>A dedicated worked comparison of the scattering-equation map <a href="#eq:cachazo" data-reference-type="eqref" data-reference="eq:cachazo">[eq:cachazo]</a> with the cross-ratio/cluster-coordinate description of <span class="math inline">\(\mathcal{M}_{0,n}\)</span>, making explicit how the associahedron boundary combinatorics matches the simplicial coordinates <a href="#eq:simplicial" data-reference-type="eqref" data-reference="eq:simplicial">[eq:simplicial]</a>.</p></li>
+<li><p>The conjectural isomorphism between the boundary/residue tree of a positive geometry (Rung I) and the iterated-coaction tree of Rung IV — arguably the single most interesting open problem the library surfaces.</p></li>
+</ol>
+<h1 data-number="12" id="sec:conclusion"><span class="header-section-number">12</span> Conclusion</h1>
+<p>We have built the ground floor of a modular library whose thesis is that a Goncharov-style Lie coalgebra is a bookkeeping system for how observables decompose into irreducible informational constituents. At this rung the observable’s <em>domain</em> is constructed: a field <span class="math inline">\(\mathbb{F}\)</span> of kinematic values, its multiplicative group <span class="math inline">\(\mathbb{F}^{\times}\)</span> of dimensionless ratios, the cross-ratio as the universal <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariant, and the moduli spaces <span class="math inline">\(\mathcal{M}_{0,n}\)</span> as the arena of physically distinct configurations. The two load-bearing theorems — Möbius invariance (<a href="#prop:mobius" data-reference-type="ref+Label" data-reference="prop:mobius">6</a>) and the identification <span class="math inline">\(\mathcal{M}_{0,4}\cong\mathbb{P}^1\setminus\{0,1,\infty\}\)</span> (<a href="#thm:m04" data-reference-type="ref+Label" data-reference="thm:m04">12</a>) — establish that this arena is not arbitrary but is exactly the disciplined, gauge-reduced, punctured domain that the next rung’s special functions require. The forward pointer <span class="math inline">\(\mathbb{F}^{\times}\otimes\mathbb{Q}\cong\mathcal{L}_G(\mathbb{F})_1\)</span> (<a href="#prop:weightone" data-reference-type="ref+Label" data-reference="prop:weightone">16</a>) shows further that these raw ratios are the irreducible weight-one primitives of the entire coalgebraic hierarchy. The emergent property — <strong>a disciplined domain of observable values</strong> — is thus both an endpoint (of Rung I’s construction) and a beginning (of the ladder). In the synthesis paper this ground floor closes into a loop: the real number a regulator finally produces at Rung V is itself a new element of Rung I’s <span class="math inline">\(\mathbb{F}^{\times}\)</span>, a measured ratio one could feed back into a new kinematic configuration. Measurement, in this picture, is not an exit from the mathematical structure but a re-entry into its own ground floor.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>A. B. Goncharov, M. Spradlin, C. Vergu, A. Volovich, “Classical Polylogarithms for Amplitudes and Wilson Loops,” <em>Phys. Rev. Lett.</em> <strong>105</strong> (2010) 151605; arXiv:1006.5703.</p>
+<p>J. Golden, A. B. Goncharov, M. Spradlin, C. Vergu, A. Volovich, “Motivic Amplitudes and Cluster Coordinates,” <em>JHEP</em> <strong>01</strong> (2014) 091; arXiv:1305.1617.</p>
+<p>N. Arkani-Hamed, Y. Bai, T. Lam, “Positive geometries and canonical forms,” <em>JHEP</em> <strong>11</strong> (2017) 039; arXiv:1703.04541.</p>
+<p>N. Arkani-Hamed, Y. Bai, S. He, G. Yan, “Scattering Forms and the Positive Geometry of Kinematics, Color and the Worldsheet,” <em>JHEP</em> <strong>05</strong> (2018) 096; arXiv:1711.09102.</p>
+<p>F. Cachazo, S. He, E. Y. Yuan, “Scattering of Massless Particles: Scalars, Gluons and Gravitons,” <em>JHEP</em> <strong>07</strong> (2014) 033; arXiv:1309.0885.</p>
+<p>F. Cachazo, S. He, E. Y. Yuan, “Scattering equations and Kawai–Lewellen–Tye orthogonality,” <em>Phys. Rev. D</em> <strong>90</strong> (2014) 065001; arXiv:1306.6575.</p>
+<p>M. Kontsevich, D. Zagier, “Periods,” in <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, 2001, pp. 771–808.</p>
+<p>A. B. Goncharov, “Multiple polylogarithms and mixed Tate motives,” arXiv:math/0103059 (2001).</p>
+<p>A. B. Goncharov, “Galois symmetries of fundamental groupoids and noncommutative geometry,” <em>Duke Math. J.</em> <strong>128</strong> (2005), 209–284; arXiv:math/0208144.</p>
+<p>P. Deligne, A. B. Goncharov, “Groupes fondamentaux motiviques de Tate mixte,” <em>Ann. Sci. École Norm. Sup.</em> <strong>38</strong> (2005), 1–56; arXiv:math/0302267.</p>
+<p>F. Brown, “Mixed Tate motives over <span class="math inline">\(\mathbb{Z}\)</span>,” <em>Ann. of Math.</em> <strong>175</strong> (2012), 949–976; arXiv:1102.1312.</p>
+<p>D. Zagier, “The Dilogarithm Function,” in <em>Frontiers in Number Theory, Physics, and Geometry II</em>, Springer, 2007, pp. 3–65.</p>
+<p>C. Duhr, “Mathematical aspects of scattering amplitudes,” in <em>Journeys Through the Precision Frontier: Amplitudes for Colliders</em> (TASI 2014), World Scientific, 2016, pp. 419–476; arXiv:1411.7538.</p>
+<p>A. Kupers, D. Rudenko, I. Sierra, “The Goncharov Lie coalgebra of a field,” arXiv:2606.23863 (2026).</p>
+</div>

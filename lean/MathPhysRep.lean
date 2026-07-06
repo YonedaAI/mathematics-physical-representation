@@ -1,0 +1,6 @@
+import MathPhysRep.KinematicDomains
+import MathPhysRep.Polylogarithms
+import MathPhysRep.Motives
+import MathPhysRep.LieCoalgebra
+import MathPhysRep.Regulators
+import MathPhysRep.Synthesis

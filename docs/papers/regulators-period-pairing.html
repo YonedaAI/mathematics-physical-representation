@@ -1,0 +1,624 @@
+<h1 data-number="1" id="sec:intro"><span class="header-section-number">1</span> Introduction</h1>
+<h2 data-number="1.1" id="subsec:ladder"><span class="header-section-number">1.1</span> The modular ladder and where Part V sits</h2>
+<p>The library <em>Mathematics <span class="math inline">\(\leftrightarrow\)</span> Physical Representation</em> formalizes a single thesis:</p>
+<blockquote>
+<p>A Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a <em>bookkeeping system</em> for how physical quantities break apart into irreducible informational constituents.</p>
+</blockquote>
+<p>A physical observable — a scattering amplitude, a Feynman period, an entropy, a special value of an <span class="math inline">\(L\)</span>-function — is treated as the <em>numerical realization</em> of a deeper, pre-numerical, structured object (a <em>motive</em>), and the question “what is this observable made of?” is answered not by further computation but by a <em>coalgebraic decomposition law</em>. The library is deliberately <em>modular</em>: rather than positing a single universal functor from all of mathematics to all of physics, it builds a ladder of domain-indexed rungs, each defensible on its own, each composing with its neighbour to add one emergent structural property that the level below cannot express.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Rung</strong></th>
+<th style="text-align: left;"><strong>New structure</strong></th>
+<th style="text-align: left;"><strong>Emergent property</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span>, <span class="math inline">\(F^\times\)</span>, cross-ratios, <span class="math inline">\(M_{0,n}\)</span></td>
+<td style="text-align: left;">disciplined domain of observable values</td>
+</tr>
+<tr>
+<td style="text-align: center;">II</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Li}_n\)</span>, iterated integrals, symbol</td>
+<td style="text-align: left;">transcendental depth <span class="math inline">\(=\)</span> loop order</td>
+</tr>
+<tr>
+<td style="text-align: center;">III</td>
+<td style="text-align: left;">motives <span class="math inline">\(\mathrm{Mot}(X)\)</span>, realizations, comparison iso. </td>
+<td style="text-align: left;">the pre-numerical object behind measurement</td>
+</tr>
+<tr>
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span>, <span class="math inline">\(\delta\)</span>, Goncharov Lie coalgebra <span class="math inline">\(\mathcal{L}_{G}(F)\)</span></td>
+<td style="text-align: left;">the decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V</strong></td>
+<td style="text-align: left;"><strong>regulators, period pairing</strong> <span class="math inline">\(\mathrm{per}(\Pi)=\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;"><strong>passage from motive to measurable number</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">Synth. </td>
+<td style="text-align: left;">recomposition <span class="math inline">\(\text{observable}=\mathrm{per}(\text{motive})\)</span></td>
+<td style="text-align: left;">measurement as closure of the ladder</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rungs I–IV assemble an elaborate pre-numerical machine but never turn its crank. Rung I supplies the raw ratios <span class="math inline">\(F^\times\)</span>; Rung II supplies the special functions <span class="math inline">\(\mathrm{Li}_n\)</span> valued on Rung I’s domain; Rung III recognizes the specific transcendental numbers of Rung II as <em>periods</em> of one geometric-arithmetic object; Rung IV endows that object with a coproduct <span class="math inline">\(\Delta\)</span> and cobracket <span class="math inline">\(\delta\)</span> that expose its primitive pieces. At the end of Rung IV we possess a fully anatomized <em>motivic amplitude object</em> <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> — but <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> is not a number. <em>This paper builds the arrow that makes it one.</em></p>
+<h2 data-number="1.2" id="subsec:emergent"><span class="header-section-number">1.2</span> The emergent property added by Part V</h2>
+<p>The structure introduced by this rung is the pair <span class="math display">\[\begin{equation}
+\label{eq:masterV}
+\boxed{\;
+\mathrm{per}(\Pi)=\int_\Gamma\omega,\qquad
+\Pi=(X,D,\omega,\Gamma),
+\qquad
+r_\alpha\colon K_\bullet(X)\otimes\mathbb{Q}\longrightarrow H_{\mathcal{D}}^\bullet(X,\mathbb{Q}(n)).
+\;}
+\end{equation}\]</span> The first is the <em>period pairing</em>: a differential form <span class="math inline">\(\omega\)</span> (de Rham data, the integrand) paired against an integration cycle <span class="math inline">\(\Gamma\)</span> (Betti data, the domain of accumulation) produces a complex number. The second is the <em>regulator map</em>: a map from the algebraic <span class="math inline">\(K\)</span>-theory (equivalently, motivic cohomology) of a variety to a realization cohomology carrying real-analytic data, whose composite with a period pairing extracts genuine real numbers — the numbers appearing in Borel’s theorem and the Beilinson conjectures.</p>
+<p>The emergent property is exactly what its name says: <strong>the passage from a motivic object to a measurable real number</strong>. Rung IV could decompose an amplitude into its primitive constituents but produced no number; Rung V evaluates the constituents against a concrete cycle and returns the number. Crucially, that number is <em>itself</em> an element of Rung I’s domain <span class="math inline">\(F^\times\)</span> (a scale, a ratio, a measured invariant), so the ladder does not terminate at measurement — it <em>closes into a loop</em>, re-entering its own ground floor. This loop closure is the subject of the synthesis rung; here we prove the arrow that makes it possible.</p>
+<h2 data-number="1.3" id="subsec:status"><span class="header-section-number">1.3</span> The epistemic-status discipline</h2>
+<p>Following the whole series, we tag every dictionary entry and every claim with one of three epistemic-status labels, and we regard these labels as <em>part of the formalism</em>, not as decoration. They are the series’ core honesty device: a chain of translations is only as reliable as its weakest link.</p>
+<div class="statusbox">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Label</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Canonical example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+<td style="text-align: left;">standard use in mathematics or mathematical physics</td>
+<td style="text-align: left;">the Borel regulator; the Bloch–Wigner function on <span class="math inline">\(\mathcal{B}(F)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span></td>
+<td style="text-align: left;">strong heuristic representation-dictionary entry</td>
+<td style="text-align: left;">regulator as “measurement/numerical extraction”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{P}\)</span></td>
+<td style="text-align: left;">speculative philosophical ontology</td>
+<td style="text-align: left;">physical reality as the realization layer of motivic information</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Composite labels <span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span> and <span class="math inline">\(\mathsf{H}\)</span>/<span class="math inline">\(\mathsf{P}\)</span> occur where an entry is standard as pure mathematics but heuristic or speculative in its <em>physical</em> reading. We adopt the following rule verbatim.</p>
+<div class="statusbox">
+<p><strong>Rule of composition (status monotonicity).</strong> If two representation entries or theorems compose, the status of the composite is the minimum under the order <span class="math inline">\(\ensuremath{\mathsf{S}}&lt;\ensuremath{\mathsf{H}}&lt;\ensuremath{\mathsf{P}}\)</span>. A <span class="math inline">\(\mathsf{P}\)</span>-labelled step cannot be upgraded to <span class="math inline">\(\mathsf{S}\)</span> merely by composing it with otherwise-rigorous results.</p>
+</div>
+<h2 data-number="1.4" id="subsec:summary"><span class="header-section-number">1.4</span> Summary of results</h2>
+<ul>
+<li><p><a href="#sec:dictionary" data-reference-type="ref+Label" data-reference="sec:dictionary">2</a> reproduces the master Math<span class="math inline">\(\to\)</span>Physics dictionary of the series verbatim, together with the regulator-specific refinement of it, each entry carrying its S/H/P label.</p></li>
+<li><p><a href="#sec:periods" data-reference-type="ref+Label" data-reference="sec:periods">3</a> formalizes the period datum <span class="math inline">\(\Pi=(X,D,\omega,\Gamma)\)</span> and the period map, identifies periods as matrix entries of the comparison isomorphism, and proves <strong><a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a></strong> (multiplicativity and additivity of the period pairing), with <strong><a href="#cor:factor" data-reference-type="ref+Label" data-reference="cor:factor">6</a></strong> showing periods respect factorized amplitudes. This is the rigorous backbone licensing the master formula <span class="math inline">\(\mathcal{A}=\mathrm{per}(\mathcal{A}^{\mathfrak{m}})\)</span>.</p></li>
+<li><p><a href="#sec:regulators" data-reference-type="ref+Label" data-reference="sec:regulators">4</a> defines Deligne–Beilinson cohomology and the general regulator map, proves <strong><a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a></strong> (Borel’s rank/covolume theorem relating the regulator lattice to Dedekind <span class="math inline">\(\zeta\)</span>-values), and states <strong><a href="#conj:beilinson" data-reference-type="ref+Label" data-reference="conj:beilinson">14</a></strong> (Beilinson’s conjecture) as the general <span class="math inline">\(L\)</span>-value template.</p></li>
+<li><p><a href="#sec:dilog" data-reference-type="ref+Label" data-reference="sec:dilog">5</a> is the payoff: the dilogarithm five-term relation of Rung II is carried all the way to the <strong>Bloch–Wigner regulator</strong> <span class="math inline">\(r\colon K_3^{\mathrm{ind}}(F)\to\mathcal{B}(F)\otimes\mathbb{Q}\xrightarrow{D}\mathbb{R}\)</span> (<strong><a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a></strong>), whose well-definedness <em>is</em> the vanishing of a cobracket combination in <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>. We compute concrete numbers.</p></li>
+<li><p><a href="#sec:physics" data-reference-type="ref+Label" data-reference="sec:physics">6</a> tabulates the physical interpretation; <a href="#sec:discussion" data-reference-type="ref+Label" data-reference="sec:discussion">7</a> collects limitations, open problems, the novel cut-versus-regulator comparison, and the loop closure toward synthesis; <a href="#sec:formal" data-reference-type="ref+Label" data-reference="sec:formal">8</a> describes the accompanying Haskell and Lean formalizations.</p></li>
+</ul>
+<h1 data-number="2" id="sec:dictionary"><span class="header-section-number">2</span> The Math <span class="math inline">\(\to\)</span> Physics Dictionary</h1>
+<p>Every paper in the series reproduces, verbatim, the seed dictionary as its opening translation table; each rung then refines it in its own direction. We reproduce the seed table first, then the regulator-specific refinement.</p>
+<h2 data-number="2.1" id="the-seed-dictionary-reproduced-verbatim"><span class="header-section-number">2.1</span> The seed dictionary (reproduced verbatim)</h2>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mathematics</strong></td>
+<td style="text-align: left;"><strong>Physical representation</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Field <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">Kinematic/coordinate domain of possible values</td>
+</tr>
+<tr>
+<td style="text-align: left;">Element of <span class="math inline">\(F^\times\)</span></td>
+<td style="text-align: left;">Ratio, cross-ratio, scale, observable parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polylogarithm <span class="math inline">\(\mathrm{Li}_n(x)\)</span></td>
+<td style="text-align: left;">Iterated propagation / layered amplitude contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;">Measurable physical number obtained from geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Motive</td>
+<td style="text-align: left;">Pre-numerical informational object behind the measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie algebra</td>
+<td style="text-align: left;">Infinitesimal symmetry / generator structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lie coalgebra</td>
+<td style="text-align: left;">Decomposition law of observables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cobracket <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Factorization channel, cut, boundary, or information split</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weight grading</td>
+<td style="text-align: left;">Complexity depth / loop order / transcendental depth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive element</td>
+<td style="text-align: left;">Irreducible informational unit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coproduct</td>
+<td style="text-align: left;">Full hierarchical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map</td>
+<td style="text-align: left;">Passage from motivic object to physical real number</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge/de Rham realization</td>
+<td style="text-align: left;">Analytic form seen by calculation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Betti realization</td>
+<td style="text-align: left;">Topological/path/integration-cycle form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing</td>
+<td style="text-align: left;">Physical observable as pairing of form and cycle</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The central slogans that recur across the series:</p>
+<div class="center">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">observable = realization(motivic information)</td>
+</tr>
+<tr>
+<td style="text-align: left;">coalgebra = grammar of physical decomposition</td>
+</tr>
+<tr>
+<td style="text-align: left;">Physics observes numerical shadows of deeper motivic structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Physical reality is the realization layer of structured mathematical info.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two dictionary entries that this paper makes precise are highlighted: <em>Regulator map</em> <span class="math inline">\(\leftrightarrow\)</span> <em>passage from motivic object to physical real number</em>, and <em>Period pairing</em> <span class="math inline">\(\leftrightarrow\)</span> <em>physical observable as pairing of form and cycle</em>. Everything below is an elaboration of these two lines.</p>
+<h2 data-number="2.2" id="subsec:refine"><span class="header-section-number">2.2</span> The regulator-specific refinement</h2>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Phys. representation</strong></th>
+<th style="text-align: left;"><strong>Semantic meaning</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mathematics</strong></td>
+<td style="text-align: left;"><strong>Phys. representation</strong></td>
+<td style="text-align: left;"><strong>Semantic meaning</strong></td>
+<td style="text-align: center;"><strong>Status</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Period pairing <span class="math inline">\(\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;">Observable amplitude contribution</td>
+<td style="text-align: left;">Pairing of form and integration cycle</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Differential form <span class="math inline">\(\omega\)</span></td>
+<td style="text-align: left;">Integrand / local observable density</td>
+<td style="text-align: left;">What is being accumulated</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cycle <span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;">Integration domain, path, history class</td>
+<td style="text-align: left;">Where physical accumulation occurs</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator map <span class="math inline">\(r_\alpha\)</span></td>
+<td style="text-align: left;">Motive to analytic number</td>
+<td style="text-align: left;">Measurement / numerical extraction</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Period ring <span class="math inline">\(\mathcal{P}\)</span></td>
+<td style="text-align: left;">Physically reachable transcendental constants</td>
+<td style="text-align: left;">Numbers a calculation could produce</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Beilinson conjecture</td>
+<td style="text-align: left;">Special <span class="math inline">\(L\)</span>-value <span class="math inline">\(\leftrightarrow\)</span> regulator determinant</td>
+<td style="text-align: left;">Arithmetic <span class="math inline">\(\leftrightarrow\)</span> analytic bridge</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span> (gen.) / <span class="math inline">\(\mathsf{S}\)</span> (proven)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Borel regulator</td>
+<td style="text-align: left;">Archimedean measurement of a <span class="math inline">\(K\)</span>-class</td>
+<td style="text-align: left;">Lattice covolume becoming a real number</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloch–Wigner regulator</td>
+<td style="text-align: left;">Weight-2 period pairing via <span class="math inline">\(D(z)\)</span></td>
+<td style="text-align: left;">Worked passage motive <span class="math inline">\(\to\)</span> number</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="3" id="sec:periods"><span class="header-section-number">3</span> The Period Pairing</h1>
+<h2 data-number="3.1" id="subsec:master"><span class="header-section-number">3.1</span> Master formulas and notation</h2>
+<p>We fix the shared notation of the series. <span class="math inline">\(F\)</span> is a field, typically a number field or a field of kinematic invariants; <span class="math inline">\(F^\times\)</span> its multiplicative group. A variety <span class="math inline">\(X\)</span> is smooth over <span class="math inline">\(F\subset\mathbb{C}\)</span>; <span class="math inline">\(D\subset X\)</span> is a (reduced) normal-crossings divisor; <span class="math inline">\(\omega\)</span> is an algebraic differential form on <span class="math inline">\(X\setminus D\)</span>; <span class="math inline">\(\Gamma\)</span> is a relative homology cycle of complementary dimension. <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}\)</span> denotes a motivic amplitude object living in a connected graded Hopf algebra <span class="math inline">\(\mathcal{H}=\bigoplus_{n\ge0}\mathcal{H}_n\)</span> of motivic periods, with <span class="math inline">\(\mathrm{per}(\mathcal{A}^{\mathfrak{m}})=\mathcal{A}\)</span> its numerical realization. <span class="math inline">\(\mathcal{L}_{G}(F)=\bigoplus_{n\ge1}\mathcal{L}_{G}(F)_n\)</span> is the Goncharov Lie coalgebra of primitives, graded by weight <span class="math inline">\(n\)</span>, with cobracket <span class="math inline">\(\delta\colon\mathcal{L}_{G}(F)_n\to\bigoplus_{p+q=n}\mathcal{L}_{G}(F)_p\wedge\mathcal{L}_{G}(F)_q\)</span>. The master formulas of the series are <span class="math display">\[\begin{align}
+\mathcal{A}&amp;= \mathrm{per}(\mathcal{A}^{\mathfrak{m}}), &amp;
+\Delta(\mathcal{A}^{\mathfrak{m}}) &amp;= \sum_i \mathcal{A}^{\mathfrak{m}}_{i,1}\otimes\mathcal{A}^{\mathfrak{m}}_{i,2}, &amp;
+\delta&amp;\colon\mathcal{L}\to\Lambda^2\mathcal{L}, \label{eq:master1}\\
+\mathrm{per}(\Pi) &amp;= \int_\Gamma\omega, &amp; \Pi&amp;=(X,D,\omega,\Gamma), &amp;
+r_\alpha&amp;\colon K_\bullet(X)\otimes\mathbb{Q}\to H_{\mathcal{D}}^\bullet(X,\mathbb{Q}(n)). \label{eq:master2}
+\end{align}\]</span> The cobracket <span class="math inline">\(\delta\)</span> is the antisymmetrization of the reduced coproduct <span class="math inline">\(\Delta&#39;(x):=\Delta(x)-x\otimes1-1\otimes x\)</span>, landing in <span class="math inline">\(\Lambda^2\mathcal{L}\)</span> rather than <span class="math inline">\(\mathcal{L}\otimes\mathcal{L}\)</span>. This paper is about the second line <a href="#eq:master2" data-reference-type="eqref" data-reference="eq:master2">[eq:master2]</a>: the two arrows — period pairing and regulator — that produce numbers.</p>
+<h2 data-number="3.2" id="subsec:perdatum"><span class="header-section-number">3.2</span> Period data and the period map</h2>
+<div id="def:perdatum" class="definition">
+<p><strong>Definition 1</strong> (Period datum; period map, status <span class="math inline">\(\mathsf{S}\)</span>).  A <em>period datum</em> is a quadruple <span class="math inline">\(\Pi=(X,D,\omega,\Gamma)\)</span> in which <span class="math inline">\(X\)</span> is a smooth <span class="math inline">\(F\)</span>-variety of dimension <span class="math inline">\(d\)</span>, <span class="math inline">\(D\subset X\)</span> a normal-crossings divisor, <span class="math inline">\(\omega\in
+\Omega^k_{X\setminus D}(X\setminus D)\)</span> a closed algebraic <span class="math inline">\(k\)</span>-form, and <span class="math inline">\(\Gamma\in H_k\big(X(\mathbb{C}),D(\mathbb{C});\mathbb{Q}\big)\)</span> a relative singular cycle of dimension <span class="math inline">\(k\)</span>. Its <em>period</em> is the complex number <span class="math display">\[\begin{equation}
+\mathrm{per}(\Pi)=\int_\Gamma\omega\in\mathbb{C}.
+\end{equation}\]</span> A complex number is a <em>period</em> (in the sense of Kontsevich–Zagier) if it is the period of some datum with <span class="math inline">\(X,D,\omega,\Gamma\)</span> all defined over <span class="math inline">\(\overline{\mathbb{Q}}\)</span>. The set of all periods forms a <span class="math inline">\(\mathbb{Q}\)</span>-algebra <span class="math inline">\(\mathcal P\)</span>, the <em>Kontsevich–Zagier period ring</em>, which contains <span class="math inline">\(\overline{\mathbb{Q}}\)</span>, <span class="math inline">\(\log 2\)</span>, <span class="math inline">\(\pi\)</span>, <span class="math inline">\(\zeta(3)\)</span>, and the amplitude constants of perturbative quantum field theory.</p>
+</div>
+<div class="remark">
+<p><em>Remark 2</em> (Periods as matrix entries of the comparison isomorphism, status <span class="math inline">\(\mathsf{S}\)</span>).  The number <span class="math inline">\(\mathrm{per}(\Pi)\)</span> is exactly a matrix entry of the comparison isomorphism <span class="math inline">\(\mathrm{comp}\colon H^k_{\mathrm{dR}}(X\setminus D/F)\otimes_F\mathbb{C}\xrightarrow{\sim}
+H^k_{\mathrm{B}}(X\setminus D,\mathbb{C})\)</span> of the motive <span class="math inline">\(M=H^k(X\setminus D)\)</span> (equivalently, of the relative motive <span class="math inline">\(H^k(X,D)\)</span>): <span class="math inline">\(\omega\)</span> names a class in the de Rham side, <span class="math inline">\(\Gamma\)</span> names a class in the Betti dual, and <span class="math inline">\(\int_\Gamma\omega=\langle \mathrm{comp}(\omega),\Gamma\rangle\)</span> is the pairing of the two. This is the precise sense in which a period is the <em>single number</em> extracted from the two-sided motivic object of Rung III: de Rham (the form the calculation sees) paired against Betti (the cycle the integration runs over).</p>
+</div>
+<div id="ex:kummer" class="example">
+<p><strong>Example 3</strong> (The logarithm as a Kummer period, status <span class="math inline">\(\mathsf{S}\)</span>).  Let <span class="math inline">\(X=\mathbb{G}_m=\mathbb{P}^1\setminus\{0,\infty\}\)</span>, and take the relative cycle <span class="math inline">\(\Gamma=[1,x]\)</span> (a path from <span class="math inline">\(1\)</span> to <span class="math inline">\(x\in F^\times\)</span>) with <span class="math inline">\(\omega=dt/t\)</span>. Then <span class="math display">\[\begin{equation}
+\mathrm{per}(\Pi)=\int_1^x\frac{dt}{t}=\log x.
+\end{equation}\]</span> The underlying motive is the <em>Kummer motive</em> <span class="math inline">\(M=H_1(\mathbb{G}_m,\{1,x\})\)</span> (the relative homology; equivalently the Tate twist <span class="math inline">\(H^1(\mathbb{G}_m,\{1,x\})(1)\)</span>, since <span class="math inline">\(H^1(\mathbb{G}_m)=\mathbb{Q}(-1)\)</span>), a nonsplit extension of <span class="math inline">\(\mathbb{Q}(0)\)</span> by <span class="math inline">\(\mathbb{Q}(1)\)</span>, classified by <span class="math inline">\(\mathrm{Ext}^1_{\mathrm{MTM}(F)}(\mathbb{Q}(0),\mathbb{Q}(1))\cong F^\times\otimes\mathbb{Q}\)</span>. Thus the weight-one primitive attached to <span class="math inline">\(x\)</span> has period <span class="math inline">\(\log x\)</span>: <em>the raw ratios <span class="math inline">\(F^\times\)</span> of Rung I are literally the periods of the weight-one layer of the whole edifice.</em> In the functional-essence reading (status <span class="math inline">\(\mathsf{H}\)</span>), <span class="math inline">\(\log x\)</span> is a numerical shadow of the Kummer motive, and the Kummer motive is the pre-numerical source common to every way of presenting <span class="math inline">\(\log x\)</span>.</p>
+</div>
+<h2 data-number="3.3" id="subsec:mult"><span class="header-section-number">3.3</span> Multiplicativity of the period pairing</h2>
+<p>The following is the rigorous backbone that licenses treating <span class="math inline">\(\mathrm{per}\)</span> as a ring homomorphism — i.e. that licenses the master formula <span class="math inline">\(\mathcal{A}=\mathrm{per}(\mathcal{A}^{\mathfrak{m}})\)</span> to interact correctly with amplitude factorization.</p>
+<div id="thm:mult" class="theorem">
+<p><strong>Theorem 4</strong> (Additivity and multiplicativity of the period pairing, status <span class="math inline">\(\mathsf{S}\)</span>).  <em>Let <span class="math inline">\(\Pi_1=(X_1,D_1,\omega_1,\Gamma_1)\)</span> and <span class="math inline">\(\Pi_2=(X_2,D_2,\omega_2,\Gamma_2)\)</span> be period data.</em></p>
+<ol>
+<li><p><em><span class="upright">(Additivity / bilinearity.)</span> <span class="math inline">\(\mathrm{per}\)</span> is <span class="math inline">\(\mathbb{Q}\)</span>-bilinear in the pair <span class="math inline">\((\omega,\Gamma)\)</span>: for <span class="math inline">\(a,b\in\mathbb{Q}\)</span>, <span class="math inline">\(\int_{a\Gamma+b\Gamma&#39;}\omega=a\int_\Gamma\omega+b\int_{\Gamma&#39;}\omega\)</span> and <span class="math inline">\(\int_\Gamma(a\omega+b\omega&#39;)=a\int_\Gamma\omega+b\int_\Gamma\omega&#39;\)</span>. In particular, for data sharing <span class="math inline">\((X,D,\omega)\)</span> with disjoint cycles, <span class="math inline">\(\mathrm{per}(\Pi_1\sqcup\Pi_2)=\mathrm{per}(\Pi_1)+\mathrm{per}(\Pi_2)\)</span>.</em></p></li>
+<li><p><em><span class="upright">(Multiplicativity.)</span> Define the product period datum <span class="math display">\[\begin{equation}
+\Pi_1\otimes\Pi_2:=\big(X_1\times X_2,\ D_1\times X_2\cup X_1\times D_2,\
+p_1^*\omega_1\wedge p_2^*\omega_2,\ \Gamma_1\times\Gamma_2\big),
+\end{equation}\]</span> where <span class="math inline">\(p_j\)</span> is the projection to <span class="math inline">\(X_j\)</span>. Then <span class="math display">\[\begin{equation}
+\mathrm{per}(\Pi_1\otimes\Pi_2)=\mathrm{per}(\Pi_1)\cdot\mathrm{per}(\Pi_2).
+\end{equation}\]</span></em></p></li>
+</ol>
+<p><em>Consequently the period ring <span class="math inline">\(\mathcal P\)</span> is closed under addition and multiplication, with the product realized by the product datum.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (i) Integration of a fixed form over a chain is <span class="math inline">\(\mathbb{Q}\)</span>-linear in the chain by definition of the integral against a singular chain, and integration of a form over a fixed chain is <span class="math inline">\(\mathbb{Q}\)</span>-linear in the form by linearity of the integrand; disjointness of cycles gives <span class="math inline">\(\int_{\Gamma_1\sqcup\Gamma_2}\omega=\int_{\Gamma_1}\omega+\int_{\Gamma_2}\omega\)</span>.</p>
+<p>(ii) Write <span class="math inline">\(\omega_1\wedge\omega_2:=p_1^*\omega_1\wedge p_2^*\omega_2\)</span>, a form on <span class="math inline">\((X_1\setminus D_1)\times(X_2\setminus D_2)\)</span> of degree <span class="math inline">\(k_1+k_2=\dim(\Gamma_1\times\Gamma_2)\)</span>. The product cycle <span class="math inline">\(\Gamma_1\times\Gamma_2\)</span> has complementary dimension in the product, and by Fubini’s theorem for the product of chains, <span class="math display">\[\begin{equation}
+\int_{\Gamma_1\times\Gamma_2} p_1^*\omega_1\wedge p_2^*\omega_2
+=\Big(\int_{\Gamma_1}\omega_1\Big)\Big(\int_{\Gamma_2}\omega_2\Big).
+\end{equation}\]</span> This is the analytic incarnation of the Künneth decomposition <span class="math inline">\(H^\bullet(X_1\times X_2)\cong H^\bullet(X_1)\otimes H^\bullet(X_2)\)</span> at the level of the comparison isomorphism: the period matrix of a tensor product of motives is the Kronecker product of the two period matrices, so the <span class="math inline">\((\Gamma_1\times\Gamma_2,\omega_1\wedge\omega_2)\)</span> entry is the product of the <span class="math inline">\((\Gamma_i,\omega_i)\)</span> entries. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 5</em> (What is and is not asserted).  The nontrivial content of <a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a> is not the formal bilinearity of an integral; it is that the period ring <span class="math inline">\(\mathcal P\)</span> — the <em>image</em> of <span class="math inline">\(\mathrm{per}\)</span> — is closed under multiplication <em>with the product realized by an explicit product period datum</em>. This is what makes <span class="math inline">\(\mathrm{per}\)</span> a ring homomorphism rather than merely a linear functional, and it is what allows the motivic side (a Hopf algebra with a compatible product) and the numerical side (the ring <span class="math inline">\(\mathcal P\)</span>) to be compared as <em>ring</em> objects.</p>
+</div>
+<div id="cor:factor" class="corollary">
+<p><strong>Corollary 6</strong> (Periods respect factorized amplitudes, status <span class="math inline">\(\mathsf{S}\)</span>).  <em>Suppose a physical amplitude <span class="math inline">\(\mathcal{A}\)</span> factorizes as <span class="math inline">\(\mathcal{A}=\mathcal{A}_1\cdot\mathcal{A}_2\)</span>, each factor <span class="math inline">\(\mathcal{A}_i\)</span> realized by a period datum <span class="math inline">\(\Pi_i\)</span>, and suppose the joint amplitude is realized by <span class="math inline">\(\Pi_1\otimes\Pi_2\)</span>. Then the motivic identity <span class="math inline">\(\mathcal{A}^{\mathfrak{m}}=\mathcal{A}^{\mathfrak{m}}_1\otimes\mathcal{A}^{\mathfrak{m}}_2\)</span> realizes <span class="math inline">\(\mathcal{A}=\mathrm{per}(\mathcal{A}^{\mathfrak{m}})\)</span> compatibly with the factorization: <span class="math display">\[\begin{equation}
+\mathrm{per}(\mathcal{A}^{\mathfrak{m}}_1\otimes\mathcal{A}^{\mathfrak{m}}_2)=\mathrm{per}(\mathcal{A}^{\mathfrak{m}}_1)\mathrm{per}(\mathcal{A}^{\mathfrak{m}}_2)=\mathcal{A}_1\mathcal{A}_2=\mathcal{A}.
+\end{equation}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Immediate from <a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a>(ii). ◻</p>
+</div>
+<p><a href="#cor:factor" data-reference-type="ref+Label" data-reference="cor:factor">6</a> is the period-pairing counterpart of Rung IV’s discontinuity principle (the cobracket <span class="math inline">\(\delta\)</span> predicts how an amplitude splits across a cut). Where Rung IV’s <span class="math inline">\(\delta\)</span> decomposes the amplitude on the <em>motivic</em> side, <a href="#cor:factor" data-reference-type="ref+Label" data-reference="cor:factor">6</a> shows the <em>numerical</em> side respects the same factorization: the master formula <span class="math inline">\(\mathcal{A}=\mathrm{per}(\mathcal{A}^{\mathfrak{m}})\)</span> is consistent with amplitude factorization at any kinematic channel where the underlying geometry degenerates to a product.</p>
+<div id="ex:pizeta" class="example">
+<p><strong>Example 7</strong> (Two familiar periods, status <span class="math inline">\(\mathsf{S}\)</span>).  Two archetypes worth naming explicitly, because they are the constants a physicist meets first. (a) <span class="math inline">\(\pi=\int_{\{x^2+y^2\le1\}}dx\,dy\)</span> is a period: <span class="math inline">\(X=\mathbb A^2\)</span>, no poles, and <span class="math inline">\(\Gamma\)</span> the real disc; equivalently <span class="math inline">\(2\pi i=\int_{|t|=1}dt/t\)</span> is the period of the Tate motive <span class="math inline">\(\mathbb{Q}(1)\)</span>. (b) <span class="math inline">\(\zeta(3)=\int_{0&lt;t_1&lt;t_2&lt;t_3&lt;1}\frac{dt_1}{t_1}\frac{dt_2}{t_2}
+\frac{dt_3}{1-t_3}\)</span> is a period of <span class="math inline">\(\pi_1^{\mathrm{mot}}(\mathbb{P}^1\setminus\{0,1,\infty\})\)</span>. Both are elements of <span class="math inline">\(\mathcal P\)</span>; both are (conjecturally) irrational realizations of pre-numerical Tate/mixed-Tate objects. They are the “numbers a calculation could in principle produce” of the dictionary — status <span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>.</p>
+</div>
+<h1 data-number="4" id="sec:regulators"><span class="header-section-number">4</span> Regulator Maps</h1>
+<p>The period pairing evaluates a <em>single</em> motivic object against a <em>single</em> cycle. The regulator map is the systematic, <span class="math inline">\(K\)</span>-theoretic packaging of this operation: it takes the whole motivic cohomology of a variety and maps it to a real-analytic target, producing not one number but a lattice of them, whose covolume is the arithmetic invariant of interest.</p>
+<h2 data-number="4.1" id="subsec:ktheory"><span class="header-section-number">4.1</span> Motivic cohomology and algebraic <span class="math inline">\(K\)</span>-theory</h2>
+<p>For a smooth variety <span class="math inline">\(X/F\)</span>, Quillen’s algebraic <span class="math inline">\(K\)</span>-groups <span class="math inline">\(K_m(X)\)</span> carry a <span class="math inline">\(\gamma\)</span>-filtration whose graded pieces <span class="math inline">\(K_m(X)^{(n)}\otimes\mathbb{Q}\)</span> are identified with motivic cohomology <span class="math inline">\(H^{2n-m}_{\mathcal M}(X,\mathbb{Q}(n))\)</span>. For <span class="math inline">\(X=\operatorname{Spec}F\)</span> with <span class="math inline">\(F\)</span> a number field, the relevant groups are governed by Borel’s computation of the ranks of <span class="math inline">\(K_m(F)\)</span>; the weight-<span class="math inline">\(n\)</span> part <span class="math inline">\(K_{2n-1}(F)^{(n)}\otimes\mathbb{Q}\cong H^1_{\mathcal M}(F,\mathbb{Q}(n))\)</span> is the source of the regulator of interest to us. In the dictionary, a class in <span class="math inline">\(H^1_{\mathcal M}(F,\mathbb{Q}(n))\)</span> is a pre-numerical motivic object (status <span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span>); the regulator is the arrow that makes it a number.</p>
+<h2 data-number="4.2" id="subsec:deligne"><span class="header-section-number">4.2</span> Deligne–Beilinson cohomology</h2>
+<div id="def:deligne" class="definition">
+<p><strong>Definition 8</strong> (Deligne–Beilinson cohomology, status <span class="math inline">\(\mathsf{S}\)</span>).  For a smooth projective variety <span class="math inline">\(X/\mathbb{C}\)</span> and <span class="math inline">\(n\ge0\)</span>, the Deligne complex <span class="math inline">\(\mathbb{Q}_{\mathcal D}(n)\)</span> is the complex of sheaves (in the analytic topology) <span class="math display">\[\begin{equation}
+\mathbb{Q}(n)\longrightarrow \mathcal O_X\longrightarrow \Omega^1_X\longrightarrow\cdots
+\longrightarrow\Omega^{n-1}_X,
+\end{equation}\]</span> with <span class="math inline">\(\mathbb{Q}(n)=(2\pi i)^n\mathbb{Q}\)</span> in degree <span class="math inline">\(0\)</span> and the truncated de Rham complex in the remaining degrees. Its hypercohomology <span class="math inline">\(H_{\mathcal{D}}^i(X,\mathbb{Q}(n)):=\mathbb H^i(X,\mathbb{Q}_{\mathcal D}(n))\)</span> is <em>Deligne–Beilinson cohomology</em>. It sits in exact sequences relating it to Betti cohomology <span class="math inline">\(H^{i-1}(X,\mathbb{C}/\mathbb{Q}(n))\)</span> and to the Hodge filtration, and it is the natural target carrying the real-analytic (archimedean) data of the motive.</p>
+</div>
+<p>The point, for the dictionary, is that <span class="math inline">\(H_{\mathcal{D}}^\bullet(X,\mathbb{Q}(n))\)</span> is a real vector space built from <em>both</em> the Betti cycle data and the de Rham form data of <span class="math inline">\(X\)</span> — exactly the two sides whose pairing is a period. A regulator lands here precisely so that its image can be paired against cycles to give real numbers.</p>
+<h2 data-number="4.3" id="subsec:regmap"><span class="header-section-number">4.3</span> The regulator map</h2>
+<div id="def:regmap" class="definition">
+<p><strong>Definition 9</strong> (Regulator map, general, status <span class="math inline">\(\mathsf{S}\)</span>).  A <em>regulator</em> is a natural map <span class="math display">\[\begin{equation}
+r_{\mathcal D}\colon K_{2n-i}(X)\otimes\mathbb{Q}\cong H^i_{\mathcal M}(X,\mathbb{Q}(n))
+\longrightarrow H_{\mathcal{D}}^i(X,\mathbb{Q}(n)),
+\end{equation}\]</span> from motivic cohomology to Deligne–Beilinson cohomology, compatible with products and functorial in <span class="math inline">\(X\)</span>. Composed with a choice of topological cycle / period pairing, it produces the actual real numbers appearing in the Beilinson conjectures relating special values of <span class="math inline">\(L\)</span>-functions to regulator determinants.</p>
+</div>
+<p>In the language of this rung, <a href="#def:regmap" data-reference-type="ref+Label" data-reference="def:regmap">9</a> is the concrete instance <span class="math inline">\(\alpha=\mathrm{per}\)</span> of Rung IV’s abstract realization homomorphism <span class="math inline">\(r_\alpha\)</span>: where Rung IV’s Theorem (Conditional Amplitude Decomposition) held for an <em>arbitrary</em> Hopf-algebra homomorphism induced by a Tannakian realization functor, Rung V picks out the specific realization — the regulator/period channel — that produces honest numbers. Every other <span class="math inline">\(r_\alpha\)</span> (Betti, étale, Hodge) rearranges structure; only this one measures.</p>
+<h2 data-number="4.4" id="subsec:borel"><span class="header-section-number">4.4</span> The Borel regulator</h2>
+<div id="def:borel" class="definition">
+<p><strong>Definition 10</strong> (Borel regulator, status <span class="math inline">\(\mathsf{S}\)</span>).  Let <span class="math inline">\(F\)</span> be a number field with <span class="math inline">\(r_1\)</span> real and <span class="math inline">\(r_2\)</span> complex places. For <span class="math inline">\(m\ge2\)</span>, Borel’s regulator is a homomorphism <span class="math display">\[\begin{equation}
+r_B\colon K_{2m-1}(F)\otimes\mathbb{Q}\longrightarrow \mathbb{R}^{d_m},
+\qquad
+d_m=\begin{cases} r_1+r_2 &amp; m\ \text{odd},\\ r_2 &amp; m\ \text{even},\end{cases}
+\end{equation}\]</span> constructed from the Borel/van Est class in the continuous cohomology of <span class="math inline">\(\mathrm{GL}_N(\mathbb{C})\)</span> (resp. <span class="math inline">\(\mathrm{GL}_N(\mathbb{R})\)</span>), applied to the stable homology of <span class="math inline">\(\mathrm{GL}(\mathcal O_F)\)</span>.</p>
+</div>
+<div id="thm:borel" class="theorem">
+<p><strong>Theorem 11</strong> (Borel’s rank and covolume theorem, status <span class="math inline">\(\mathsf{S}\)</span>).  <em>With notation as in <a href="#def:borel" data-reference-type="ref+Label" data-reference="def:borel">10</a>, for each <span class="math inline">\(m\ge2\)</span>:</em></p>
+<ol>
+<li><p><em><span class="math inline">\(\mathop{\mathrm{rank}}_{\mathbb{Z}}K_{2m-1}(\mathcal O_F)=\dim_\mathbb{Q}\big(K_{2m-1}(F)\otimes\mathbb{Q}\big)=d_m\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(r_B\)</span> is injective with image a full lattice <span class="math inline">\(\Lambda_m(F)\subset\mathbb{R}^{d_m}\)</span>;</em></p></li>
+<li><p><em>the covolume of <span class="math inline">\(\Lambda_m(F)\)</span> equals, up to an explicit nonzero rational factor, the leading Taylor coefficient <span class="math inline">\(\zeta_F^*(1-m)\)</span> of the Dedekind zeta function at <span class="math inline">\(s=1-m\)</span>: <span class="math display">\[\begin{equation}
+\mathop{\mathrm{covol}}\big(\Lambda_m(F)\big)\;\doteq\;\zeta_F^*(1-m)\qquad(\text{mod }\mathbb{Q}^\times).
+\end{equation}\]</span></em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof (sketch; Borel 1977).</em> Borel computes the ranks of the higher <span class="math inline">\(K\)</span>-groups of <span class="math inline">\(\mathcal O_F\)</span> via the stable cohomology of <span class="math inline">\(\mathrm{SL}_N(\mathcal O_F)\)</span> and the Borel regulator classes, obtaining (i) and the injectivity in (ii). The covolume statement (iii) follows from comparing the Borel class to the archimedean part of the functional equation of <span class="math inline">\(\zeta_F\)</span>: the leading term at <span class="math inline">\(s=1-m\)</span> is, up to the standard <span class="math inline">\(\Gamma\)</span>-factors and a rational number, the covolume of the regulator lattice. Full details are in Borel’s paper; the low-weight case <span class="math inline">\(m=2\)</span> is the Bloch–Wigner regulator worked out completely in <a href="#sec:dilog" data-reference-type="ref+Label" data-reference="sec:dilog">5</a>. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 12</em> (Why this is the paradigm of the emergent property).  <a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a> is the archimedean regulator’s paradigmatic theorem, and it is the cleanest general statement of this rung’s emergent property. A <span class="math inline">\(K\)</span>-theory class is a pre-numerical motivic object (Rung III/IV); the regulator <span class="math inline">\(r_B\)</span> turns it into a point of a lattice in <span class="math inline">\(\mathbb{R}^{d_m}\)</span>; and the covolume of that lattice is tied to an <em>independently computable</em> number — a special value of a zeta function. The passage “motive <span class="math inline">\(\to\)</span> measurable number” is here not a slogan but a theorem, and the number it produces (<span class="math inline">\(\zeta_F^*(1-m)\)</span>) is exactly the kind of real number one could tabulate and, in physical instances, compare to data.</p>
+</div>
+<h2 data-number="4.5" id="subsec:beilinson"><span class="header-section-number">4.5</span> The Beilinson regulator and conjecture</h2>
+<div id="def:beilreg" class="definition">
+<p><strong>Definition 13</strong> (Beilinson regulator, status <span class="math inline">\(\mathsf{S}\)</span>).  For a smooth projective variety <span class="math inline">\(X/F\)</span> over a number field and integers <span class="math inline">\(i,n\)</span>, the Beilinson regulator is the map <span class="math display">\[\begin{equation}
+r_{\mathcal D}\colon K_{2n-i}(X)\otimes\mathbb{Q}\longrightarrow H_{\mathcal{D}}^i(X_{/\mathbb{R}},\mathbb{R}(n)),
+\end{equation}\]</span> the real-Deligne-cohomology-valued instance of <a href="#def:regmap" data-reference-type="ref+Label" data-reference="def:regmap">9</a>, generalizing the Borel regulator (the case <span class="math inline">\(X=\operatorname{Spec}F\)</span>).</p>
+</div>
+<div id="conj:beilinson" class="conjecture">
+<p><strong>Conjecture 14</strong> (Beilinson, status <span class="math inline">\(\mathsf{S}\)</span> as a precise conjecture; <span class="math inline">\(\mathsf{H}\)</span> as a physics-generality claim).  Let <span class="math inline">\(X/F\)</span> be smooth projective over a number field and <span class="math inline">\(i,n\)</span> integers with <span class="math inline">\(2n-i\neq1\)</span>. Then <span class="math inline">\(r_{\mathcal D}\)</span> is an isomorphism onto a subspace of the expected dimension (the Beilinson–Soulé / non-vanishing part), and the determinant of <span class="math inline">\(r_{\mathcal D}\)</span> against an integral <span class="math inline">\(K\)</span>-theory basis and a natural <span class="math inline">\(\mathbb{Q}\)</span>-structure equals, up to <span class="math inline">\(\mathbb{Q}^\times\)</span>, the leading Taylor coefficient of the motivic <span class="math inline">\(L\)</span>-function <span class="math inline">\(L(H^{i-1}(X),s)\)</span> at the near-central integer <span class="math inline">\(s=n\)</span>: <span class="math display">\[\begin{equation}
+\det r_{\mathcal D}\;\doteq\;L^*\big(H^{i-1}(X),n\big)\qquad(\text{mod }\mathbb{Q}^\times).
+\end{equation}\]</span></p>
+</div>
+<div class="remark">
+<p><em>Remark 15</em> (Status discipline).  <a href="#conj:beilinson" data-reference-type="ref+Label" data-reference="conj:beilinson">14</a> is a precise conjecture (status <span class="math inline">\(\mathsf{S}\)</span> as a mathematical statement), proven in a growing but still limited list of low-weight/rank-one cases — Borel’s theorem (<a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a>) is the case <span class="math inline">\(X=\operatorname{Spec}F\)</span>; Beilinson, Deligne, and others handle Dirichlet <span class="math inline">\(L\)</span>-values, elliptic curves in low rank, and modular forms. Its <em>extrapolation</em> to “every physical amplitude’s <span class="math inline">\(L\)</span>-value is a regulator determinant” is status <span class="math inline">\(\mathsf{H}\)</span>: a heuristic hope, not a theorem. Per the rule of composition, any physical conclusion drawn through <a href="#conj:beilinson" data-reference-type="ref+Label" data-reference="conj:beilinson">14</a> inherits status <span class="math inline">\(\ge\ensuremath{\mathsf{H}}\)</span>.</p>
+</div>
+<h1 data-number="5" id="sec:dilog"><span class="header-section-number">5</span> The Dilogarithm, the Bloch Group, and the <span class="math inline">\(K_3\)</span> Regulator</h1>
+<p>This section is the analytic payoff of the whole library. The dilogarithm five-term relation, introduced in Rung II as the fundamental functional equation of <span class="math inline">\(\mathrm{Li}_2\)</span> and re-read in Rung IV as a vanishing cobracket, is carried here all the way to a regulator: a concrete, fully worked map from a pre-numerical <span class="math inline">\(K\)</span>-theory group to a single real number. It is the cleanest illustration in the series of the dictionary entry <em>regulator <span class="math inline">\(\leftrightarrow\)</span> passage from motivic object to physical real number</em>.</p>
+<h2 data-number="5.1" id="subsec:fiveterm"><span class="header-section-number">5.1</span> The five-term relation (recalled from Rung II)</h2>
+<div id="def:dilogs" class="definition">
+<p><strong>Definition 16</strong> (Rogers, Bloch–Wigner, and cross-ratio dilogarithms, status <span class="math inline">\(\mathsf{S}\)</span>).  The <em>Rogers dilogarithm</em> is <span class="math inline">\(L(x):=\mathrm{Li}_2(x)+\tfrac12\log(x)\log(1-x)\)</span> for <span class="math inline">\(0&lt;x&lt;1\)</span>. The <em>Bloch–Wigner function</em> is <span class="math display">\[\begin{equation}
+D(z):=\mathop{\mathrm{Im}}\big(\mathrm{Li}_2(z)\big)+\arg(1-z)\,\log|z|,\qquad z\in\mathbb{C},
+\end{equation}\]</span> a real-analytic, single-valued function on <span class="math inline">\(\mathbb{P}^1(\mathbb{C})\)</span>, continuous on all of <span class="math inline">\(\mathbb{P}^1(\mathbb{C})\)</span>, vanishing at <span class="math inline">\(0,1,\infty\)</span>, and odd under <span class="math inline">\(z\mapsto\bar z\)</span> and <span class="math inline">\(z\mapsto1/z\)</span>.</p>
+</div>
+<div id="prop:fiveterm" class="proposition">
+<p><strong>Proposition 17</strong> (The five-term relation, three equivalent forms, status <span class="math inline">\(\mathsf{S}\)</span>).  <em>The following hold.</em></p>
+<ol>
+<li><p><em><span class="upright">(Rogers form.)</span> For <span class="math inline">\(0&lt;x,y&lt;1\)</span>, <span class="math display">\[\begin{equation}
+L(x)+L(y)=L(xy)+L\!\left(\tfrac{x(1-y)}{1-xy}\right)+L\!\left(\tfrac{y(1-x)}{1-xy}\right).
+\end{equation}\]</span></em></p></li>
+<li><p><em><span class="upright">(Bloch–Wigner form.)</span> For <span class="math inline">\(u,v\in\mathbb{C}\)</span>, <span class="math display">\[\begin{equation}
+\label{eq:bwfive}
+D(u)+D(v)+D\!\left(\tfrac{1-u}{1-uv}\right)+D(1-uv)+D\!\left(\tfrac{1-v}{1-uv}\right)=0.
+\end{equation}\]</span></em></p></li>
+<li><p><em><span class="upright">(Cross-ratio / geometric form.)</span> For five points <span class="math inline">\(z_0,\dots,z_4\in\mathbb{P}^1(\mathbb{C})\)</span> in general position, with <span class="math inline">\([\,\widehat{z_i}\,]\)</span> the cross-ratio of the four points remaining after omitting <span class="math inline">\(z_i\)</span>, <span class="math display">\[\begin{equation}
+\sum_{i=0}^{4}(-1)^i\,D\big([\,\widehat{z_i}\,]\big)=0.
+\end{equation}\]</span></em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof (sketch, standard).</em> All three forms are equivalent by direct substitution of cross-ratios of five points into the algebraic five-term relation among <span class="math inline">\(\mathrm{Li}_2\)</span>-values; the geometric form follows by applying the relation to the five cross-ratios of a <span class="math inline">\(5\)</span>-point configuration and using the <span class="math inline">\(\mathrm{PGL}_2\)</span>-invariance of <span class="math inline">\(D\circ(\text{cross-ratio})\)</span>. Wojtkowiak’s theorem shows every one-variable functional equation of the dilogarithm is a consequence of this single relation. See Zagier’s survey <span class="citation" data-cites="ZagierDilog2007"></span> and <span class="citation" data-cites="ZagierBW1990"></span>. ◻</p>
+</div>
+<h2 data-number="5.2" id="subsec:blochgroup"><span class="header-section-number">5.2</span> The Bloch group</h2>
+<div id="def:blochgroup" class="definition">
+<p><strong>Definition 18</strong> (Bloch group, status <span class="math inline">\(\mathsf{S}\)</span>).  Let <span class="math inline">\(F\)</span> be a field. Let <span class="math inline">\(\mathbb{Z}[F^\flat]\)</span> be the free abelian group on symbols <span class="math inline">\([x]\)</span>, one for each <span class="math inline">\(x\in F^\flat:=F\setminus\{0,1\}\)</span>, and let <span class="math display">\[\begin{equation}
+\delta_2\colon \mathbb{Z}[F^\flat]\longrightarrow \Lambda^2(F^\times),
+\qquad [x]\longmapsto (1-x)\wedge x .
+\end{equation}\]</span> Write <span class="math inline">\(\mathcal{B}_2(F):=\ker\delta_2\)</span> (the <em>Bloch elements</em>, on which the cobracket into <span class="math inline">\(\Lambda^2 F^\times\)</span> vanishes). The <em>Bloch group</em> is the quotient <span class="math display">\[\begin{equation}
+\mathcal{B}(F):=\mathcal{B}_2(F)\big/\langle\text{five-term relations}\rangle,
+\end{equation}\]</span> where the five-term relations are the elements <span class="math inline">\([x]-[y]+[\tfrac{y}{x}]-[\tfrac{1-x^{-1}}{1-y^{-1}}]+[\tfrac{1-x}{1-y}]\)</span> (Suslin’s normalization). Equivalently, <span class="math inline">\(\mathcal{B}(F)=\mathbb{Z}[F^\flat]/\langle\text{five-term}\rangle\)</span> intersected with <span class="math inline">\(\ker\delta_2\)</span>.</p>
+</div>
+<div id="rem:blochcoalg" class="remark">
+<p><em>Remark 19</em> (The Bloch group is the weight-2 piece of <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>, status <span class="math inline">\(\mathsf{S}\)</span>).  The map <span class="math inline">\(\delta_2\)</span> of <a href="#def:blochgroup" data-reference-type="ref+Label" data-reference="def:blochgroup">18</a> is exactly the weight-<span class="math inline">\(2\)</span> cobracket of Rung IV: for the motivic dilogarithm class <span class="math inline">\(\mathrm{Li}_2^{\mathfrak m}(x)\)</span> one has <span class="math inline">\(\delta\,\mathrm{Li}_2^{\mathfrak m}(x)=(1-x)\wedge x\in\Lambda^2\big(F^\times\otimes\mathbb{Q}\big)\)</span>, since the reduced coproduct is <span class="math inline">\(\Delta&#39;\mathrm{Li}_2^{\mathfrak m}(x)=-\mathrm{Li}_1^{\mathfrak m}(x)\otimes\log^{\mathfrak m}(x)
+=\log^{\mathfrak m}(1-x)\otimes\log^{\mathfrak m}(x)\)</span> (using <span class="math inline">\(\mathrm{Li}_1(x)=-\log(1-x)\)</span>), whose antisymmetrization is <span class="math inline">\(\log(1-x)\wedge\log(x)=(1-x)\wedge x\)</span>. Thus the kernel <span class="math inline">\(\mathcal{B}_2(F)\)</span> is the subgroup of <span class="math inline">\(\mathbb{Z}[F^\flat]\)</span> on which the weight-<span class="math inline">\(2\)</span> cobracket vanishes, and <span class="math inline">\(\mathcal{B}(F)\otimes\mathbb{Q}\)</span> is, up to identification, the weight-<span class="math inline">\(2\)</span> part <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span> of the Goncharov Lie coalgebra. <em>The five-term relation is not an accident of <span class="math inline">\(\mathrm{Li}_2\)</span>; it is the defining relation of <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>.</em></p>
+</div>
+<h2 data-number="5.3" id="subsec:bwreg"><span class="header-section-number">5.3</span> The Bloch–Wigner regulator</h2>
+<div id="thm:bwreg" class="theorem">
+<p><strong>Theorem 20</strong> (The Bloch–Wigner regulator on <span class="math inline">\(K_3^{\mathrm{ind}}(F)\)</span>, status <span class="math inline">\(\mathsf{S}\)</span>).  <em>Let <span class="math inline">\(F\subset\mathbb{C}\)</span> be a field. The Bloch–Wigner function induces a well-defined group homomorphism <span class="math display">\[\begin{equation}
+D_*\colon \mathcal{B}(F)\longrightarrow\mathbb{R},\qquad \textstyle\sum_j n_j[x_j]\longmapsto \sum_j n_j\,D(x_j),
+\end{equation}\]</span> and, composed with Suslin’s isomorphism <span class="math inline">\(K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q}\cong
+\mathcal{B}(F)\otimes\mathbb{Q}\)</span>, yields the <em>Bloch–Wigner regulator</em> <span class="math display">\[\begin{equation}
+\label{eq:bwreg}
+r\colon K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q}\xrightarrow{\ \sim\ }\mathcal{B}(F)\otimes\mathbb{Q}
+\xrightarrow{\ D_*\ }\mathbb{R}.
+\end{equation}\]</span> Its well-definedness is equivalent to <span class="math inline">\(D\)</span> satisfying the five-term relation <a href="#eq:bwfive" data-reference-type="eqref" data-reference="eq:bwfive">[eq:bwfive]</a>; i.e. to the vanishing, in <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>, of the cobracket combination <span class="math inline">\(\sum(-1)^iD([\widehat{z_i}])\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By <a href="#rem:blochcoalg" data-reference-type="ref+Label" data-reference="rem:blochcoalg">19</a>, the weight-<span class="math inline">\(2\)</span> part of <span class="math inline">\(\mathcal{L}_{G}(F)\)</span> is generated by classes <span class="math inline">\([x]\)</span>, <span class="math inline">\(x\in F^\flat\)</span>, subject to exactly the relations that make the cobracket <span class="math inline">\(\delta[x]=(1-x)\wedge x\)</span> consistent; the five-term relation is the statement that a specific alternating sum of such classes lies in the kernel of the map to <span class="math inline">\(\mathcal{L}_{G}(F)_2\)</span>, i.e. is a relation in <span class="math inline">\(\mathcal{B}(F)\)</span>. The function <span class="math inline">\(D\)</span> is real-analytic and single-valued on <span class="math inline">\(\mathbb{P}^1(\mathbb{C})\)</span>, and by <a href="#prop:fiveterm" data-reference-type="ref+Label" data-reference="prop:fiveterm">17</a>(b) it satisfies the five-term relation identically; hence <span class="math inline">\(D_*\)</span> annihilates the relation subgroup and descends to a homomorphism <span class="math inline">\(\mathcal{B}(F)\to\mathbb{R}\)</span>. Suslin’s theorem <span class="citation" data-cites="Suslin1990"></span> provides the isomorphism <span class="math inline">\(K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q}\cong\mathcal{B}(F)\otimes\mathbb{Q}\)</span>; composing gives <span class="math inline">\(r\)</span>. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 21</em> (The single cleanest instance of the emergent property).  <a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a> is the library’s showcase. The object being mapped, <span class="math inline">\(K_3^{\mathrm{ind}}(F)\)</span> (equivalently the weight-<span class="math inline">\(2\)</span> part of <span class="math inline">\(\mathcal{L}_{G}(F)\)</span>), is <em>pre-numerical</em>: a <span class="math inline">\(K\)</span>-theory class, an element of a coalgebra of framed motives (Rung III/IV). The regulator <span class="math inline">\(D\)</span> is the arrow that finally <em>produces a real number</em>. And the arrow is well-defined <em>precisely because</em> of Rung II/IV’s functional-equation bookkeeping: the five-term relation, which in Rung IV is the vanishing of a cobracket, is in Rung V the algebraic identity that lets a motivic <span class="math inline">\(K\)</span>-theory class map consistently to a single real number. The cobracket <span class="math inline">\(\delta\)</span> (“factorization channel / information split” in the dictionary) is exactly the obstruction whose vanishing licenses measurement.</p>
+</div>
+<h2 data-number="5.4" id="subsec:numbers"><span class="header-section-number">5.4</span> The number the machine outputs</h2>
+<p>The whole point of a regulator is that it emits a <em>number</em>. We exhibit three.</p>
+<div id="ex:catalan" class="example">
+<p><strong>Example 22</strong> (<span class="math inline">\(D(i)\)</span> is Catalan’s constant, status <span class="math inline">\(\mathsf{S}\)</span>).  Take <span class="math inline">\(z=i\)</span>. Since <span class="math inline">\(|i|=1\)</span> we have <span class="math inline">\(\log|i|=0\)</span>, so the second term of <span class="math inline">\(D\)</span> vanishes and <span class="math display">\[\begin{equation}
+D(i)=\mathop{\mathrm{Im}}\big(\mathrm{Li}_2(i)\big)=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}=G=0.9159655941\ldots,
+\end{equation}\]</span> <em>Catalan’s constant</em>. Indeed <span class="math inline">\(\mathrm{Li}_2(i)=-\tfrac{\pi^2}{48}+iG\)</span>, so the imaginary part is <span class="math inline">\(G\)</span> exactly. This is a genuine, checkable real number produced by the regulator on the weight-<span class="math inline">\(2\)</span> motivic class <span class="math inline">\([i]\in\mathcal{B}(\mathbb{Q}(i))\)</span>.</p>
+</div>
+<div id="ex:tetra" class="example">
+<p><strong>Example 23</strong> (The maximum of <span class="math inline">\(D\)</span> and the regular ideal tetrahedron, status <span class="math inline">\(\mathsf{S}\)</span>).  On the upper half-plane <span class="math inline">\(D\)</span> attains its maximum at the sixth root of unity <span class="math inline">\(z=e^{i\pi/3}=\tfrac{1+i\sqrt3}{2}\)</span>, with <span class="math display">\[\begin{equation}
+D\big(e^{i\pi/3}\big)=\mathop{\mathrm{Im}}\,\mathrm{Li}_2\big(e^{i\pi/3}\big)=1.0149416064\ldots,
+\end{equation}\]</span> which is exactly the hyperbolic volume of the <em>regular ideal tetrahedron</em>. The figure-eight knot complement decomposes into two such tetrahedra, so its volume is <span class="math inline">\(2\,D(e^{i\pi/3})\approx2.02988\ldots\)</span>. Here the regulator’s output is literally a <em>measurable geometric quantity</em> — a hyperbolic volume — and, via Borel’s theorem (<a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a>) specialized to <span class="math inline">\(m=2\)</span> and <span class="math inline">\(F=\mathbb{Q}(\sqrt{-3})\)</span>, this same number is (up to an explicit rational and powers of <span class="math inline">\(\pi\)</span>) the special value <span class="math inline">\(\zeta_F(2)\)</span>. This is the tightest possible knot of the whole ladder: one real number is simultaneously a dilogarithm value (Rung II), a Bloch-group regulator (Rung V), a hyperbolic volume (geometry), and a zeta special value (arithmetic).</p>
+</div>
+<div id="ex:pisq" class="example">
+<p><strong>Example 24</strong> (A rational multiple in disguise, status <span class="math inline">\(\mathsf{S}\)</span>).  For a real argument, <span class="math inline">\(D\)</span> degenerates (<span class="math inline">\(D\)</span> vanishes on <span class="math inline">\(\mathbb{P}^1(\mathbb{R})\)</span>), but the underlying <span class="math inline">\(\mathrm{Li}_2\)</span> still emits recognizable periods: <span class="math inline">\(\mathrm{Li}_2(1)=\zeta(2)=\pi^2/6\)</span> and <span class="math inline">\(\mathrm{Li}_2(\tfrac12)=\tfrac{\pi^2}{12}-\tfrac12(\log2)^2\)</span>. These are the “rational-multiple” boundary of the regulator: weight-<span class="math inline">\(2\)</span> classes whose regulator collapses to a period times a rational, reflecting that the corresponding <span class="math inline">\(K_3\)</span>-class is torsion or defined over <span class="math inline">\(\mathbb{Q}\)</span> (where <span class="math inline">\(K_3^{\mathrm{ind}}(\mathbb{Q})\otimes\mathbb{Q}=0\)</span>). They mark exactly where “motive <span class="math inline">\(\to\)</span> number” produces something already visible in Rung I.</p>
+</div>
+<h2 data-number="5.5" id="subsec:square"><span class="header-section-number">5.5</span> The cobracket–regulator square</h2>
+<p>We can now display the exact commuting relationship between Rung IV’s cobracket and Rung V’s regulator, which is the structural heart of this paper.</p>
+<div class="center">
+
+</div>
+<p>The top row is Suslin’s identification (<a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a>); the right arrow is Rung IV’s weight-<span class="math inline">\(2\)</span> cobracket <span class="math inline">\(\delta[x]=(1-x)\wedge x\)</span>; the left arrow is Rung V’s regulator <span class="math inline">\(r=D_*\)</span>. The bottom arrow marked “<span class="math inline">\(?\)</span>” does not exist as a map of the displayed groups — and that is the point. The regulator <span class="math inline">\(r\)</span> is defined on the <em>kernel</em> of the cobracket (the Bloch elements <span class="math inline">\(\mathcal{B}_2(F)=\ker\delta_2\)</span>): <span class="math inline">\(D\)</span> produces a well-defined number <em>exactly on those classes whose cobracket vanishes</em>. The cobracket detects the “information split” of a weight-<span class="math inline">\(2\)</span> observable; the regulator measures precisely the part that does not split further. <em>Measurement is the evaluation of the primitives that survive the decomposition law.</em></p>
+<h1 data-number="6" id="sec:physics"><span class="header-section-number">6</span> Physical Interpretation via the Dictionary</h1>
+<p>We collect the physical readings, each with its S/H/P label, and add the decomposition semantics that this rung contributes to the series.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Mathematics</strong></th>
+<th style="text-align: left;"><strong>Physical representation</strong></th>
+<th style="text-align: left;"><strong>Decomposition meaning</strong></th>
+<th style="text-align: center;"><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mathematics</strong></td>
+<td style="text-align: left;"><strong>Physical representation</strong></td>
+<td style="text-align: left;"><strong>Decomposition meaning</strong></td>
+<td style="text-align: center;"><strong>Status</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Period <span class="math inline">\(\int_\Gamma\omega\)</span></td>
+<td style="text-align: left;">Measured number from geometry</td>
+<td style="text-align: left;">Value of a fully evaluated observable</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Form <span class="math inline">\(\omega\)</span> (de Rham)</td>
+<td style="text-align: left;">Integrand seen by calculation</td>
+<td style="text-align: left;">The analytic “what”</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cycle <span class="math inline">\(\Gamma\)</span> (Betti)</td>
+<td style="text-align: left;">Integration domain / history</td>
+<td style="text-align: left;">The topological “where”</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Comparison pairing</td>
+<td style="text-align: left;">Two calculational routes agree</td>
+<td style="text-align: left;">Same number, two computations</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator <span class="math inline">\(r_\alpha\)</span></td>
+<td style="text-align: left;">Measurement / numerical extraction</td>
+<td style="text-align: left;">Evaluation of surviving primitives</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Borel regulator</td>
+<td style="text-align: left;">Archimedean measurement of <span class="math inline">\(K\)</span>-class</td>
+<td style="text-align: left;">Lattice covolume <span class="math inline">\(\to\)</span> <span class="math inline">\(\zeta_F^*(1-m)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloch–Wigner <span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">Weight-2 measured number</td>
+<td style="text-align: left;">Regulator of a single cut-free primitive</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloch group <span class="math inline">\(\mathcal{B}(F)\)</span></td>
+<td style="text-align: left;">Space of weight-2 primitives</td>
+<td style="text-align: left;"><span class="math inline">\(\ker(\text{cobracket})\)</span>: what does not split</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-term relation</td>
+<td style="text-align: left;">Consistency of measurement</td>
+<td style="text-align: left;">Vanishing cobracket <span class="math inline">\(=\)</span> well-defined number</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Period ring <span class="math inline">\(\mathcal P\)</span></td>
+<td style="text-align: left;">Reachable physical constants</td>
+<td style="text-align: left;">The measurable output space</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Beilinson conjecture</td>
+<td style="text-align: left;"><span class="math inline">\(L\)</span>-value <span class="math inline">\(=\)</span> regulator determinant</td>
+<td style="text-align: left;">Arithmetic <span class="math inline">\(\leftrightarrow\)</span> analytic bridge</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{H}\)</span> (gen.)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regulator output <span class="math inline">\(\in F^\times\)</span></td>
+<td style="text-align: left;">New measured scale</td>
+<td style="text-align: left;">Re-entry into Rung I (loop closure)</td>
+<td style="text-align: center;"><span class="math inline">\(\mathsf{S}\)</span>/<span class="math inline">\(\mathsf{H}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last line is this rung’s specific contribution to the series’ thesis. The regulator’s output is a real number, and a real number (a measured scale, ratio, or cross-ratio) is exactly an element of Rung I’s domain <span class="math inline">\(F^\times\)</span>. Measurement is therefore not an exit from the mathematical structure but a <em>re-entry</em> into its ground floor: the ladder closes into a loop. This is the hand-off to the synthesis rung.</p>
+<h1 data-number="7" id="sec:discussion"><span class="header-section-number">7</span> Discussion</h1>
+<h2 data-number="7.1" id="subsec:limits"><span class="header-section-number">7.1</span> Limitations</h2>
+<p>We reproduce the series’ limitation discipline, specialized to this rung.</p>
+<ol>
+<li><p><strong>Not every analogy is a theory.</strong> <a href="#thm:mult,thm:borel,thm:bwreg" data-reference-type="ref+Label" data-reference="thm:mult,thm:borel,thm:bwreg">[thm:mult,thm:borel,thm:bwreg]</a> are status <span class="math inline">\(\mathsf{S}\)</span> as mathematics; their universal <em>physical</em> reading (regulator <span class="math inline">\(=\)</span> measurement of any observable) is status <span class="math inline">\(\mathsf{H}\)</span>. The S/H/P labels are part of the formalism.</p></li>
+<li><p><strong>The Beilinson conjecture is open in general.</strong> Beyond low-weight/rank-one cases (Borel, Dirichlet, some elliptic and modular cases), <a href="#conj:beilinson" data-reference-type="ref+Label" data-reference="conj:beilinson">14</a> is unproven. Any physical conclusion routed through it inherits status <span class="math inline">\(\ge\ensuremath{\mathsf{H}}\)</span> by the rule of composition.</p></li>
+<li><p><strong>The Non-Tate obstruction limits the tame story.</strong> When a motivic amplitude lift has the <span class="math inline">\(H^1\)</span> of an elliptic curve (or another non-Tate simple motive) as a subquotient, the polylogarithmic anatomy of Rung IV is unavailable and the period matrix contains genuine elliptic periods <span class="math inline">\(\omega_1,\omega_2\)</span> (Legendre relation <span class="math inline">\(\omega_1\eta_2-\omega_2\eta_1=2\pi i\)</span>), not <span class="math inline">\(\mathbb{Q}\)</span>-combinations of multiple zeta values. The correct regulator then lives on an <em>elliptic</em>-polylogarithm coalgebra; the Bloch–Wigner regulator of <a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a> is the tame, weight-<span class="math inline">\(2\)</span>, mixed-Tate case only.</p></li>
+<li><p><strong><span class="math inline">\(p\)</span>-adic and syntomic regulators are a parallel story.</strong> The archimedean regulators of this paper have non-archimedean analogues (Besser’s syntomic regulator, Nekovář’s <span class="math inline">\(p\)</span>-adic Beilinson conjectures) that measure the same <span class="math inline">\(K\)</span>-theory classes against <span class="math inline">\(p\)</span>-adic rather than real periods. They are outside our scope but are a natural extension of the “motive <span class="math inline">\(\to\)</span> number” arrow to <span class="math inline">\(p\)</span>-adic numbers.</p></li>
+</ol>
+<h2 data-number="7.2" id="subsec:novel"><span class="header-section-number">7.2</span> A novel comparison: cuts versus regulators</h2>
+<p>Rung IV showed (its Proposition on discontinuities) that the discontinuity of an amplitude across a branch point associated to a weight-one primitive <span class="math inline">\(\log s\)</span> picks out exactly the coaction terms whose second slot is <span class="math inline">\(\log^{\mathfrak m}s\)</span>, with coefficient <span class="math inline">\(2\pi i\)</span>. This is a <em>cut</em>: an operation that lowers weight by extracting a coaction slot. A regulator, by contrast, is an operation that <em>evaluates</em> a class against a cycle to produce a number. To this KB’s knowledge, no systematic comparison exists in the literature between the informal “cut/discontinuity” operations of the amplitudes community and the Beilinson/Borel regulator machinery of arithmetic geometry. The cobracket–regulator square of <a href="#subsec:square" data-reference-type="ref+Label" data-reference="subsec:square">5.5</a> is a first step: it shows that on the weight-<span class="math inline">\(2\)</span> nose, the cut (cobracket <span class="math inline">\(\delta[x]=(1-x)\wedge x\)</span>) and the measurement (regulator <span class="math inline">\(D_*\)</span>) are defined on complementary parts of the same group — the cobracket on the whole of <span class="math inline">\(\mathbb{Z}[F^\flat]\)</span>, the regulator on its kernel <span class="math inline">\(\mathcal{B}_2(F)\)</span>. A precise general statement — that “taking a discontinuity” and “applying a regulator” are adjoint operations on the motivic coaction — is, we believe, a genuinely open and physically motivated problem.</p>
+<h2 data-number="7.3" id="subsec:open"><span class="header-section-number">7.3</span> Open problems</h2>
+<ul>
+<li><p>Extend the regulator/Beilinson formalism to the elliptic and modular non-Tate regime obstructed above: what is the correct “regulator” on the elliptic-polylogarithm coalgebra, and does an elliptic analogue of the Bloch–Wigner five-term consistency hold?</p></li>
+<li><p>Make precise the cut-versus-regulator adjunction of <a href="#subsec:novel" data-reference-type="ref+Label" data-reference="subsec:novel">7.2</a>.</p></li>
+<li><p>Determine, for the recently reconstructed Goncharov Lie coalgebra <span class="citation" data-cites="KRS2026"></span>, the exact weight-<span class="math inline">\(3\)</span> (and higher) analogues of the Bloch–Wigner regulator, i.e. the higher-weight measurement maps out of <span class="math inline">\(K_5^{(3)}(F)\)</span>.</p></li>
+</ul>
+<h2 data-number="7.4" id="subsec:closure"><span class="header-section-number">7.4</span> Loop closure toward the synthesis</h2>
+<p>The composite of the five rungs, <span class="math display">\[\begin{equation}
+\label{eq:composite}
+F,F^\times\ \xrightarrow{\text{I}}\ \mathrm{Li}_n,\text{iter.\ int.}\ \xrightarrow{\text{II}}\
+\mathrm{Mot}(X)\ \xrightarrow{\text{III}}\ \Delta,\delta,\mathcal{L}_{G}(F)\ \xrightarrow{\text{IV}}\
+\mathrm{per},\ \text{regulator}\ \xrightarrow{\text{V}}\ \text{observable},
+\end{equation}\]</span> reproduces the master formula <span class="math inline">\(\text{observable}=\mathrm{per}(\text{motive})\)</span>, with each rung supplying exactly one arrow. This paper supplied the last arrow — the one that produces a number. The number produced by Rung V (a <span class="math inline">\(\log x\)</span>, a <span class="math inline">\(D(z)\)</span>, a Borel covolume) is itself an element of Rung I’s domain <span class="math inline">\(F^\times\)</span>: a measured scale one could feed back into a new kinematic configuration. Measurement is therefore <em>re-entry</em>, not exit; the ladder is a loop. The synthesis rung recomposes <a href="#eq:composite" data-reference-type="eqref" data-reference="eq:composite">[eq:composite]</a> and tabulates the S/H/P statistics of the whole; this paper’s contribution to that synthesis is the rigorous arrow <span class="math inline">\(\mathrm{per}\)</span> (<a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a>) and its worked, number-emitting instance <span class="math inline">\(r\)</span> (<a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a>).</p>
+<h1 data-number="8" id="sec:formal"><span class="header-section-number">8</span> Formalization</h1>
+<p>The theory is accompanied by machine-checkable artifacts, in the spirit of the series’ commitment to formal transparency. We summarize them; the full sources are distributed with the paper.</p>
+<h2 data-number="8.1" id="subsec:haskell"><span class="header-section-number">8.1</span> Haskell</h2>
+<p>The Haskell module <code>Regulators</code> provides:</p>
+<ul>
+<li><p>a <code>PeriodDatum</code> type <span class="math inline">\((X,D,\omega,\Gamma)\)</span> and a symbolic period algebra witnessing the additivity/multiplicativity of <a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a> (the product datum realizes the product of periods);</p></li>
+<li><p>a numerical Bloch–Wigner function <code>blochWigner :: Complex Double -&gt; Double</code> via a series-plus-reflection evaluation of <span class="math inline">\(\mathrm{Li}_2\)</span>, together with a numerical check of the five-term relation <a href="#eq:bwfive" data-reference-type="eqref" data-reference="eq:bwfive">[eq:bwfive]</a> and the identity <span class="math inline">\(D(i)=G\)</span> (Catalan) of <a href="#ex:catalan" data-reference-type="ref+Label" data-reference="ex:catalan">22</a>;</p></li>
+<li><p>a representation of Bloch-group elements <span class="math inline">\(\sum n_j[x_j]\)</span>, the weight-<span class="math inline">\(2\)</span> cobracket <span class="math inline">\([x]\mapsto(1-x)\wedge x\)</span> into <span class="math inline">\(\Lambda^2 F^\times\)</span>, and a check that the five-term combination lies in its kernel (<a href="#rem:blochcoalg" data-reference-type="ref+Label" data-reference="rem:blochcoalg">19</a>);</p></li>
+<li><p>the Borel rank function <span class="math inline">\(d_m\)</span> of <a href="#def:borel" data-reference-type="ref+Label" data-reference="def:borel">10</a>.</p></li>
+</ul>
+<h2 data-number="8.2" id="subsec:lean"><span class="header-section-number">8.2</span> Lean</h2>
+<p>The Lean file <code>Regulators.lean</code> (self-contained, no <code>Mathlib</code> import, namespace <code>Regulators</code>) declares the core structures — <code>PeriodDatum</code>, the period map, the <code>Regulator</code> map, and the <code>BlochGroup</code> as a quotient by the five-term relation — and states the main theorems: multiplicativity of the period pairing (<a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a>), the Borel rank formula (<a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a>(i)), and well-definedness of the Bloch–Wigner regulator (<a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a>). Statements provable from the elementary scaffolding are proved; the deep theorems (Suslin’s isomorphism, Borel’s covolume) are recorded as <code>theorem</code> statements with <code>sorry</code> and a comment naming the paper result, in the honest spirit of the S/H/P discipline.</p>
+<h1 data-number="9" id="sec:conclusion"><span class="header-section-number">9</span> Conclusion</h1>
+<p>We built the arrow the ladder was missing. Rungs I–IV assemble a pre-numerical machine: a disciplined domain of ratios, the transcendental functions on it, the motive behind those functions, and the coalgebraic law that anatomizes the motive. Rung V turns the crank. The period pairing <span class="math inline">\(\mathrm{per}(\Pi)=\int_\Gamma\omega\)</span> pairs de Rham form against Betti cycle to produce a number, and <a href="#thm:mult" data-reference-type="ref+Label" data-reference="thm:mult">4</a> shows this pairing is a ring homomorphism compatible with amplitude factorization. The regulator map <span class="math inline">\(r_\alpha\)</span> packages the pairing <span class="math inline">\(K\)</span>-theoretically; Borel’s theorem (<a href="#thm:borel" data-reference-type="ref+Label" data-reference="thm:borel">11</a>) ties its output lattice to Dedekind zeta values, and Beilinson’s conjecture (<a href="#conj:beilinson" data-reference-type="ref+Label" data-reference="conj:beilinson">14</a>) is the general <span class="math inline">\(L\)</span>-value template. The showcase is the Bloch–Wigner regulator (<a href="#thm:bwreg" data-reference-type="ref+Label" data-reference="thm:bwreg">20</a>): the dilogarithm five-term relation of Rung II, re-read as a vanishing cobracket in Rung IV, is exactly what makes a <span class="math inline">\(K_3\)</span>-class map consistently to a single real number — and that number is Catalan’s constant, or a hyperbolic volume, or a zeta value. The emergent property is the passage from motivic object to measurable number; and because the number re-enters Rung I’s <span class="math inline">\(F^\times\)</span>, the ladder closes into a loop. Measurement, in this library, is the evaluation of the primitives that survive the decomposition law.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>M. Kontsevich, D. Zagier, “Periods,” in <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, 2001, pp. 771–808.</p>
+<p>A. B. Goncharov, “Regulators,” in <em>Handbook of <span class="math inline">\(K\)</span>-theory</em>, Vol. 1–2, Springer, 2005, pp. 295–349; arXiv:math/0407308.</p>
+<p>A. Borel, “Cohomologie de <span class="math inline">\(\mathrm{SL}_n\)</span> et valeurs de fonctions zêta aux points entiers,” <em>Ann. Sc. Norm. Super. Pisa Cl. Sci.</em> (4) <strong>4</strong> (1977), 613–636.</p>
+<p>S. Bloch, <em>Higher Regulators, Algebraic <span class="math inline">\(K\)</span>-Theory, and Zeta Functions of Elliptic Curves</em> (1978 Irvine lectures), CRM Monograph Series <strong>11</strong>, American Mathematical Society, 2000.</p>
+<p>H. Esnault, E. Viehweg, “Deligne–Beilinson cohomology,” in <em>Beilinson’s Conjectures on Special Values of <span class="math inline">\(L\)</span>-Functions</em>, Perspectives in Mathematics <strong>4</strong>, Academic Press, 1988, pp. 43–91.</p>
+<p>J. Nekovář, “Beilinson’s conjectures,” in <em>Motives</em> (Seattle, WA, 1991), Proc. Sympos. Pure Math. <strong>55</strong>, Part 1, American Mathematical Society, 1994, pp. 537–570.</p>
+<p>A. A. Beilinson, “Higher regulators and values of <span class="math inline">\(L\)</span>-functions,” <em>J. Soviet Math.</em> <strong>30</strong> (1985), 2036–2070.</p>
+<p>D. Zagier, “Polylogarithms, Dedekind zeta functions, and the algebraic <span class="math inline">\(K\)</span>-theory of fields,” in <em>Arithmetic Algebraic Geometry</em>, Progress in Mathematics <strong>89</strong>, Birkhäuser, 1991, pp. 391–430.</p>
+<p>D. Zagier, “The Bloch–Wigner–Ramakrishnan polylogarithm function,” <em>Math. Ann.</em> <strong>286</strong> (1990), 613–624.</p>
+<p>D. Zagier, “The Dilogarithm Function,” in <em>Frontiers in Number Theory, Physics, and Geometry II</em>, Springer, 2007, pp. 3–65.</p>
+<p>A. A. Suslin, “<span class="math inline">\(K_3\)</span> of a field, and the Bloch group,” <em>Proc. Steklov Inst. Math.</em> <strong>183</strong> (1991), 217–239 (Russian original 1990).</p>
+<p>P. Deligne, A. B. Goncharov, “Groupes fondamentaux motiviques de Tate mixte,” <em>Ann. Sci. École Norm. Sup.</em> <strong>38</strong> (2005), 1–56; arXiv:math/0302267.</p>
+<p>S. Bloch, I. Kriz, “Mixed Tate Motives,” <em>Ann. of Math.</em> <strong>140</strong> (1994), 557–605.</p>
+<p>A. B. Goncharov, “Multiple polylogarithms and mixed Tate motives,” arXiv:math/0103059 (2001).</p>
+<p>F. Brown, “Feynman amplitudes, coaction principle, and cosmic Galois group,” <em>Commun. Number Theory Phys.</em> <strong>11</strong> (2017), 453–556; arXiv:1512.06409.</p>
+<p>A. Besser, “Syntomic regulators and <span class="math inline">\(p\)</span>-adic integration I: rigid syntomic regulators,” <em>Israel J. Math.</em> <strong>120</strong> (2000), 291–334.</p>
+<p>J. Neukirch, <em>Algebraic Number Theory</em>, Grundlehren der mathematischen Wissenschaften <strong>322</strong>, Springer, 1999.</p>
+<p>A. Kupers, D. Rudenko, I. Sierra, “The Goncharov Lie coalgebra of a field,” arXiv:2606.23863 (2026).</p>
+</div>

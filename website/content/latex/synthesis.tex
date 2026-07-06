@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+
+% ============================================================
+%  Synthesis: Measurement as the Closure of the Ladder
+%  Recomposing Parts I--V of the modular library
+%  Mathematics <-> Physical Representation
+%  arXiv category: math.NT
+% ============================================================
+
+% ---- Core math ----
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---- Page layout ----
+\usepackage[margin=1in]{geometry}
+\emergencystretch=3em % absorb minor overfull boxes from long inline math
+\hbadness=10000        % narrow table cells produce only cosmetic underfull boxes
+\vbadness=10000
+
+% ---- Diagrams ----
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ---- Graphics + colour ----
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% ---- Tables ----
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% ---- References (hyperref then cleveref, cleveref last) ----
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  bookmarksnumbered=true,
+  pdftitle={Measurement as the Closure of the Ladder},
+  pdfauthor={Matthew Long}
+}
+\usepackage{cleveref}
+
+% ---- Theorem environments ----
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+% ---- Operators ----
+\DeclareMathOperator{\Real}{Real}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Mot}{Mot}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Homop}{Hom}
+\DeclareMathOperator{\Autop}{Aut}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\dep}{dep}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Conf}{Conf}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\imag}{Im}
+\newcommand{\Kind}{K^{\mathrm{ind}}}
+
+% ---- Shorthands ----
+\newcommand{\F}{F}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Fx}{F^{\times}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Hbar}{\overline{\mathcal{H}}}
+\newcommand{\LG}{\mathcal{L}_{G}}
+\newcommand{\Lc}{\mathcal{L}}
+\newcommand{\Am}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Amp}{\mathcal{A}}
+\newcommand{\Bl}{B}
+\newcommand{\preBl}{B_{2}}
+\newcommand{\Dbw}{D}
+\newcommand{\MTM}{\mathrm{MTM}}
+\newcommand{\cop}{\Delta}
+\newcommand{\rcop}{\Delta'}
+\newcommand{\cobr}{\delta}
+\newcommand{\Mzn}{\mathcal{M}_{0,n}}
+\newcommand{\Mzf}{\mathcal{M}_{0,4}}
+\newcommand{\pimot}{\pi_1^{\mathrm{mot}}}
+\newcommand{\Perring}{\mathcal{P}}
+\newcommand{\Rog}{L}
+
+% ---- S/H/P status tags (identical in text and math mode) ----
+\newcommand{\Slab}{\ensuremath{\mathsf{S}}}
+\newcommand{\Hlab}{\ensuremath{\mathsf{H}}}
+\newcommand{\Plab}{\ensuremath{\mathsf{P}}}
+\newcommand{\SHlab}{\ensuremath{\mathsf{S/H}}}
+\newcommand{\HPlab}{\ensuremath{\mathsf{H/P}}}
+
+% ---- GrokRxiv sidebar (page 1 only, native kernel hook) ----
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.synthesis\quad
+       [\,math.NT\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\bfseries Measurement as the Closure of the Ladder:\\
+A Synthesis of the Modular Library\\
+\emph{Mathematics $\leftrightarrow$ Physical Representation}}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{05 July 2026}
+

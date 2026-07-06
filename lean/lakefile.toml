@@ -1,0 +1,5 @@
+name = "MathPhysRep"
+defaultTargets = ["MathPhysRep"]
+
+[[lean_lib]]
+name = "MathPhysRep"

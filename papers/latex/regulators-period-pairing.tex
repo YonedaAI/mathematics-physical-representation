@@ -1,0 +1,1161 @@
+\documentclass[12pt]{article}
+
+% ===== Core math =====
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+% ===== Diagrams =====
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+% ===== References =====
+\usepackage{hyperref}
+\usepackage{cleveref}
+% ===== Graphics / layout =====
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+% ===== GrokRxiv sidebar =====
+% The page-1 DOI sidebar below is placed via the modern LaTeX kernel hook
+% `shipout/background`, avoiding the legacy `everypage` package.
+\usepackage{xcolor}
+% ===== Misc =====
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+% Ragged-right fixed-width column type for wrapping tables (avoids overfull
+% boxes and hyphenation overruns in the dictionary tables).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Regulators and the Period Pairing: From Motivic Object to Measurable Number},
+  pdfauthor={Matthew Long}
+}
+
+% ===== Theorem environments =====
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ===== Status-box environment (S/H/P epistemic labels) =====
+\newmdenv[
+  linecolor=gray!55,
+  backgroundcolor=gray!7,
+  linewidth=0.6pt,
+  skipabove=8pt,
+  skipbelow=8pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt
+]{statusbox}
+
+% ===== Notation macros =====
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\newcommand{\Mot}{\mathrm{Mot}}
+\newcommand{\Real}{\mathrm{Real}}
+\newcommand{\Obs}{\mathrm{Obs}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\Am}{\mathcal{A}}
+\newcommand{\Amm}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\LG}{\mathcal{L}_{G}}
+\newcommand{\Bl}{\mathcal{B}}
+\newcommand{\Dom}{\mathsf{Dom}}
+\newcommand{\Math}{\mathsf{Math}}
+\newcommand{\Phys}{\mathsf{Phys}}
+\newcommand{\Betti}{\mathrm{B}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\etale}{\text{\'et}}
+\newcommand{\Li}{\mathrm{Li}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\dep}{\mathrm{dep}}
+\newcommand{\coA}{\Delta}
+\newcommand{\cobr}{\delta}
+\newcommand{\Prim}{\mathrm{Prim}}
+\newcommand{\Zmot}{\mathcal{H}}
+\newcommand{\Kthy}{K}
+\newcommand{\HD}{H_{\mathcal{D}}}
+\newcommand{\MTM}{\mathrm{MTM}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Nbb}{\mathbb{N}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\Discop}{Disc}
+\DeclareMathOperator{\imag}{Im}
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\vol}{vol}
+% Status labels rendered so they are identical in text and math mode.
+\newcommand{\Slab}{\ensuremath{\mathsf{S}}}
+\newcommand{\Hlab}{\ensuremath{\mathsf{H}}}
+\newcommand{\Plab}{\ensuremath{\mathsf{P}}}
+
+% ===== GrokRxiv DOI sidebar =====
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.regulators-period-pairing\quad
+       [\,math.NT\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\bfseries Regulators and the Period Pairing:\\ From Motivic Object to Measurable Number\\[4pt]
+\large Part V of \emph{Mathematics $\leftrightarrow$ Physical Representation:\\ A Modular Library}}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{5 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is Part V, the final constructive rung, of the modular library \emph{Mathematics $\leftrightarrow$ Physical Representation}, whose governing thesis is that a Goncharov-style Lie coalgebra is a \emph{bookkeeping system} for how physical observables decompose into irreducible informational constituents, and that a physical number is the \emph{realization} of a pre-numerical motivic object along the pipeline $\text{observable}=\per(\text{motive})$. Rungs I--IV built, in turn, the disciplined domain of observable ratios ($F^\times$), the transcendental functions valued on it ($\Li_n$, iterated integrals), the pre-numerical object behind those functions (the motive), and the coalgebraic decomposition law that anatomizes it (the coproduct $\coA$ and cobracket $\cobr$ on the Goncharov Lie coalgebra $\LG(F)$). What has been missing is the arrow that actually \emph{evaluates} the structure: the map that turns a motivic object into the single real number an experimentalist could compare to data. This paper supplies it. We formalize the \emph{period datum} $\Pi=(X,D,\omega,\Gamma)$ and the \emph{period pairing} $\per(\Pi)=\int_\Gamma\omega$, and we introduce the \emph{regulator map} $r_\alpha\colon \Kthy_\bullet(X)\otimes\Qbb\to \HD^\bullet(X,\Qbb(n))$ from algebraic $K$-theory to Deligne--Beilinson cohomology. We prove (T1) multiplicativity and additivity of the period pairing, licensing $\Am=\per(\Amm)$ as a ring homomorphism compatible with amplitude factorization; (T2) Borel's rank-and-covolume theorem tying the regulator lattice to Dedekind $\zeta$-values; and we state (T3) Beilinson's conjecture as the general $L$-value template. The centrepiece is a fully worked derivation, carried the whole way from the dilogarithm five-term relation of Rung II, of the \emph{Bloch--Wigner regulator} $r\colon \Kthy_3^{\mathrm{ind}}(F)\to \Bl(F)\otimes\Qbb\xrightarrow{D}\Rbb$: we show its very well-definedness \emph{is} the vanishing, in $\LG(F)$, of the cobracket combination $\sum(-1)^i D([\cdots])$, and we exhibit the concrete number the machine outputs ($D(i)$ equals Catalan's constant; $D(e^{i\pi/3})$ is the volume of the regular ideal tetrahedron). Throughout we retain the S/H/P epistemic-status discipline of the series, name the emergent property added by this rung --- the passage from motive to measurable real number --- and show how the regulator's output re-enters Rung~I's domain $F^\times$, closing the ladder into a loop. A compiling Haskell formalization and a Lean sketch of the period/regulator/Bloch-group types accompany the theory.
+\end{abstract}
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The modular ladder and where Part V sits}
+\label{subsec:ladder}
+
+The library \emph{Mathematics $\leftrightarrow$ Physical Representation} formalizes a single
+thesis:
+\begin{quote}
+A Goncharov-style Lie coalgebra is not merely a formal algebraic object; it is a
+\emph{bookkeeping system} for how physical quantities break apart into irreducible
+informational constituents.
+\end{quote}
+A physical observable --- a scattering amplitude, a Feynman period, an entropy, a
+special value of an $L$-function --- is treated as the \emph{numerical realization} of a
+deeper, pre-numerical, structured object (a \emph{motive}), and the question ``what is
+this observable made of?'' is answered not by further computation but by a
+\emph{coalgebraic decomposition law}. The library is deliberately \emph{modular}: rather
+than positing a single universal functor from all of mathematics to all of physics, it
+builds a ladder of domain-indexed rungs, each defensible on its own, each composing with
+its neighbour to add one emergent structural property that the level below cannot
+express.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c L{0.30\textwidth} L{0.46\textwidth}@{}}
+\toprule
+\textbf{Rung} & \textbf{New structure} & \textbf{Emergent property} \\
+\midrule
+I & $F$, $F^\times$, cross-ratios, $M_{0,n}$ & disciplined domain of observable values \\
+II & $\Li_n$, iterated integrals, symbol & transcendental depth $=$ loop order \\
+III & motives $\Mot(X)$, realizations, comparison iso.\ & the pre-numerical object behind measurement \\
+IV & $\coA$, $\cobr$, Goncharov Lie coalgebra $\LG(F)$ & the decomposition law of observables \\
+\textbf{V} & \textbf{regulators, period pairing} $\per(\Pi)=\int_\Gamma\omega$ & \textbf{passage from motive to measurable number} \\
+Synth.\ & recomposition $\text{observable}=\per(\text{motive})$ & measurement as closure of the ladder \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rungs I--IV assemble an elaborate pre-numerical machine but never turn its crank. Rung~I
+supplies the raw ratios $F^\times$; Rung~II supplies the special functions $\Li_n$ valued
+on Rung~I's domain; Rung~III recognizes the specific transcendental numbers of Rung~II as
+\emph{periods} of one geometric-arithmetic object; Rung~IV endows that object with a
+coproduct $\coA$ and cobracket $\cobr$ that expose its primitive pieces. At the end of
+Rung~IV we possess a fully anatomized \emph{motivic amplitude object} $\Amm$ --- but $\Amm$
+is not a number. \emph{This paper builds the arrow that makes it one.}
+
+\subsection{The emergent property added by Part V}
+\label{subsec:emergent}
+
+The structure introduced by this rung is the pair
+\begin{equation}
+\label{eq:masterV}
+\boxed{\;
+\per(\Pi)=\int_\Gamma\omega,\qquad
+\Pi=(X,D,\omega,\Gamma),
+\qquad
+r_\alpha\colon \Kthy_\bullet(X)\otimes\Qbb\longrightarrow \HD^\bullet(X,\Qbb(n)).
+\;}
+\end{equation}
+The first is the \emph{period pairing}: a differential form $\omega$ (de Rham data, the
+integrand) paired against an integration cycle $\Gamma$ (Betti data, the domain of
+accumulation) produces a complex number. The second is the \emph{regulator map}: a map
+from the algebraic $K$-theory (equivalently, motivic cohomology) of a variety to a
+realization cohomology carrying real-analytic data, whose composite with a period pairing
+extracts genuine real numbers --- the numbers appearing in Borel's theorem and the
+Beilinson conjectures.
+
+The emergent property is exactly what its name says: \textbf{the passage from a motivic
+object to a measurable real number}. Rung~IV could decompose an amplitude into its
+primitive constituents but produced no number; Rung~V evaluates the constituents against
+a concrete cycle and returns the number. Crucially, that number is \emph{itself} an
+element of Rung~I's domain $F^\times$ (a scale, a ratio, a measured invariant), so the
+ladder does not terminate at measurement --- it \emph{closes into a loop}, re-entering its
+own ground floor. This loop closure is the subject of the synthesis rung; here we prove
+the arrow that makes it possible.
+
+\subsection{The epistemic-status discipline}
+\label{subsec:status}
+
+Following the whole series, we tag every dictionary entry and every claim with one of
+three epistemic-status labels, and we regard these labels as \emph{part of the
+formalism}, not as decoration. They are the series' core honesty device: a chain of
+translations is only as reliable as its weakest link.
+
+\begin{statusbox}
+\centering
+\begin{tabular}{@{}c L{0.42\textwidth} L{0.38\textwidth}@{}}
+\toprule
+\textbf{Label} & \textbf{Meaning} & \textbf{Canonical example} \\
+\midrule
+\Slab{} & standard use in mathematics or mathematical physics & the Borel regulator; the Bloch--Wigner function on $\Bl(F)$ \\
+\Hlab{} & strong heuristic representation-dictionary entry & regulator as ``measurement/numerical extraction'' \\
+\Plab{} & speculative philosophical ontology & physical reality as the realization layer of motivic information \\
+\bottomrule
+\end{tabular}
+\end{statusbox}
+
+\noindent
+Composite labels \Slab/\Hlab{} and \Hlab/\Plab{} occur where an entry is standard as pure
+mathematics but heuristic or speculative in its \emph{physical} reading. We adopt the
+following rule verbatim.
+
+\begin{statusbox}
+\noindent\textbf{Rule of composition (status monotonicity).} If two representation
+entries or theorems compose, the status of the composite is the minimum under the order
+$\Slab<\Hlab<\Plab$. A \Plab-labelled step cannot be upgraded to \Slab{} merely by
+composing it with otherwise-rigorous results.
+\end{statusbox}
+
+\subsection{Summary of results}
+\label{subsec:summary}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \Cref{sec:dictionary} reproduces the master Math$\to$Physics dictionary of the
+series verbatim, together with the regulator-specific refinement of it, each entry
+carrying its S/H/P label.
+\item \Cref{sec:periods} formalizes the period datum $\Pi=(X,D,\omega,\Gamma)$ and the
+period map, identifies periods as matrix entries of the comparison isomorphism, and
+proves \textbf{\Cref{thm:mult}} (multiplicativity and additivity of the period pairing),
+with \textbf{\Cref{cor:factor}} showing periods respect factorized amplitudes. This is
+the rigorous backbone licensing the master formula $\Am=\per(\Amm)$.
+\item \Cref{sec:regulators} defines Deligne--Beilinson cohomology and the general
+regulator map, proves \textbf{\Cref{thm:borel}} (Borel's rank/covolume theorem relating
+the regulator lattice to Dedekind $\zeta$-values), and states
+\textbf{\Cref{conj:beilinson}} (Beilinson's conjecture) as the general $L$-value
+template.
+\item \Cref{sec:dilog} is the payoff: the dilogarithm five-term relation of Rung~II is
+carried all the way to the \textbf{Bloch--Wigner regulator}
+$r\colon \Kthy_3^{\mathrm{ind}}(F)\to\Bl(F)\otimes\Qbb\xrightarrow{D}\Rbb$
+(\textbf{\Cref{thm:bwreg}}), whose well-definedness \emph{is} the vanishing of a cobracket
+combination in $\LG(F)$. We compute concrete numbers.
+\item \Cref{sec:physics} tabulates the physical interpretation; \Cref{sec:discussion}
+collects limitations, open problems, the novel cut-versus-regulator comparison, and the
+loop closure toward synthesis; \Cref{sec:formal} describes the accompanying Haskell and
+Lean formalizations.
+\end{itemize}
+
+% =====================================================================
+\section{The Math \texorpdfstring{$\to$}{->} Physics Dictionary}
+\label{sec:dictionary}
+
+Every paper in the series reproduces, verbatim, the seed dictionary as its opening
+translation table; each rung then refines it in its own direction. We reproduce the seed
+table first, then the regulator-specific refinement.
+
+\subsection{The seed dictionary (reproduced verbatim)}
+
+\begin{center}
+\small
+\begin{longtable}{@{}L{0.44\textwidth} L{0.44\textwidth}@{}}
+\toprule
+\textbf{Mathematics} & \textbf{Physical representation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mathematics} & \textbf{Physical representation} \\
+\midrule
+\endhead
+Field $F$ & Kinematic/coordinate domain of possible values \\
+Element of $F^\times$ & Ratio, cross-ratio, scale, observable parameter \\
+Polylogarithm $\Li_n(x)$ & Iterated propagation / layered amplitude contribution \\
+Period & Measurable physical number obtained from geometry \\
+Motive & Pre-numerical informational object behind the measurement \\
+Lie algebra & Infinitesimal symmetry / generator structure \\
+Lie coalgebra & Decomposition law of observables \\
+Cobracket $\cobr$ & Factorization channel, cut, boundary, or information split \\
+Weight grading & Complexity depth / loop order / transcendental depth \\
+Primitive element & Irreducible informational unit \\
+Coproduct & Full hierarchical decomposition \\
+Regulator map & Passage from motivic object to physical real number \\
+Hodge/de Rham realization & Analytic form seen by calculation \\
+Betti realization & Topological/path/integration-cycle form \\
+Period pairing & Physical observable as pairing of form and cycle \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\noindent
+The central slogans that recur across the series:
+\begin{center}
+\footnotesize\ttfamily
+\begin{tabular}{@{}l@{}}
+observable = realization(motivic information)\\
+coalgebra = grammar of physical decomposition\\
+Physics observes numerical shadows of deeper motivic structures.\\
+Physical reality is the realization layer of structured mathematical info.
+\end{tabular}
+\end{center}
+
+The two dictionary entries that this paper makes precise are highlighted:
+\emph{Regulator map} $\leftrightarrow$ \emph{passage from motivic object to physical real
+number}, and \emph{Period pairing} $\leftrightarrow$ \emph{physical observable as pairing
+of form and cycle}. Everything below is an elaboration of these two lines.
+
+\subsection{The regulator-specific refinement}
+\label{subsec:refine}
+
+\begin{center}
+\small
+\begin{longtable}{@{}L{0.215\textwidth} L{0.235\textwidth} L{0.25\textwidth} c@{}}
+\toprule
+\textbf{Mathematics} & \textbf{Phys.\ representation} & \textbf{Semantic meaning} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mathematics} & \textbf{Phys.\ representation} & \textbf{Semantic meaning} & \textbf{Status} \\
+\midrule
+\endhead
+Period pairing $\int_\Gamma\omega$ & Observable amplitude contribution & Pairing of form and integration cycle & \Slab \\
+Differential form $\omega$ & Integrand / local observable density & What is being accumulated & \Slab \\
+Cycle $\Gamma$ & Integration domain, path, history class & Where physical accumulation occurs & \Slab \\
+Regulator map $r_\alpha$ & Motive to analytic number & Measurement / numerical extraction & \Slab/\Hlab \\
+Period ring $\mathcal{P}$ & Physically reachable transcendental constants & Numbers a calculation could produce & \Slab/\Hlab \\
+Beilinson conjecture & Special $L$-value $\leftrightarrow$ regulator determinant & Arithmetic $\leftrightarrow$ analytic bridge & \Hlab\ (gen.)\ / \Slab\ (proven) \\
+Borel regulator & Archimedean measurement of a $K$-class & Lattice covolume becoming a real number & \Slab \\
+Bloch--Wigner regulator & Weight-2 period pairing via $D(z)$ & Worked passage motive $\to$ number & \Slab \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% =====================================================================
+\section{The Period Pairing}
+\label{sec:periods}
+
+\subsection{Master formulas and notation}
+\label{subsec:master}
+
+We fix the shared notation of the series. $F$ is a field, typically a number field or a
+field of kinematic invariants; $F^\times$ its multiplicative group. A variety $X$ is
+smooth over $F\subset\Cbb$; $D\subset X$ is a (reduced) normal-crossings divisor; $\omega$
+is an algebraic differential form on $X\setminus D$; $\Gamma$ is a relative homology cycle
+of complementary dimension. $\Amm$ denotes a motivic amplitude object living in a
+connected graded Hopf algebra $\Zmot=\bigoplus_{n\ge0}\Zmot_n$ of motivic periods, with
+$\per(\Amm)=\Am$ its numerical realization. $\LG(F)=\bigoplus_{n\ge1}\LG(F)_n$ is the
+Goncharov Lie coalgebra of primitives, graded by weight $n$, with cobracket
+$\cobr\colon\LG(F)_n\to\bigoplus_{p+q=n}\LG(F)_p\wedge\LG(F)_q$. The master formulas of the
+series are
+\begin{align}
+\Am &= \per(\Amm), &
+\coA(\Amm) &= \sum_i \Amm_{i,1}\otimes\Amm_{i,2}, &
+\cobr&\colon\Lie\to\Lambda^2\Lie, \label{eq:master1}\\
+\per(\Pi) &= \int_\Gamma\omega, & \Pi&=(X,D,\omega,\Gamma), &
+r_\alpha&\colon \Kthy_\bullet(X)\otimes\Qbb\to\HD^\bullet(X,\Qbb(n)). \label{eq:master2}
+\end{align}
+The cobracket $\cobr$ is the antisymmetrization of the reduced coproduct
+$\coA'(x):=\coA(x)-x\otimes1-1\otimes x$, landing in $\Lambda^2\Lie$ rather than
+$\Lie\otimes\Lie$. This paper is about the second line \eqref{eq:master2}: the two arrows
+--- period pairing and regulator --- that produce numbers.
+
+\subsection{Period data and the period map}
+\label{subsec:perdatum}
+
+\begin{definition}[Period datum; period map, status \Slab]
+\label{def:perdatum}
+A \emph{period datum} is a quadruple $\Pi=(X,D,\omega,\Gamma)$ in which $X$ is a smooth
+$F$-variety of dimension $d$, $D\subset X$ a normal-crossings divisor, $\omega\in
+\Omega^k_{X\setminus D}(X\setminus D)$ a closed algebraic $k$-form, and
+$\Gamma\in H_k\big(X(\Cbb),D(\Cbb);\Qbb\big)$ a relative singular cycle of dimension $k$.
+Its \emph{period} is the complex number
+\begin{equation}
+\per(\Pi)=\int_\Gamma\omega\in\Cbb.
+\end{equation}
+A complex number is a \emph{period} (in the sense of Kontsevich--Zagier) if it is the
+period of some datum with $X,D,\omega,\Gamma$ all defined over $\ol\Qbb$. The set of all
+periods forms a $\Qbb$-algebra $\mathcal P$, the \emph{Kontsevich--Zagier period ring},
+which contains $\ol\Qbb$, $\log 2$, $\pi$, $\zeta(3)$, and the amplitude constants of
+perturbative quantum field theory.
+\end{definition}
+
+\begin{remark}[Periods as matrix entries of the comparison isomorphism, status \Slab]
+The number $\per(\Pi)$ is exactly a matrix entry of the comparison isomorphism
+$\mathrm{comp}\colon H^k_{\dR}(X\setminus D/F)\otimes_F\Cbb\xrightarrow{\sim}
+H^k_{\Betti}(X\setminus D,\Cbb)$ of the motive $M=H^k(X\setminus D)$ (equivalently, of the
+relative motive $H^k(X,D)$): $\omega$ names a class in the de Rham side, $\Gamma$ names a
+class in the Betti dual, and $\int_\Gamma\omega=\langle \mathrm{comp}(\omega),\Gamma\rangle$
+is the pairing of the two. This is the precise sense in which a period is the \emph{single
+number} extracted from the two-sided motivic object of Rung~III: de Rham (the form the
+calculation sees) paired against Betti (the cycle the integration runs over).
+\end{remark}
+
+\begin{example}[The logarithm as a Kummer period, status \Slab]
+\label{ex:kummer}
+Let $X=\Gm=\Pbb^1\setminus\{0,\infty\}$, and take the relative cycle $\Gamma=[1,x]$ (a path
+from $1$ to $x\in F^\times$) with $\omega=dt/t$. Then
+\begin{equation}
+\per(\Pi)=\int_1^x\frac{dt}{t}=\log x.
+\end{equation}
+The underlying motive is the \emph{Kummer motive} $M=H_1(\Gm,\{1,x\})$ (the relative
+homology; equivalently the Tate twist $H^1(\Gm,\{1,x\})(1)$, since $H^1(\Gm)=\Qbb(-1)$),
+a nonsplit extension of $\Qbb(0)$ by $\Qbb(1)$, classified by
+$\Ext^1_{\MTM(F)}(\Qbb(0),\Qbb(1))\cong F^\times\otimes\Qbb$. Thus the weight-one primitive
+attached to $x$ has period $\log x$: \emph{the raw ratios $F^\times$ of Rung~I are literally
+the periods of the weight-one layer of the whole edifice.} In the functional-essence
+reading (status \Hlab), $\log x$ is a numerical shadow of the Kummer motive, and the
+Kummer motive is the pre-numerical source common to every way of presenting $\log x$.
+\end{example}
+
+\subsection{Multiplicativity of the period pairing}
+\label{subsec:mult}
+
+The following is the rigorous backbone that licenses treating $\per$ as a ring
+homomorphism --- i.e.\ that licenses the master formula $\Am=\per(\Amm)$ to interact
+correctly with amplitude factorization.
+
+\begin{theorem}[Additivity and multiplicativity of the period pairing, status \Slab]
+\label{thm:mult}
+Let $\Pi_1=(X_1,D_1,\omega_1,\Gamma_1)$ and $\Pi_2=(X_2,D_2,\omega_2,\Gamma_2)$ be period
+data.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \textup{(Additivity / bilinearity.)} $\per$ is $\Qbb$-bilinear in the pair
+$(\omega,\Gamma)$: for $a,b\in\Qbb$,
+$\int_{a\Gamma+b\Gamma'}\omega=a\int_\Gamma\omega+b\int_{\Gamma'}\omega$ and
+$\int_\Gamma(a\omega+b\omega')=a\int_\Gamma\omega+b\int_\Gamma\omega'$. In particular, for
+data sharing $(X,D,\omega)$ with disjoint cycles,
+$\per(\Pi_1\sqcup\Pi_2)=\per(\Pi_1)+\per(\Pi_2)$.
+\item \textup{(Multiplicativity.)} Define the product period datum
+\begin{equation}
+\Pi_1\otimes\Pi_2:=\big(X_1\times X_2,\ D_1\times X_2\cup X_1\times D_2,\
+p_1^*\omega_1\wedge p_2^*\omega_2,\ \Gamma_1\times\Gamma_2\big),
+\end{equation}
+where $p_j$ is the projection to $X_j$. Then
+\begin{equation}
+\per(\Pi_1\otimes\Pi_2)=\per(\Pi_1)\cdot\per(\Pi_2).
+\end{equation}
+\end{enumerate}
+Consequently the period ring $\mathcal P$ is closed under addition and multiplication,
+with the product realized by the product datum.
+\end{theorem}
+
+\begin{proof}
+(i) Integration of a fixed form over a chain is $\Qbb$-linear in the chain by definition of
+the integral against a singular chain, and integration of a form over a fixed chain is
+$\Qbb$-linear in the form by linearity of the integrand; disjointness of cycles gives
+$\int_{\Gamma_1\sqcup\Gamma_2}\omega=\int_{\Gamma_1}\omega+\int_{\Gamma_2}\omega$.
+
+(ii) Write $\omega_1\wedge\omega_2:=p_1^*\omega_1\wedge p_2^*\omega_2$, a form on
+$(X_1\setminus D_1)\times(X_2\setminus D_2)$ of degree $k_1+k_2=\dim(\Gamma_1\times\Gamma_2)$.
+The product cycle $\Gamma_1\times\Gamma_2$ has complementary dimension in the product, and
+by Fubini's theorem for the product of chains,
+\begin{equation}
+\int_{\Gamma_1\times\Gamma_2} p_1^*\omega_1\wedge p_2^*\omega_2
+=\Big(\int_{\Gamma_1}\omega_1\Big)\Big(\int_{\Gamma_2}\omega_2\Big).
+\end{equation}
+This is the analytic incarnation of the K\"unneth decomposition
+$H^\bullet(X_1\times X_2)\cong H^\bullet(X_1)\otimes H^\bullet(X_2)$ at the level of the
+comparison isomorphism: the period matrix of a tensor product of motives is the Kronecker
+product of the two period matrices, so the $(\Gamma_1\times\Gamma_2,\omega_1\wedge\omega_2)$
+entry is the product of the $(\Gamma_i,\omega_i)$ entries.
+\end{proof}
+
+\begin{remark}[What is and is not asserted]
+The nontrivial content of \Cref{thm:mult} is not the formal bilinearity of an integral;
+it is that the period ring $\mathcal P$ --- the \emph{image} of $\per$ --- is closed under
+multiplication \emph{with the product realized by an explicit product period datum}. This
+is what makes $\per$ a ring homomorphism rather than merely a linear functional, and it is
+what allows the motivic side (a Hopf algebra with a compatible product) and the numerical
+side (the ring $\mathcal P$) to be compared as \emph{ring} objects.
+\end{remark}
+
+\begin{corollary}[Periods respect factorized amplitudes, status \Slab]
+\label{cor:factor}
+Suppose a physical amplitude $\Am$ factorizes as $\Am=\Am_1\cdot\Am_2$, each factor
+$\Am_i$ realized by a period datum $\Pi_i$, and suppose the joint amplitude is realized by
+$\Pi_1\otimes\Pi_2$. Then the motivic identity $\Amm=\Amm_1\otimes\Amm_2$ realizes
+$\Am=\per(\Amm)$ compatibly with the factorization:
+\begin{equation}
+\per(\Amm_1\otimes\Amm_2)=\per(\Amm_1)\per(\Amm_2)=\Am_1\Am_2=\Am.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:mult}(ii).
+\end{proof}
+
+\noindent
+\Cref{cor:factor} is the period-pairing counterpart of Rung~IV's discontinuity principle
+(the cobracket $\cobr$ predicts how an amplitude splits across a cut). Where Rung~IV's
+$\cobr$ decomposes the amplitude on the \emph{motivic} side, \Cref{cor:factor} shows the
+\emph{numerical} side respects the same factorization: the master formula
+$\Am=\per(\Amm)$ is consistent with amplitude factorization at any kinematic channel where
+the underlying geometry degenerates to a product.
+
+\begin{example}[Two familiar periods, status \Slab]
+\label{ex:pizeta}
+Two archetypes worth naming explicitly, because they are the constants a physicist meets
+first. (a) $\pi=\int_{\{x^2+y^2\le1\}}dx\,dy$ is a period: $X=\mathbb A^2$, no poles, and
+$\Gamma$ the real disc; equivalently $2\pi i=\int_{|t|=1}dt/t$ is the period of the Tate
+motive $\Qbb(1)$. (b) $\zeta(3)=\int_{0<t_1<t_2<t_3<1}\frac{dt_1}{t_1}\frac{dt_2}{t_2}
+\frac{dt_3}{1-t_3}$ is a period of $\pi_1^{\mathrm{mot}}(\Pbb^1\setminus\{0,1,\infty\})$.
+Both are elements of $\mathcal P$; both are (conjecturally) irrational realizations of
+pre-numerical Tate/mixed-Tate objects. They are the ``numbers a calculation could in
+principle produce'' of the dictionary --- status \Slab/\Hlab.
+\end{example}
+
+% =====================================================================
+\section{Regulator Maps}
+\label{sec:regulators}
+
+The period pairing evaluates a \emph{single} motivic object against a \emph{single} cycle.
+The regulator map is the systematic, $K$-theoretic packaging of this operation: it takes
+the whole motivic cohomology of a variety and maps it to a real-analytic target,
+producing not one number but a lattice of them, whose covolume is the arithmetic invariant
+of interest.
+
+\subsection{Motivic cohomology and algebraic \texorpdfstring{$K$}{K}-theory}
+\label{subsec:ktheory}
+
+For a smooth variety $X/F$, Quillen's algebraic $K$-groups $\Kthy_m(X)$ carry a
+$\gamma$-filtration whose graded pieces $\Kthy_m(X)^{(n)}\otimes\Qbb$ are identified with
+motivic cohomology $H^{2n-m}_{\mathcal M}(X,\Qbb(n))$. For $X=\operatorname{Spec}F$ with $F$
+a number field, the relevant groups are governed by Borel's computation of the ranks of
+$\Kthy_m(F)$; the weight-$n$ part
+$\Kthy_{2n-1}(F)^{(n)}\otimes\Qbb\cong H^1_{\mathcal M}(F,\Qbb(n))$ is the source of the
+regulator of interest to us. In the dictionary, a class in $H^1_{\mathcal M}(F,\Qbb(n))$
+is a pre-numerical motivic object (status \Slab/\Hlab); the regulator is the arrow that
+makes it a number.
+
+\subsection{Deligne--Beilinson cohomology}
+\label{subsec:deligne}
+
+\begin{definition}[Deligne--Beilinson cohomology, status \Slab]
+\label{def:deligne}
+For a smooth projective variety $X/\Cbb$ and $n\ge0$, the Deligne complex $\Qbb_{\mathcal D}(n)$
+is the complex of sheaves (in the analytic topology)
+\begin{equation}
+\Qbb(n)\longrightarrow \mathcal O_X\longrightarrow \Omega^1_X\longrightarrow\cdots
+\longrightarrow\Omega^{n-1}_X,
+\end{equation}
+with $\Qbb(n)=(2\pi i)^n\Qbb$ in degree $0$ and the truncated de Rham complex in the
+remaining degrees. Its hypercohomology $\HD^i(X,\Qbb(n)):=\mathbb H^i(X,\Qbb_{\mathcal D}(n))$
+is \emph{Deligne--Beilinson cohomology}. It sits in exact sequences relating it to Betti
+cohomology $H^{i-1}(X,\Cbb/\Qbb(n))$ and to the Hodge filtration, and it is the natural
+target carrying the real-analytic (archimedean) data of the motive.
+\end{definition}
+
+The point, for the dictionary, is that $\HD^\bullet(X,\Qbb(n))$ is a real vector space
+built from \emph{both} the Betti cycle data and the de Rham form data of $X$ --- exactly
+the two sides whose pairing is a period. A regulator lands here precisely so that its
+image can be paired against cycles to give real numbers.
+
+\subsection{The regulator map}
+\label{subsec:regmap}
+
+\begin{definition}[Regulator map, general, status \Slab]
+\label{def:regmap}
+A \emph{regulator} is a natural map
+\begin{equation}
+r_{\mathcal D}\colon \Kthy_{2n-i}(X)\otimes\Qbb\cong H^i_{\mathcal M}(X,\Qbb(n))
+\longrightarrow \HD^i(X,\Qbb(n)),
+\end{equation}
+from motivic cohomology to Deligne--Beilinson cohomology, compatible with products and
+functorial in $X$. Composed with a choice of topological cycle / period pairing, it
+produces the actual real numbers appearing in the Beilinson conjectures relating special
+values of $L$-functions to regulator determinants.
+\end{definition}
+
+In the language of this rung, \Cref{def:regmap} is the concrete instance $\alpha=\per$ of
+Rung~IV's abstract realization homomorphism $r_\alpha$: where Rung~IV's Theorem
+(Conditional Amplitude Decomposition) held for an \emph{arbitrary} Hopf-algebra
+homomorphism induced by a Tannakian realization functor, Rung~V picks out the specific
+realization --- the regulator/period channel --- that produces honest numbers. Every other
+$r_\alpha$ (Betti, \'etale, Hodge) rearranges structure; only this one measures.
+
+\subsection{The Borel regulator}
+\label{subsec:borel}
+
+\begin{definition}[Borel regulator, status \Slab]
+\label{def:borel}
+Let $F$ be a number field with $r_1$ real and $r_2$ complex places. For $m\ge2$, Borel's
+regulator is a homomorphism
+\begin{equation}
+r_B\colon \Kthy_{2m-1}(F)\otimes\Qbb\longrightarrow \Rbb^{d_m},
+\qquad
+d_m=\begin{cases} r_1+r_2 & m\ \text{odd},\\ r_2 & m\ \text{even},\end{cases}
+\end{equation}
+constructed from the Borel/van~Est class in the continuous cohomology of $\mathrm{GL}_N(\Cbb)$
+(resp.\ $\mathrm{GL}_N(\Rbb)$), applied to the stable homology of $\mathrm{GL}(\mathcal O_F)$.
+\end{definition}
+
+\begin{theorem}[Borel's rank and covolume theorem, status \Slab]
+\label{thm:borel}
+With notation as in \Cref{def:borel}, for each $m\ge2$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $\rank_{\Zbb}\Kthy_{2m-1}(\mathcal O_F)=\dim_\Qbb\big(\Kthy_{2m-1}(F)\otimes\Qbb\big)=d_m$;
+\item $r_B$ is injective with image a full lattice $\Lambda_m(F)\subset\Rbb^{d_m}$;
+\item the covolume of $\Lambda_m(F)$ equals, up to an explicit nonzero rational factor,
+the leading Taylor coefficient $\zeta_F^*(1-m)$ of the Dedekind zeta function at $s=1-m$:
+\begin{equation}
+\covol\big(\Lambda_m(F)\big)\;\doteq\;\zeta_F^*(1-m)\qquad(\text{mod }\Qbb^\times).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof (sketch; Borel 1977)]
+Borel computes the ranks of the higher $K$-groups of $\mathcal O_F$ via the stable
+cohomology of $\mathrm{SL}_N(\mathcal O_F)$ and the Borel regulator classes, obtaining (i)
+and the injectivity in (ii). The covolume statement (iii) follows from comparing the Borel
+class to the archimedean part of the functional equation of $\zeta_F$: the leading term at
+$s=1-m$ is, up to the standard $\Gamma$-factors and a rational number, the covolume of the
+regulator lattice. Full details are in Borel's paper; the low-weight case $m=2$ is the
+Bloch--Wigner regulator worked out completely in \Cref{sec:dilog}.
+\end{proof}
+
+\begin{remark}[Why this is the paradigm of the emergent property]
+\Cref{thm:borel} is the archimedean regulator's paradigmatic theorem, and it is the
+cleanest general statement of this rung's emergent property. A $K$-theory class is a
+pre-numerical motivic object (Rung~III/IV); the regulator $r_B$ turns it into a point of a
+lattice in $\Rbb^{d_m}$; and the covolume of that lattice is tied to an
+\emph{independently computable} number --- a special value of a zeta function. The
+passage ``motive $\to$ measurable number'' is here not a slogan but a theorem, and the
+number it produces ($\zeta_F^*(1-m)$) is exactly the kind of real number one could tabulate
+and, in physical instances, compare to data.
+\end{remark}
+
+\subsection{The Beilinson regulator and conjecture}
+\label{subsec:beilinson}
+
+\begin{definition}[Beilinson regulator, status \Slab]
+\label{def:beilreg}
+For a smooth projective variety $X/F$ over a number field and integers $i,n$, the Beilinson
+regulator is the map
+\begin{equation}
+r_{\mathcal D}\colon \Kthy_{2n-i}(X)\otimes\Qbb\longrightarrow \HD^i(X_{/\Rbb},\Rbb(n)),
+\end{equation}
+the real-Deligne-cohomology-valued instance of \Cref{def:regmap}, generalizing the Borel
+regulator (the case $X=\operatorname{Spec}F$).
+\end{definition}
+
+\begin{conjecture}[Beilinson, status \Slab\ as a precise conjecture; \Hlab\ as a physics-generality claim]
+\label{conj:beilinson}
+Let $X/F$ be smooth projective over a number field and $i,n$ integers with $2n-i\neq1$.
+Then $r_{\mathcal D}$ is an isomorphism onto a subspace of the expected dimension (the
+Beilinson--Soul\'e / non-vanishing part), and the determinant of $r_{\mathcal D}$ against an
+integral $K$-theory basis and a natural $\Qbb$-structure equals, up to $\Qbb^\times$, the
+leading Taylor coefficient of the motivic $L$-function $L(H^{i-1}(X),s)$ at the near-central
+integer $s=n$:
+\begin{equation}
+\det r_{\mathcal D}\;\doteq\;L^*\big(H^{i-1}(X),n\big)\qquad(\text{mod }\Qbb^\times).
+\end{equation}
+\end{conjecture}
+
+\begin{remark}[Status discipline]
+\Cref{conj:beilinson} is a precise conjecture (status \Slab\ as a mathematical statement),
+proven in a growing but still limited list of low-weight/rank-one cases --- Borel's theorem
+(\Cref{thm:borel}) is the case $X=\operatorname{Spec}F$; Beilinson, Deligne, and others
+handle Dirichlet $L$-values, elliptic curves in low rank, and modular forms. Its
+\emph{extrapolation} to ``every physical amplitude's $L$-value is a regulator determinant''
+is status \Hlab: a heuristic hope, not a theorem. Per the rule of composition, any physical
+conclusion drawn through \Cref{conj:beilinson} inherits status $\ge\Hlab$.
+\end{remark}
+
+% =====================================================================
+\section{The Dilogarithm, the Bloch Group, and the \texorpdfstring{$K_3$}{K3} Regulator}
+\label{sec:dilog}
+
+This section is the analytic payoff of the whole library. The dilogarithm five-term
+relation, introduced in Rung~II as the fundamental functional equation of $\Li_2$ and
+re-read in Rung~IV as a vanishing cobracket, is carried here all the way to a regulator:
+a concrete, fully worked map from a pre-numerical $K$-theory group to a single real number.
+It is the cleanest illustration in the series of the dictionary entry
+\emph{regulator $\leftrightarrow$ passage from motivic object to physical real number}.
+
+\subsection{The five-term relation (recalled from Rung II)}
+\label{subsec:fiveterm}
+
+\begin{definition}[Rogers, Bloch--Wigner, and cross-ratio dilogarithms, status \Slab]
+\label{def:dilogs}
+The \emph{Rogers dilogarithm} is
+$L(x):=\Li_2(x)+\tfrac12\log(x)\log(1-x)$ for $0<x<1$. The \emph{Bloch--Wigner function} is
+\begin{equation}
+D(z):=\imag\big(\Li_2(z)\big)+\arg(1-z)\,\log|z|,\qquad z\in\Cbb,
+\end{equation}
+a real-analytic, single-valued function on $\Pbb^1(\Cbb)$, continuous on all of
+$\Pbb^1(\Cbb)$, vanishing at $0,1,\infty$, and odd under $z\mapsto\bar z$ and
+$z\mapsto1/z$.
+\end{definition}
+
+\begin{proposition}[The five-term relation, three equivalent forms, status \Slab]
+\label{prop:fiveterm}
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \textup{(Rogers form.)} For $0<x,y<1$,
+\begin{equation}
+L(x)+L(y)=L(xy)+L\!\left(\tfrac{x(1-y)}{1-xy}\right)+L\!\left(\tfrac{y(1-x)}{1-xy}\right).
+\end{equation}
+\item \textup{(Bloch--Wigner form.)} For $u,v\in\Cbb$,
+\begin{equation}
+\label{eq:bwfive}
+D(u)+D(v)+D\!\left(\tfrac{1-u}{1-uv}\right)+D(1-uv)+D\!\left(\tfrac{1-v}{1-uv}\right)=0.
+\end{equation}
+\item \textup{(Cross-ratio / geometric form.)} For five points $z_0,\dots,z_4\in\Pbb^1(\Cbb)$
+in general position, with $[\,\widehat{z_i}\,]$ the cross-ratio of the four points remaining
+after omitting $z_i$,
+\begin{equation}
+\sum_{i=0}^{4}(-1)^i\,D\big([\,\widehat{z_i}\,]\big)=0.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof (sketch, standard)]
+All three forms are equivalent by direct substitution of cross-ratios of five points into
+the algebraic five-term relation among $\Li_2$-values; the geometric form follows by
+applying the relation to the five cross-ratios of a $5$-point configuration and using the
+$\mathrm{PGL}_2$-invariance of $D\circ(\text{cross-ratio})$. Wojtkowiak's theorem shows every
+one-variable functional equation of the dilogarithm is a consequence of this single
+relation. See Zagier's survey \cite{ZagierDilog2007} and \cite{ZagierBW1990}.
+\end{proof}
+
+\subsection{The Bloch group}
+\label{subsec:blochgroup}
+
+\begin{definition}[Bloch group, status \Slab]
+\label{def:blochgroup}
+Let $F$ be a field. Let $\Zbb[F^\flat]$ be the free abelian group on symbols $[x]$, one for
+each $x\in F^\flat:=F\setminus\{0,1\}$, and let
+\begin{equation}
+\cobr_2\colon \Zbb[F^\flat]\longrightarrow \Lambda^2(F^\times),
+\qquad [x]\longmapsto (1-x)\wedge x .
+\end{equation}
+Write $\Bl_2(F):=\ker\cobr_2$ (the \emph{Bloch elements}, on which the cobracket into
+$\Lambda^2 F^\times$ vanishes). The \emph{Bloch group} is the quotient
+\begin{equation}
+\Bl(F):=\Bl_2(F)\big/\langle\text{five-term relations}\rangle,
+\end{equation}
+where the five-term relations are the elements
+$[x]-[y]+[\tfrac{y}{x}]-[\tfrac{1-x^{-1}}{1-y^{-1}}]+[\tfrac{1-x}{1-y}]$ (Suslin's
+normalization). Equivalently, $\Bl(F)=\Zbb[F^\flat]/\langle\text{five-term}\rangle$
+intersected with $\ker\cobr_2$.
+\end{definition}
+
+\begin{remark}[The Bloch group is the weight-2 piece of $\LG(F)$, status \Slab]
+\label{rem:blochcoalg}
+The map $\cobr_2$ of \Cref{def:blochgroup} is exactly the weight-$2$ cobracket of Rung~IV:
+for the motivic dilogarithm class $\Li_2^{\mathfrak m}(x)$ one has
+$\cobr\,\Li_2^{\mathfrak m}(x)=(1-x)\wedge x\in\Lambda^2\big(F^\times\otimes\Qbb\big)$, since
+the reduced coproduct is
+$\coA'\Li_2^{\mathfrak m}(x)=-\Li_1^{\mathfrak m}(x)\otimes\log^{\mathfrak m}(x)
+=\log^{\mathfrak m}(1-x)\otimes\log^{\mathfrak m}(x)$ (using $\Li_1(x)=-\log(1-x)$), whose
+antisymmetrization is $\log(1-x)\wedge\log(x)=(1-x)\wedge x$. Thus the kernel
+$\Bl_2(F)$ is the subgroup of $\Zbb[F^\flat]$ on which the weight-$2$ cobracket vanishes,
+and $\Bl(F)\otimes\Qbb$ is, up to identification, the weight-$2$ part $\LG(F)_2$ of the
+Goncharov Lie coalgebra. \emph{The five-term relation is not an accident of $\Li_2$; it is
+the defining relation of $\LG(F)_2$.}
+\end{remark}
+
+\subsection{The Bloch--Wigner regulator}
+\label{subsec:bwreg}
+
+\begin{theorem}[The Bloch--Wigner regulator on $\Kthy_3^{\mathrm{ind}}(F)$, status \Slab]
+\label{thm:bwreg}
+Let $F\subset\Cbb$ be a field. The Bloch--Wigner function induces a well-defined group
+homomorphism
+\begin{equation}
+D_*\colon \Bl(F)\longrightarrow\Rbb,\qquad \textstyle\sum_j n_j[x_j]\longmapsto \sum_j n_j\,D(x_j),
+\end{equation}
+and, composed with Suslin's isomorphism $\Kthy_3^{\mathrm{ind}}(F)\otimes\Qbb\cong
+\Bl(F)\otimes\Qbb$, yields the \emph{Bloch--Wigner regulator}
+\begin{equation}
+\label{eq:bwreg}
+r\colon \Kthy_3^{\mathrm{ind}}(F)\otimes\Qbb\xrightarrow{\ \sim\ }\Bl(F)\otimes\Qbb
+\xrightarrow{\ D_*\ }\Rbb.
+\end{equation}
+Its well-definedness is equivalent to $D$ satisfying the five-term relation
+\eqref{eq:bwfive}; i.e.\ to the vanishing, in $\LG(F)_2$, of the cobracket combination
+$\sum(-1)^iD([\widehat{z_i}])$.
+\end{theorem}
+
+\begin{proof}
+By \Cref{rem:blochcoalg}, the weight-$2$ part of $\LG(F)$ is generated by classes $[x]$,
+$x\in F^\flat$, subject to exactly the relations that make the cobracket
+$\cobr[x]=(1-x)\wedge x$ consistent; the five-term relation is the statement that a specific
+alternating sum of such classes lies in the kernel of the map to $\LG(F)_2$, i.e.\ is a
+relation in $\Bl(F)$. The function $D$ is real-analytic and single-valued on $\Pbb^1(\Cbb)$,
+and by \Cref{prop:fiveterm}(b) it satisfies the five-term relation identically; hence
+$D_*$ annihilates the relation subgroup and descends to a homomorphism $\Bl(F)\to\Rbb$.
+Suslin's theorem \cite{Suslin1990} provides the isomorphism
+$\Kthy_3^{\mathrm{ind}}(F)\otimes\Qbb\cong\Bl(F)\otimes\Qbb$; composing gives $r$.
+\end{proof}
+
+\begin{remark}[The single cleanest instance of the emergent property]
+\Cref{thm:bwreg} is the library's showcase. The object being mapped,
+$\Kthy_3^{\mathrm{ind}}(F)$ (equivalently the weight-$2$ part of $\LG(F)$), is
+\emph{pre-numerical}: a $K$-theory class, an element of a coalgebra of framed motives
+(Rung~III/IV). The regulator $D$ is the arrow that finally \emph{produces a real number}.
+And the arrow is well-defined \emph{precisely because} of Rung~II/IV's functional-equation
+bookkeeping: the five-term relation, which in Rung~IV is the vanishing of a cobracket, is
+in Rung~V the algebraic identity that lets a motivic $K$-theory class map consistently to a
+single real number. The cobracket $\cobr$ (``factorization channel / information split''
+in the dictionary) is exactly the obstruction whose vanishing licenses measurement.
+\end{remark}
+
+\subsection{The number the machine outputs}
+\label{subsec:numbers}
+
+The whole point of a regulator is that it emits a \emph{number}. We exhibit three.
+
+\begin{example}[$D(i)$ is Catalan's constant, status \Slab]
+\label{ex:catalan}
+Take $z=i$. Since $|i|=1$ we have $\log|i|=0$, so the second term of $D$ vanishes and
+\begin{equation}
+D(i)=\imag\big(\Li_2(i)\big)=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}=G=0.9159655941\ldots,
+\end{equation}
+\emph{Catalan's constant}. Indeed $\Li_2(i)=-\tfrac{\pi^2}{48}+iG$, so the imaginary part is
+$G$ exactly. This is a genuine, checkable real number produced by the regulator on the
+weight-$2$ motivic class $[i]\in\Bl(\Qbb(i))$.
+\end{example}
+
+\begin{example}[The maximum of $D$ and the regular ideal tetrahedron, status \Slab]
+\label{ex:tetra}
+On the upper half-plane $D$ attains its maximum at the sixth root of unity
+$z=e^{i\pi/3}=\tfrac{1+i\sqrt3}{2}$, with
+\begin{equation}
+D\big(e^{i\pi/3}\big)=\imag\,\Li_2\big(e^{i\pi/3}\big)=1.0149416064\ldots,
+\end{equation}
+which is exactly the hyperbolic volume of the \emph{regular ideal tetrahedron}. The
+figure-eight knot complement decomposes into two such tetrahedra, so its volume is
+$2\,D(e^{i\pi/3})\approx2.02988\ldots$. Here the regulator's output is literally a
+\emph{measurable geometric quantity} --- a hyperbolic volume --- and, via Borel's theorem
+(\Cref{thm:borel}) specialized to $m=2$ and $F=\Qbb(\sqrt{-3})$, this same number is (up to
+an explicit rational and powers of $\pi$) the special value $\zeta_F(2)$. This is the
+tightest possible knot of the whole ladder: one real number is simultaneously a
+dilogarithm value (Rung~II), a Bloch-group regulator (Rung~V), a hyperbolic volume
+(geometry), and a zeta special value (arithmetic).
+\end{example}
+
+\begin{example}[A rational multiple in disguise, status \Slab]
+\label{ex:pisq}
+For a real argument, $D$ degenerates ($D$ vanishes on $\Pbb^1(\Rbb)$), but the underlying
+$\Li_2$ still emits recognizable periods: $\Li_2(1)=\zeta(2)=\pi^2/6$ and
+$\Li_2(\tfrac12)=\tfrac{\pi^2}{12}-\tfrac12(\log2)^2$. These are the ``rational-multiple''
+boundary of the regulator: weight-$2$ classes whose regulator collapses to a period times a
+rational, reflecting that the corresponding $K_3$-class is torsion or defined over $\Qbb$
+(where $\Kthy_3^{\mathrm{ind}}(\Qbb)\otimes\Qbb=0$). They mark exactly where ``motive $\to$
+number'' produces something already visible in Rung~I.
+\end{example}
+
+\subsection{The cobracket--regulator square}
+\label{subsec:square}
+
+We can now display the exact commuting relationship between Rung~IV's cobracket and
+Rung~V's regulator, which is the structural heart of this paper.
+
+\begin{center}
+\begin{tikzcd}[column sep=large, row sep=large]
+\Kthy_3^{\mathrm{ind}}(F)\otimes\Qbb \arrow[r,"\sim"] \arrow[d,"r"'] &
+\LG(F)_2 \arrow[d,"\cobr"] \\
+\Rbb & \Lambda^2\big(F^\times\otimes\Qbb\big) \arrow[l,"?"']
+\end{tikzcd}
+\end{center}
+
+The top row is Suslin's identification (\Cref{thm:bwreg}); the right arrow is Rung~IV's
+weight-$2$ cobracket $\cobr[x]=(1-x)\wedge x$; the left arrow is Rung~V's regulator $r=D_*$.
+The bottom arrow marked ``$?$'' does not exist as a map of the displayed groups --- and
+that is the point. The regulator $r$ is defined on the \emph{kernel} of the cobracket
+(the Bloch elements $\Bl_2(F)=\ker\cobr_2$): $D$ produces a well-defined number
+\emph{exactly on those classes whose cobracket vanishes}. The cobracket detects the
+``information split'' of a weight-$2$ observable; the regulator measures precisely the
+part that does not split further. \emph{Measurement is the evaluation of the primitives
+that survive the decomposition law.}
+
+% =====================================================================
+\section{Physical Interpretation via the Dictionary}
+\label{sec:physics}
+
+We collect the physical readings, each with its S/H/P label, and add the decomposition
+semantics that this rung contributes to the series.
+
+\begin{center}
+\small
+\begin{longtable}{@{}L{0.255\textwidth} L{0.295\textwidth} L{0.255\textwidth} c@{}}
+\toprule
+\textbf{Mathematics} & \textbf{Physical representation} & \textbf{Decomposition meaning} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mathematics} & \textbf{Physical representation} & \textbf{Decomposition meaning} & \textbf{Status} \\
+\midrule
+\endhead
+Period $\int_\Gamma\omega$ & Measured number from geometry & Value of a fully evaluated observable & \Slab \\
+Form $\omega$ (de Rham) & Integrand seen by calculation & The analytic ``what'' & \Slab \\
+Cycle $\Gamma$ (Betti) & Integration domain / history & The topological ``where'' & \Slab \\
+Comparison pairing & Two calculational routes agree & Same number, two computations & \Slab \\
+Regulator $r_\alpha$ & Measurement / numerical extraction & Evaluation of surviving primitives & \Slab/\Hlab \\
+Borel regulator & Archimedean measurement of $K$-class & Lattice covolume $\to$ $\zeta_F^*(1-m)$ & \Slab \\
+Bloch--Wigner $D$ & Weight-2 measured number & Regulator of a single cut-free primitive & \Slab \\
+Bloch group $\Bl(F)$ & Space of weight-2 primitives & $\ker(\text{cobracket})$: what does not split & \Slab \\
+Five-term relation & Consistency of measurement & Vanishing cobracket $=$ well-defined number & \Slab \\
+Period ring $\mathcal P$ & Reachable physical constants & The measurable output space & \Slab/\Hlab \\
+Beilinson conjecture & $L$-value $=$ regulator determinant & Arithmetic $\leftrightarrow$ analytic bridge & \Hlab\ (gen.) \\
+Regulator output $\in F^\times$ & New measured scale & Re-entry into Rung~I (loop closure) & \Slab/\Hlab \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\noindent
+The last line is this rung's specific contribution to the series' thesis. The regulator's
+output is a real number, and a real number (a measured scale, ratio, or cross-ratio) is
+exactly an element of Rung~I's domain $F^\times$. Measurement is therefore not an exit from
+the mathematical structure but a \emph{re-entry} into its ground floor: the ladder closes
+into a loop. This is the hand-off to the synthesis rung.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Limitations}
+\label{subsec:limits}
+
+We reproduce the series' limitation discipline, specialized to this rung.
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Not every analogy is a theory.} \Cref{thm:mult,thm:borel,thm:bwreg} are
+status \Slab\ as mathematics; their universal \emph{physical} reading (regulator $=$
+measurement of any observable) is status \Hlab. The S/H/P labels are part of the formalism.
+\item \textbf{The Beilinson conjecture is open in general.} Beyond low-weight/rank-one
+cases (Borel, Dirichlet, some elliptic and modular cases), \Cref{conj:beilinson} is
+unproven. Any physical conclusion routed through it inherits status $\ge\Hlab$ by the rule
+of composition.
+\item \textbf{The Non-Tate obstruction limits the tame story.} When a motivic amplitude
+lift has the $H^1$ of an elliptic curve (or another non-Tate simple motive) as a
+subquotient, the polylogarithmic anatomy of Rung~IV is unavailable and the period matrix
+contains genuine elliptic periods $\omega_1,\omega_2$ (Legendre relation
+$\omega_1\eta_2-\omega_2\eta_1=2\pi i$), not $\Qbb$-combinations of multiple zeta values.
+The correct regulator then lives on an \emph{elliptic}-polylogarithm coalgebra; the
+Bloch--Wigner regulator of \Cref{thm:bwreg} is the tame, weight-$2$, mixed-Tate case only.
+\item \textbf{$p$-adic and syntomic regulators are a parallel story.} The archimedean
+regulators of this paper have non-archimedean analogues (Besser's syntomic regulator,
+Nekov\'a\v{r}'s $p$-adic Beilinson conjectures) that measure the same $K$-theory classes
+against $p$-adic rather than real periods. They are outside our scope but are a natural
+extension of the ``motive $\to$ number'' arrow to $p$-adic numbers.
+\end{enumerate}
+
+\subsection{A novel comparison: cuts versus regulators}
+\label{subsec:novel}
+
+Rung~IV showed (its Proposition on discontinuities) that the discontinuity of an amplitude
+across a branch point associated to a weight-one primitive $\log s$ picks out exactly the
+coaction terms whose second slot is $\log^{\mathfrak m}s$, with coefficient $2\pi i$. This is
+a \emph{cut}: an operation that lowers weight by extracting a coaction slot. A regulator,
+by contrast, is an operation that \emph{evaluates} a class against a cycle to produce a
+number. To this KB's knowledge, no systematic comparison exists in the literature between
+the informal ``cut/discontinuity'' operations of the amplitudes community and the
+Beilinson/Borel regulator machinery of arithmetic geometry. The cobracket--regulator square
+of \Cref{subsec:square} is a first step: it shows that on the weight-$2$ nose, the cut
+(cobracket $\cobr[x]=(1-x)\wedge x$) and the measurement (regulator $D_*$) are defined on
+complementary parts of the same group --- the cobracket on the whole of $\Zbb[F^\flat]$, the
+regulator on its kernel $\Bl_2(F)$. A precise general statement --- that ``taking a
+discontinuity'' and ``applying a regulator'' are adjoint operations on the motivic
+coaction --- is, we believe, a genuinely open and physically motivated problem.
+
+\subsection{Open problems}
+\label{subsec:open}
+\begin{itemize}[leftmargin=1.6em]
+\item Extend the regulator/Beilinson formalism to the elliptic and modular non-Tate regime
+obstructed above: what is the correct ``regulator'' on the elliptic-polylogarithm
+coalgebra, and does an elliptic analogue of the Bloch--Wigner five-term consistency hold?
+\item Make precise the cut-versus-regulator adjunction of \Cref{subsec:novel}.
+\item Determine, for the recently reconstructed Goncharov Lie coalgebra
+\cite{KRS2026}, the exact weight-$3$ (and higher) analogues of the Bloch--Wigner regulator,
+i.e.\ the higher-weight measurement maps out of $\Kthy_5^{(3)}(F)$.
+\end{itemize}
+
+\subsection{Loop closure toward the synthesis}
+\label{subsec:closure}
+
+The composite of the five rungs,
+\begin{equation}
+\label{eq:composite}
+F,F^\times\ \xrightarrow{\text{I}}\ \Li_n,\text{iter.\ int.}\ \xrightarrow{\text{II}}\
+\Mot(X)\ \xrightarrow{\text{III}}\ \coA,\cobr,\LG(F)\ \xrightarrow{\text{IV}}\
+\per,\ \text{regulator}\ \xrightarrow{\text{V}}\ \text{observable},
+\end{equation}
+reproduces the master formula $\text{observable}=\per(\text{motive})$, with each rung
+supplying exactly one arrow. This paper supplied the last arrow --- the one that produces a
+number. The number produced by Rung~V (a $\log x$, a $D(z)$, a Borel covolume) is itself an
+element of Rung~I's domain $F^\times$: a measured scale one could feed back into a new
+kinematic configuration. Measurement is therefore \emph{re-entry}, not exit; the ladder is
+a loop. The synthesis rung recomposes \eqref{eq:composite} and tabulates the S/H/P
+statistics of the whole; this paper's contribution to that synthesis is the rigorous arrow
+$\per$ (\Cref{thm:mult}) and its worked, number-emitting instance $r$ (\Cref{thm:bwreg}).
+
+% =====================================================================
+\section{Formalization}
+\label{sec:formal}
+
+The theory is accompanied by machine-checkable artifacts, in the spirit of the series'
+commitment to formal transparency. We summarize them; the full sources are distributed
+with the paper.
+
+\subsection{Haskell}
+\label{subsec:haskell}
+
+The Haskell module \texttt{Regulators} provides:
+\begin{itemize}[leftmargin=1.6em]
+\item a \texttt{PeriodDatum} type $(X,D,\omega,\Gamma)$ and a symbolic period algebra
+witnessing the additivity/multiplicativity of \Cref{thm:mult} (the product datum realizes
+the product of periods);
+\item a numerical Bloch--Wigner function \texttt{blochWigner :: Complex Double -> Double}
+via a series-plus-reflection evaluation of $\Li_2$, together with a numerical check of the
+five-term relation \eqref{eq:bwfive} and the identity $D(i)=G$ (Catalan) of
+\Cref{ex:catalan};
+\item a representation of Bloch-group elements $\sum n_j[x_j]$, the weight-$2$ cobracket
+$[x]\mapsto(1-x)\wedge x$ into $\Lambda^2 F^\times$, and a check that the five-term
+combination lies in its kernel (\Cref{rem:blochcoalg});
+\item the Borel rank function $d_m$ of \Cref{def:borel}.
+\end{itemize}
+
+\subsection{Lean}
+\label{subsec:lean}
+
+The Lean file \texttt{Regulators.lean} (self-contained, no \texttt{Mathlib} import,
+namespace \texttt{Regulators}) declares the core structures --- \texttt{PeriodDatum}, the
+period map, the \texttt{Regulator} map, and the \texttt{BlochGroup} as a quotient by the
+five-term relation --- and states the main theorems: multiplicativity of the period pairing
+(\Cref{thm:mult}), the Borel rank formula (\Cref{thm:borel}(i)), and well-definedness of the
+Bloch--Wigner regulator (\Cref{thm:bwreg}). Statements provable from the elementary
+scaffolding are proved; the deep theorems (Suslin's isomorphism, Borel's covolume) are
+recorded as \texttt{theorem} statements with \texttt{sorry} and a comment naming the paper
+result, in the honest spirit of the S/H/P discipline.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built the arrow the ladder was missing. Rungs I--IV assemble a pre-numerical machine:
+a disciplined domain of ratios, the transcendental functions on it, the motive behind
+those functions, and the coalgebraic law that anatomizes the motive. Rung~V turns the
+crank. The period pairing $\per(\Pi)=\int_\Gamma\omega$ pairs de Rham form against Betti
+cycle to produce a number, and \Cref{thm:mult} shows this pairing is a ring homomorphism
+compatible with amplitude factorization. The regulator map $r_\alpha$ packages the pairing
+$K$-theoretically; Borel's theorem (\Cref{thm:borel}) ties its output lattice to Dedekind
+zeta values, and Beilinson's conjecture (\Cref{conj:beilinson}) is the general $L$-value
+template. The showcase is the Bloch--Wigner regulator (\Cref{thm:bwreg}): the dilogarithm
+five-term relation of Rung~II, re-read as a vanishing cobracket in Rung~IV, is exactly what
+makes a $K_3$-class map consistently to a single real number --- and that number is
+Catalan's constant, or a hyperbolic volume, or a zeta value. The emergent property is the
+passage from motivic object to measurable number; and because the number re-enters
+Rung~I's $F^\times$, the ladder closes into a loop. Measurement, in this library, is the
+evaluation of the primitives that survive the decomposition law.
+
+% =====================================================================
+\emergencystretch=2em
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{KZ2001} M.~Kontsevich, D.~Zagier, ``Periods,'' in \emph{Mathematics Unlimited ---
+2001 and Beyond}, Springer, 2001, pp.\ 771--808.
+
+\bibitem{GonReg} A.~B.~Goncharov, ``Regulators,'' in \emph{Handbook of $K$-theory}, Vol.\
+1--2, Springer, 2005, pp.\ 295--349; arXiv:math/0407308.
+
+\bibitem{Borel1977} A.~Borel, ``Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions
+z\^eta aux points entiers,'' \emph{Ann.\ Sc.\ Norm.\ Super.\ Pisa Cl.\ Sci.} (4) \textbf{4}
+(1977), 613--636.
+
+\bibitem{Bloch2000} S.~Bloch, \emph{Higher Regulators, Algebraic $K$-Theory, and Zeta
+Functions of Elliptic Curves} (1978 Irvine lectures), CRM Monograph Series \textbf{11},
+American Mathematical Society, 2000.
+
+\bibitem{EV1988} H.~Esnault, E.~Viehweg, ``Deligne--Beilinson cohomology,'' in
+\emph{Beilinson's Conjectures on Special Values of $L$-Functions}, Perspectives in
+Mathematics \textbf{4}, Academic Press, 1988, pp.\ 43--91.
+
+\bibitem{Nekovar1994} J.~Nekov\'a\v{r}, ``Beilinson's conjectures,'' in \emph{Motives}
+(Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math.\ \textbf{55}, Part 1, American Mathematical
+Society, 1994, pp.\ 537--570.
+
+\bibitem{Beilinson1985} A.~A.~Beilinson, ``Higher regulators and values of $L$-functions,''
+\emph{J.\ Soviet Math.} \textbf{30} (1985), 2036--2070.
+
+\bibitem{ZagierK1991} D.~Zagier, ``Polylogarithms, Dedekind zeta functions, and the
+algebraic $K$-theory of fields,'' in \emph{Arithmetic Algebraic Geometry}, Progress in
+Mathematics \textbf{89}, Birkh\"auser, 1991, pp.\ 391--430.
+
+\bibitem{ZagierBW1990} D.~Zagier, ``The Bloch--Wigner--Ramakrishnan polylogarithm
+function,'' \emph{Math.\ Ann.} \textbf{286} (1990), 613--624.
+
+\bibitem{ZagierDilog2007} D.~Zagier, ``The Dilogarithm Function,'' in \emph{Frontiers in
+Number Theory, Physics, and Geometry II}, Springer, 2007, pp.\ 3--65.
+
+\bibitem{Suslin1990} A.~A.~Suslin, ``$K_3$ of a field, and the Bloch group,'' \emph{Proc.\
+Steklov Inst.\ Math.} \textbf{183} (1991), 217--239 (Russian original 1990).
+
+\bibitem{DG2005} P.~Deligne, A.~B.~Goncharov, ``Groupes fondamentaux motiviques de Tate
+mixte,'' \emph{Ann.\ Sci.\ \'Ecole Norm.\ Sup.} \textbf{38} (2005), 1--56;
+arXiv:math/0302267.
+
+\bibitem{BlochKriz1994} S.~Bloch, I.~Kriz, ``Mixed Tate Motives,'' \emph{Ann.\ of Math.}
+\textbf{140} (1994), 557--605.
+
+\bibitem{GonMTM2001} A.~B.~Goncharov, ``Multiple polylogarithms and mixed Tate motives,''
+arXiv:math/0103059 (2001).
+
+\bibitem{BrownCosmic2017} F.~Brown, ``Feynman amplitudes, coaction principle, and cosmic
+Galois group,'' \emph{Commun.\ Number Theory Phys.} \textbf{11} (2017), 453--556;
+arXiv:1512.06409.
+
+\bibitem{Besser2000} A.~Besser, ``Syntomic regulators and $p$-adic integration I:
+rigid syntomic regulators,'' \emph{Israel J.\ Math.} \textbf{120} (2000), 291--334.
+
+\bibitem{Neukirch1999} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren der
+mathematischen Wissenschaften \textbf{322}, Springer, 1999.
+
+\bibitem{KRS2026} A.~Kupers, D.~Rudenko, I.~Sierra, ``The Goncharov Lie coalgebra of a
+field,'' arXiv:2606.23863 (2026).
+
+\end{thebibliography}
+
+\end{document}

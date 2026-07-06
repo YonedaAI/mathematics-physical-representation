@@ -1,0 +1,142 @@
+\documentclass[12pt]{article}
+
+% ===== Core math =====
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+% ===== Diagrams =====
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+% ===== References =====
+\usepackage{hyperref}
+\usepackage{cleveref}
+% ===== Graphics / layout =====
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+% ===== GrokRxiv sidebar =====
+% The page-1 DOI sidebar below is placed via the modern LaTeX kernel hook
+% `shipout/background`, avoiding the legacy `everypage` package.
+\usepackage{xcolor}
+% ===== Misc =====
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+% Ragged-right fixed-width column type for wrapping tables (avoids overfull
+% boxes and hyphenation overruns in the dictionary tables).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Regulators and the Period Pairing: From Motivic Object to Measurable Number},
+  pdfauthor={Matthew Long}
+}
+
+% ===== Theorem environments =====
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ===== Status-box environment (S/H/P epistemic labels) =====
+\newmdenv[
+  linecolor=gray!55,
+  backgroundcolor=gray!7,
+  linewidth=0.6pt,
+  skipabove=8pt,
+  skipbelow=8pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt
+]{statusbox}
+
+% ===== Notation macros =====
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\newcommand{\Mot}{\mathrm{Mot}}
+\newcommand{\Real}{\mathrm{Real}}
+\newcommand{\Obs}{\mathrm{Obs}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\Am}{\mathcal{A}}
+\newcommand{\Amm}{\mathcal{A}^{\mathfrak{m}}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\LG}{\mathcal{L}_{G}}
+\newcommand{\Bl}{\mathcal{B}}
+\newcommand{\Dom}{\mathsf{Dom}}
+\newcommand{\Math}{\mathsf{Math}}
+\newcommand{\Phys}{\mathsf{Phys}}
+\newcommand{\Betti}{\mathrm{B}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\etale}{\text{\'et}}
+\newcommand{\Li}{\mathrm{Li}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\dep}{\mathrm{dep}}
+\newcommand{\coA}{\Delta}
+\newcommand{\cobr}{\delta}
+\newcommand{\Prim}{\mathrm{Prim}}
+\newcommand{\Zmot}{\mathcal{H}}
+\newcommand{\Kthy}{K}
+\newcommand{\HD}{H_{\mathcal{D}}}
+\newcommand{\MTM}{\mathrm{MTM}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Nbb}{\mathbb{N}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\Discop}{Disc}
+\DeclareMathOperator{\imag}{Im}
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\vol}{vol}
+% Status labels rendered so they are identical in text and math mode.
+\newcommand{\Slab}{\ensuremath{\mathsf{S}}}
+\newcommand{\Hlab}{\ensuremath{\mathsf{H}}}
+\newcommand{\Plab}{\ensuremath{\mathsf{P}}}
+
+% ===== GrokRxiv DOI sidebar =====
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\Large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.07.regulators-period-pairing\quad
+       [\,math.NT\,]\quad
+       05 Jul 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\bfseries Regulators and the Period Pairing:\\ From Motivic Object to Measurable Number\\[4pt]
+\large Part V of \emph{Mathematics $\leftrightarrow$ Physical Representation:\\ A Modular Library}}
+
+\author{Matthew Long \\
+\textit{The YonedaAI Collaboration} \\
+\textit{YonedaAI Research Collective} \\
+Chicago, IL \\
+\texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+
+\date{5 July 2026}
+
